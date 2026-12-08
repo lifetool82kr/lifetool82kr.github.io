@@ -340,6 +340,7 @@
 
   // 월 4대보험료 (원 단위 절사)
   function insuranceByMonth(monthly) {
+    if (!(monthly > 0)) return { np: 0, hi: 0, lt: 0, ei: 0, total: 0 };
     var npBase = Math.min(Math.max(monthly, NP_MIN), NP_MAX);
     var np = Math.floor(npBase * NP_RATE);
     var hi = Math.min(Math.floor(monthly * HI_RATE), HI_CAP_EE);
