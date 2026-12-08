@@ -334,13 +334,24 @@
     return isFinite(v) && v > 0 ? v : 0;
   }
 
-  function yearsMonthsDays(days) {
-    var y = Math.floor(days / 365);
-    var rest = days - y * 365;
-    var m = Math.floor(rest / 30);
-    var d = rest - m * 30;
-    var out = (y ? y + '년 ' : '') + (m ? m + '개월 ' : '') + d + '일';
-    return out;
+  function yearsMonthsDays(startMs, endMs) {
+    var s = new Date(startMs);
+    var e = new Date(endMs);
+    var y = e.getUTCFullYear() - s.getUTCFullYear();
+    var m = e.getUTCMonth() - s.getUTCMonth();
+    var d = e.getUTCDate() - s.getUTCDate();
+    if (d < 0) {
+      m -= 1;
+      var prevMonthDays = new Date(Date.UTC(e.getUTCFullYear(), e.getUTCMonth(), 0)).getUTCDate();
+      d += prevMonthDays;
+    }
+    if (m < 0) {
+      y -= 1;
+      m += 12;
+    }
+    var out = (y ? y + '년 ' : '') + (m ? m + '개월 ' : '');
+    if (d || (!y && !m)) out += d + '일';
+    return out.trim();
   }
 
   function calc() {
@@ -397,7 +408,7 @@
     }
 
     var rows = [
-      ['재직일수', workDays.toLocaleString('ko-KR') + '일 (' + yearsMonthsDays(workDays) + ')'],
+      ['재직일수', workDays.toLocaleString('ko-KR') + '일 (' + yearsMonthsDays(start, end) + ')'],
       ['3개월 임금 총액', fmtWon(threeMonths) + '원' + (mode === 'monthly' ? ' (월급여 × 3)' : '')],
       ['상여금 가산 (3/12)', '+ ' + fmtWon(bonusAdd) + '원'],
       ['연차수당 가산 (3/12)', '+ ' + fmtWon(vacAdd) + '원'],
