@@ -337,15 +337,17 @@
   var modeMonth = $('mode-month');
 
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  // 부동소수점 오차로 1원이 깎이지 않도록 아주 작은 값을 더한 뒤 내림
+  function floorWon(x) { return Math.floor(x + 1e-6); }
 
   // 월 4대보험료 (원 단위 절사)
   function insuranceByMonth(monthly) {
     if (!(monthly > 0)) return { np: 0, hi: 0, lt: 0, ei: 0, total: 0 };
     var npBase = Math.min(Math.max(monthly, NP_MIN), NP_MAX);
-    var np = Math.floor(npBase * NP_RATE);
-    var hi = Math.min(Math.floor(monthly * HI_RATE), HI_CAP_EE);
-    var lt = Math.floor(hi * LT_RATE);
-    var ei = Math.floor(monthly * EI_RATE);
+    var np = floorWon(npBase * NP_RATE);
+    var hi = Math.min(floorWon(monthly * HI_RATE), HI_CAP_EE);
+    var lt = floorWon(hi * LT_RATE);
+    var ei = floorWon(monthly * EI_RATE);
     return { np: np, hi: hi, lt: lt, ei: ei, total: np + hi + lt + ei };
   }
 

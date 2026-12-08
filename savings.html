@@ -317,6 +317,7 @@
   var mode = 'save'; // 'save' | 'deposit'
 
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function floorWon(x) { return Math.floor(x + 1e-6); }
   function num(v) { return isFinite(v) ? v : 0; }
 
   // 세전 이자
@@ -350,8 +351,8 @@
     var paidIn = mode === 'save' ? principal * months : principal;
     var incomeTax = 0, localTax = 0;
     if (taxMode === 'normal' && interest > 0) {
-      incomeTax = Math.floor(interest * 0.14);
-      localTax = Math.floor(incomeTax * 0.1);
+      incomeTax = floorWon(interest * 0.14);
+      localTax = floorWon(incomeTax * 0.1);
     }
     var taxTotal = incomeTax + localTax;
     var netInterest = interest - taxTotal;
