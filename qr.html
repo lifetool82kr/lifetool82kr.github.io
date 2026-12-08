@@ -267,21 +267,39 @@
 
   dlBtn.addEventListener('click', function () {
     var canvas = stage.querySelector('canvas');
-    var url = null;
-    if (canvas) {
-      url = canvas.toDataURL('image/png');
-    } else {
-      var img = stage.querySelector('img');
-      if (img && img.src) { url = img.src; }
+    var source = canvas;
+    var img = stage.querySelector('img');
+    if (!source && img && img.src) {
+      // draw the image-data fallback onto a canvas so we can add a quiet zone
+      var tmp = document.createElement('canvas');
+      tmp.width = img.naturalWidth || parseInt(sizeSel.value, 10);
+      tmp.height = img.naturalHeight || parseInt(sizeSel.value, 10);
+      try { tmp.getContext('2d').drawImage(img, 0, 0); source = tmp; } catch (e) { source = null; }
     }
-    if (!url) { window.showToast('먼저 QR 코드를 만들어 주세요'); return; }
+    if (!source) { window.showToast('먼저 QR 코드를 만들어 주세요'); return; }
+
+    // QR codes need a white quiet zone (4 modules) to scan reliably, so add it on export
+    var w = source.width, h = source.height;
+    var modules = 0;
+    try { modules = qr && qr._oQRCode ? qr._oQRCode.getModuleCount() : 0; } catch (e) { modules = 0; }
+    var pad = modules ? Math.round(w * 4 / modules) : Math.round(w * 0.08);
+
+    var out = document.createElement('canvas');
+    out.width = w + pad * 2;
+    out.height = h + pad * 2;
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(source, pad, pad, w, h);
+
     var a = document.createElement('a');
-    a.href = url;
+    a.href = out.toDataURL('image/png');
     a.download = 'qr-code.png';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    window.showToast('PNG 파일로 저장했어요');
+    window.showToast('PNG 파일로 저장했어요 (' + out.width + '×' + out.height + 'px, 여백 포함)');
   });
 
   // preload sample so the page shows the tool working
