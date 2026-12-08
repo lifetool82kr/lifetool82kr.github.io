@@ -129,11 +129,11 @@
           <span class="lbl" style="display:block;margin-bottom:6px;font-size:.86rem;font-weight:700;color:var(--ink-soft)">고용보험 가입기간 (합산)</span>
           <div style="display:flex;gap:10px;align-items:center">
             <div class="input-wrap" style="flex:1">
-              <input class="input" id="ub-years" type="number" inputmode="numeric" min="0" max="50" step="1" value="3">
+              <input class="input" id="ub-years" type="number" inputmode="numeric" min="0" max="50" step="1" value="3" aria-label="고용보험 가입기간 년">
               <span class="unit">년</span>
             </div>
             <div class="input-wrap" style="flex:1">
-              <input class="input" id="ub-months" type="number" inputmode="numeric" min="0" max="11" step="1" value="6">
+              <input class="input" id="ub-months" type="number" inputmode="numeric" min="0" max="11" step="1" value="6" aria-label="고용보험 가입기간 개월">
               <span class="unit">개월</span>
             </div>
           </div>
@@ -226,7 +226,7 @@
         함께 올랐기 때문입니다.</p>
 
       <h3>2026년 기준표</h3>
-      <div class="table-scroll">
+      <div class="table-scroll" style="margin:6px 0 14px">
         <table class="data" id="ub-table">
           <thead>
             <tr><th>이직일 나이</th><th>1년 미만</th><th>1~3년</th><th>3~5년</th><th>5~10년</th><th>10년 이상</th></tr>
