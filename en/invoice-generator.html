@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../assets/style.css?v=2">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 <style>
   .inv-grid { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 960px) { .inv-grid { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); } }
@@ -50,6 +50,7 @@
   .paper .desc { white-space: pre-line; }
   .totals { margin-left: auto; width: min(300px, 100%); margin-top: 12px; }
   .totals .row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13px; }
+  .totals .row[hidden] { display: none; }
   .totals .row.grand { border-top: 2px solid #1b2136; margin-top: 6px; padding-top: 8px; font-size: 16px; font-weight: 800; }
   .totals .row .v { font-variant-numeric: tabular-nums; }
   .paper-notes { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; border-top: 1px solid #eef1f9; padding-top: 14px; font-size: 12.5px; }
@@ -437,7 +438,7 @@
   function fmtMoney(n) {
     var dec = currencies[cur];
     try {
-      return new Intl.NumberFormat(undefined, {
+      return new Intl.NumberFormat('en-US', {
         style: 'currency', currency: cur, minimumFractionDigits: dec, maximumFractionDigits: dec
       }).format(isFinite(n) ? n : 0);
     } catch (e) {

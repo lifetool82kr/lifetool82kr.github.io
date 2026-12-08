@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="2026 퇴직금 간편 계산기 — LifeTool">
 <meta name="twitter:description" content="입사일·퇴사일과 급여만 넣으면 예상 퇴직금이 바로 나옵니다.">
 <meta name="twitter:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/style.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -314,6 +314,7 @@
     if (p.length !== 3) return null;
     var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
     if (!y || !m || !d) return null;
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
     return Date.UTC(y, m - 1, d);
   }
 
@@ -353,7 +354,14 @@
       badgeEl.textContent = '계산 전';
       return;
     }
-    if (end <= start) {
+    if (start === end) {
+      payEl.innerHTML = '0<small>원</small>';
+      subEl.textContent = '입사일과 퇴사일이 같습니다. 퇴사일은 마지막 근무일 다음 날로 넣어 주세요.';
+      rowsEl.innerHTML = '';
+      badgeEl.textContent = '날짜 확인';
+      return;
+    }
+    if (end < start) {
       payEl.innerHTML = '0<small>원</small>';
       subEl.textContent = '퇴사일이 입사일보다 빠릅니다. 날짜를 다시 확인해 주세요.';
       rowsEl.innerHTML = '';
