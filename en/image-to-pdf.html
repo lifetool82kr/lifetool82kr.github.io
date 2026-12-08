@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image to PDF Converter — JPG &amp; PNG to PDF, No Upload | LifeTool</title>
+<meta name="description" content="Combine JPG, PNG or WebP photos into one PDF in your browser. Drag to reorder, choose A4, Letter or fit-to-image, then download. Nothing is uploaded — the PDF is built on your own device.">
+<meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, convert images to pdf, combine photos into pdf, free image to pdf converter, no upload pdf, a4 pdf from photos, scan to pdf">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/en/image-to-pdf.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="Image to PDF — free, private, in your browser">
+<meta property="og:description" content="Put several photos into a single PDF: A4, Letter or fit-to-image pages, no upload, no watermark, no sign-up.">
+<meta property="og:url" content="https://lifetool82kr.github.io/en/image-to-pdf.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css?v=3">
+<style>
+  .drop {
+    border: 2px dashed #c9d4ef; border-radius: var(--radius); background: #fbfcff;
+    padding: 26px 18px; text-align: center; cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .drop:hover, .drop.over { border-color: var(--brand); background: var(--brand-soft); }
+  .drop .big-icon { font-size: 2rem; line-height: 1; }
+  .drop strong { display: block; margin-top: 8px; font-size: 1rem; }
+  .drop span.small { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  .file-list { list-style: none; margin: 16px 0 0; padding: 0; }
+  .file-list li {
+    display: flex; align-items: center; gap: 12px; padding: 9px 0;
+    border-top: 1px dashed #dde3f2;
+  }
+  .file-list li:first-child { border-top: 0; }
+  .file-list img {
+    width: 54px; height: 54px; object-fit: cover; border-radius: 8px;
+    border: 1px solid var(--line); background: #eef1f9; flex: 0 0 auto;
+  }
+  .file-list .meta { min-width: 0; flex: 1 1 auto; }
+  .file-list .nm { display: block; font-weight: 700; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-list .dim { display: block; color: var(--muted); font-size: .78rem; }
+  .icon-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+    width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font: inherit;
+    font-size: .85rem; line-height: 1; display: grid; place-items: center; flex: 0 0 auto;
+  }
+  .icon-btn:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .icon-btn:disabled { opacity: .35; cursor: default; border-color: var(--line); color: var(--muted); }
+  .icon-btn.del:hover { border-color: var(--rose); color: var(--rose); }
+  .opts { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 18px; }
+  @media (min-width: 560px) { .opts { grid-template-columns: 1fr 1fr; } }
+  .opts label.field { margin-bottom: 0; }
+  .pdf-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .pdf-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: start; } }
+  .summary { padding: 18px; border-radius: var(--radius); border: 1px solid #dfe6ff; background: linear-gradient(180deg,#f7f9ff,#eef2ff); }
+  .summary .cap { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .summary .big { font-size: clamp(1.5rem,5vw,2rem); font-weight: 800; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
+  .summary .sub { color: var(--muted); font-size: .86rem; }
+  .jobs { list-style: none; margin: 12px 0 0; padding: 0; font-size: .8rem; color: var(--muted); max-height: 132px; overflow: auto; }
+  .jobs li { padding: 3px 0; }
+  .jobs li.ok { color: var(--mint); }
+  .jobs li .tick { display: inline-block; width: 14px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image to PDF Converter",
+  "url": "https://lifetool82kr.github.io/en/image-to-pdf.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (browser)",
+  "inLanguage": "en",
+  "description": "Combine JPG, PNG and WebP images into a single PDF file in the browser. Choose A4, Letter or fit-to-image pages. No upload, no sign-up, no watermark.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="image-compressor.html">🖼️ Compress</a>
+      <a class="tab" href="image-to-pdf.html" aria-current="page">📄 Img→PDF</a>
+      <a class="tab" href="invoice-generator.html">🧾 Invoice</a>
+      <a class="tab" href="youtube-thumbnail.html">▶️ Thumb</a>
+      <a class="tab" href="compound-interest.html">📈 Compound</a>
+      <a class="tab" href="hourly-to-salary.html">💵 Salary</a>
+      <a class="tab" href="korea-travel-budget.html">🇰🇷 Korea</a>
+      <a class="tab" href="../kname.html">K-Name</a>
+      <a class="tab" href="../index.html">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">JPG · PNG · WEBP → PDF · NOTHING UPLOADED</span>
+      <h1>Image to PDF</h1>
+      <p class="lede">Pick a few photos or scans, put them in the order you want, and download one PDF. The pages are
+        laid out for A4 or US Letter, or sized exactly to each picture. Your images are read and converted inside this
+        tab — they are not uploaded to a server, and there is nothing to sign up for.</p>
+    </section>
+
+    <div class="pdf-grid">
+      <section class="card" aria-labelledby="f-head">
+        <div class="card-head">
+          <h2 id="f-head">Your images</h2>
+          <span class="hint" id="f-count">No images yet</span>
+        </div>
+
+        <div class="drop" id="drop" role="button" tabindex="0" aria-controls="p-file">
+          <div class="big-icon" aria-hidden="true">🖼️</div>
+          <strong>Choose images or drop them here</strong>
+          <span class="small">JPG, PNG, WebP, GIF (first frame) · several at once · up to 40 images</span>
+        </div>
+        <input id="p-file" type="file" accept="image/*" multiple class="sr-only">
+
+        <ul class="file-list" id="file-list" aria-live="polite"></ul>
+
+        <div class="opts">
+          <label class="field">
+            <span class="lbl">Page size</span>
+            <select class="input" id="p-size">
+              <option value="a4" selected>A4 (210 × 297 mm)</option>
+              <option value="letter">US Letter (8.5 × 11 in)</option>
+              <option value="fit">Fit to image</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="lbl">Image quality</span>
+            <select class="input" id="p-quality">
+              <option value="0.92">High — sharper, larger file</option>
+              <option value="0.85" selected>Balanced — recommended</option>
+              <option value="0.7">Small file — email friendly</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="btn-row" style="margin-top:18px">
+          <button class="btn" type="button" id="p-go" disabled>Create PDF</button>
+          <button class="btn ghost" type="button" id="p-clear" disabled>Remove all</button>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);margin:12px 0 0">
+          Each page is a JPEG image inside the PDF. Text in a photo stays a picture — this tool does not OCR it.
+        </p>
+      </section>
+
+      <section aria-labelledby="r-head">
+        <div class="summary">
+          <div class="cap">Result</div>
+          <div class="big" id="p-status">Waiting for images</div>
+          <div class="sub" id="p-sub">Add at least one image to create a PDF.</div>
+          <ul class="jobs" id="p-jobs"></ul>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2 id="r-head">Download</h2>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-soft);margin:0 0 12px" id="p-dl-note">
+            The PDF appears here when it is ready. It stays in this tab until you close the page.
+          </p>
+          <a class="btn" id="p-dl" href="#" download="images.pdf" hidden>Download PDF</a>
+          <p style="font-size:.78rem;color:var(--muted);margin:12px 0 0">
+            On some phones the download opens the file in your PDF viewer instead of saving it — use that viewer’s share
+            or save button.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+
+    <section class="card prose">
+      <h2>How an image becomes a PDF here</h2>
+      <p>There is no server doing the work. When you press <strong>Create PDF</strong>, the page does three things in
+        your browser’s memory:</p>
+      <ol>
+        <li><strong>Decode.</strong> Each file is read with the browser’s own image decoder, so a phone photo, a
+          screenshot or an export from Photoshop all arrive as pixels.</li>
+        <li><strong>Draw and compress.</strong> The picture is drawn onto a canvas, flattened onto white (so a PNG with
+          a transparent background does not turn black), and re-encoded as a JPEG at the quality you picked.</li>
+        <li><strong>Assemble.</strong> The JPEG bytes are written straight into a PDF structure — one image object per
+          page, a page tree, a cross-reference table — and handed to you as a download. This is why the result opens in
+          Acrobat, Preview, Chrome or on a phone without repair prompts: it is a standard PDF 1.4 file with JPEG
+          (DCTDecode) images, not a screenshot or a print-to-PDF trick.</li>
+      </ol>
+
+      <h3>Page layouts</h3>
+      <ul>
+        <li><strong>A4 / US Letter</strong> — the picture is scaled to fit inside the page with a 24 pt margin and
+          centred. If the photo is wider than it is tall, that single page turns landscape so you do not get a postage
+          stamp in the middle of a portrait sheet.</li>
+        <li><strong>Fit to image</strong> — every page is exactly the shape of its picture, filling the sheet
+          edge-to-edge. Good for comics, slide screenshots and photo books.</li>
+      </ul>
+
+      <h3>When this is the wrong tool</h3>
+      <p>If you need the text inside a scan to be searchable, you need OCR — this tool keeps the text as pixels.
+        If you need to compress a PDF that already exists, or split one, that is a different job. And if the source is
+        a HEIC file straight from an iPhone camera, convert it first (or use the phone’s own “Save as PDF” share
+        action) — most desktop browsers cannot decode HEIC.</p>
+
+      <h3>Privacy, plainly</h3>
+      <p>Files you pick never leave the device: nothing is sent anywhere, because this page has no backend to send to.
+        Id documents, payslips, medical letters and passport photos are exactly the kind of thing people are nervous
+        about uploading to a converter site; here there is no upload at all. Close the tab and the images are gone from
+        memory. The only thing kept is an optional nothing — this tool does not even store your file names.</p>
+
+      <p class="note">A PDF built this way is an image-only document. Signatures, form fields and selectable text are
+        not included, and scanned photos will look like scanned photos.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is there a limit on how many images or how large?</summary>
+        <p>The practical limit is your device’s memory, not a quota. Forty phone photos in one PDF is fine on a laptop;
+          very old phones start to struggle above roughly ten 12-megapixel photos at once. Each image is resized to at
+          most 1800 px on the long edge, which keeps an A4 page at about 200 dpi.</p>
+      </details>
+      <details>
+        <summary>Do my photos get uploaded anywhere?</summary>
+        <p>No. The conversion happens entirely in this tab with JavaScript and canvas. There is no server, no analytics
+          call carrying your files, and no account.</p>
+      </details>
+      <details>
+        <summary>Can I change the page order?</summary>
+        <p>Yes — use the ↑ and ↓ buttons on each image before you create the PDF. The list order is the page order.</p>
+      </details>
+      <details>
+        <summary>Why is the file bigger than I expected?</summary>
+        <p>Images are stored at the quality you choose. “Balanced” is a good compromise; “Small file” noticeably shrinks
+          a photo-heavy PDF but softens fine detail. Reducing the number of pages is the biggest saving.</p>
+      </details>
+      <details>
+        <summary>Can I add a password to the PDF?</summary>
+        <p>Not here. Encryption needs a PDF library and a cipher that browsers do not ship in a simple form. Create the
+          PDF first, then set a password with your PDF app (Preview, Acrobat, or your phone’s file tools).</p>
+      </details>
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>Yes, once the page has loaded. Everything it needs is in the page and the site’s stylesheet.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">Free browser tools for everyday admin. Your files stay on your device.</p>
+      </div>
+      <div>
+        <h4>English tools</h4>
+        <ul>
+          <li><a href="image-compressor.html">Image compressor</a></li>
+          <li><a href="image-to-pdf.html">Image to PDF</a></li>
+          <li><a href="invoice-generator.html">Invoice generator</a></li>
+          <li><a href="youtube-thumbnail.html">YouTube thumbnail downloader</a></li>
+          <li><a href="compound-interest.html">Compound interest calculator</a></li>
+          <li><a href="hourly-to-salary.html">Hourly to salary calculator</a></li>
+          <li><a href="korea-travel-budget.html">Korea travel budget</a></li>
+          <li><a href="../kname.html">Korean name generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../index.html">한국어 도구 모음</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — generated documents are yours; check them before you rely on them.</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var MAX_IMAGES = 40;
+  var MAX_EDGE_PX = 1800;      // longest side of the embedded JPEG
+  var MARGIN_PT = 24;          // page margin for A4 / Letter
+  var A4 = { w: 595.28, h: 841.89 };
+  var LETTER = { w: 612, h: 792 };
+
+  var state = { items: [], url: null, busy: false };
+  var el = {
+    drop: document.getElementById('drop'),
+    input: document.getElementById('p-file'),
+    list: document.getElementById('file-list'),
+    count: document.getElementById('f-count'),
+    size: document.getElementById('p-size'),
+    quality: document.getElementById('p-quality'),
+    go: document.getElementById('p-go'),
+    clear: document.getElementById('p-clear'),
+    status: document.getElementById('p-status'),
+    sub: document.getElementById('p-sub'),
+    jobs: document.getElementById('p-jobs'),
+    dl: document.getElementById('p-dl'),
+    dlNote: document.getElementById('p-dl-note')
+  };
+
+  function bytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+    return (n / 1024 / 1024).toFixed(2) + ' MB';
+  }
+
+  /* ---------- image intake ---------- */
+
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    var room = MAX_IMAGES - state.items.length;
+    if (room <= 0) {
+      window.showToast('Up to ' + MAX_IMAGES + ' images at a time');
+      return;
+    }
+    var accepted = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name); });
+    var skipped = files.length - accepted.length;
+    accepted = accepted.slice(0, room);
+
+    accepted.forEach(function (file) {
+      var item = {
+        id: 'i' + Math.random().toString(36).slice(2, 9),
+        name: file.name || 'image',
+        file: file,
+        url: URL.createObjectURL(file),
+        w: 0, h: 0, ok: false, err: ''
+      };
+      state.items.push(item);
+      var img = new Image();
+      img.onload = function () {
+        item.w = img.naturalWidth;
+        item.h = img.naturalHeight;
+        item.ok = item.w > 0 && item.h > 0;
+        if (!item.ok) item.err = 'Could not read this image';
+        render();
+      };
+      img.onerror = function () {
+        item.ok = false;
+        item.err = 'Format not supported by this browser';
+        render();
+      };
+      img.src = item.url;
+    });
+
+    if (skipped > 0) window.showToast(skipped + ' file(s) skipped — images only');
+    else if (room < accepted.length) window.showToast('Only ' + room + ' more image(s) fit');
+    render();
+  }
+
+  function move(id, dir) {
+    var i = state.items.findIndex(function (x) { return x.id === id; });
+    var j = i + dir;
+    if (i < 0 || j < 0 || j >= state.items.length) return;
+    var tmp = state.items[i];
+    state.items[i] = state.items[j];
+    state.items[j] = tmp;
+    render();
+  }
+
+  function remove(id) {
+    var i = state.items.findIndex(function (x) { return x.id === id; });
+    if (i < 0) return;
+    URL.revokeObjectURL(state.items[i].url);
+    state.items.splice(i, 1);
+    render();
+  }
+
+  function clearAll() {
+    state.items.forEach(function (it) { URL.revokeObjectURL(it.url); });
+    state.items = [];
+    if (state.url) { URL.revokeObjectURL(state.url); state.url = null; }
+    el.dl.hidden = true;
+    el.dl.removeAttribute('href');
+    render();
+    setStatus('Waiting for images', 'Add at least one image to create a PDF.');
+    el.jobs.innerHTML = '';
+  }
+
+  /* ---------- rendering ---------- */
+
+  function render() {
+    var list = el.list;
+    list.innerHTML = '';
+    state.items.forEach(function (item, idx) {
+      var li = document.createElement('li');
+
+      var thumb = document.createElement('img');
+      thumb.src = item.url;
+      thumb.alt = '';
+      li.appendChild(thumb);
+
+      var meta = document.createElement('span');
+      meta.className = 'meta';
+      var nm = document.createElement('span');
+      nm.className = 'nm';
+      nm.textContent = (idx + 1) + '. ' + item.name;
+      var dim = document.createElement('span');
+      dim.className = 'dim';
+      dim.textContent = item.err ? item.err
+        : (item.ok ? (item.w + ' × ' + item.h + ' px · ' + bytes(item.file.size)) : 'reading…');
+      meta.appendChild(nm);
+      meta.appendChild(dim);
+      li.appendChild(meta);
+
+      li.appendChild(btn('↑', 'Move up', idx === 0, function () { move(item.id, -1); }));
+      li.appendChild(btn('↓', 'Move down', idx === state.items.length - 1, function () { move(item.id, 1); }));
+      var del = btn('✕', 'Remove', false, function () { remove(item.id); });
+      del.className = 'icon-btn del';
+      li.appendChild(del);
+
+      list.appendChild(li);
+    });
+
+    var n = state.items.length;
+    el.count.textContent = n === 0 ? 'No images yet' : n + (n === 1 ? ' image' : ' images');
+    el.go.disabled = n === 0 || state.busy;
+    el.clear.disabled = n === 0 || state.busy;
+  }
+
+  function btn(label, title, disabled, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'icon-btn';
+    b.textContent = label;
+    b.title = title;
+    b.setAttribute('aria-label', title);
+    b.disabled = !!disabled;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function setStatus(big, sub) {
+    el.status.textContent = big;
+    el.sub.textContent = sub;
+  }
+
+  /* ---------- PDF writer (no library, JPEG-in-PDF) ---------- */
+
+  function dataUrlToBytes(dataUrl) {
+    var comma = dataUrl.indexOf(',');
+    var bin = atob(dataUrl.slice(comma + 1));
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function pad10(n) {
+    var s = String(n);
+    while (s.length < 10) s = '0' + s;
+    return s;
+  }
+
+  function fmt(n) {
+    return (Math.round(n * 100) / 100).toString();
+  }
+
+  /*
+   * pages: [{ jpeg: Uint8Array, pxW, pxH, pageW, pageH, drawW, drawH, x, y }]
+   * Returns an array of Uint8Array chunks ready for a Blob.
+   */
+  function buildPdf(pages, title) {
+    var enc = new TextEncoder();
+    var chunks = [];
+    var offset = 0;
+    var objOff = {};
+
+    function put(str) { var b = enc.encode(str); chunks.push(b); offset += b.length; }
+    function putBytes(b) { chunks.push(b); offset += b.length; }
+    function startObj(id) { objOff[id] = offset; put(id + ' 0 obj\n'); }
+    function endObj() { put('\nendobj\n'); }
+
+    var total = pages.length;
+    var infoId = 2 + total * 3 + 1;
+
+    put('%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n');
+
+    startObj(1);
+    put('<< /Type /Catalog /Pages 2 0 R >>');
+    endObj();
+
+    var kids = [];
+    for (var i = 0; i < total; i++) kids.push((3 + i * 3) + ' 0 R');
+    startObj(2);
+    put('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + total + ' >>');
+    endObj();
+
+    pages.forEach(function (p, i) {
+      var pageId = 3 + i * 3;
+      var contentId = pageId + 1;
+      var imageId = pageId + 2;
+
+      startObj(pageId);
+      put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + fmt(p.pageW) + ' ' + fmt(p.pageH) + ']' +
+          ' /Resources << /XObject << /Im0 ' + imageId + ' 0 R >> /ProcSet [/PDF /ImageC] >>' +
+          ' /Contents ' + contentId + ' 0 R >>');
+      endObj();
+
+      var content = 'q\n' + fmt(p.drawW) + ' 0 0 ' + fmt(p.drawH) + ' ' + fmt(p.x) + ' ' + fmt(p.y) + ' cm\n/Im0 Do\nQ\n';
+      var contentBytes = enc.encode(content);
+      startObj(contentId);
+      put('<< /Length ' + contentBytes.length + ' >>\nstream\n');
+      putBytes(contentBytes);
+      put('endstream');
+      endObj();
+
+      startObj(imageId);
+      put('<< /Type /XObject /Subtype /Image /Width ' + p.pxW + ' /Height ' + p.pxH +
+          ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.jpeg.length + ' >>\nstream\n');
+      putBytes(p.jpeg);
+      put('\nendstream');
+      endObj();
+    });
+
+    startObj(infoId);
+    put('<< /Producer (LifeTool image-to-pdf) /Title (' + (title || 'Images').replace(/[()\\]/g, '') + ') >>');
+    endObj();
+
+    var xrefStart = offset;
+    var maxObj = infoId;
+    put('xref\n0 ' + (maxObj + 1) + '\n');
+    put('0000000000 65535 f \n');
+    for (var n = 1; n <= maxObj; n++) {
+      put(pad10(objOff[n] || 0) + ' 00000 n \n');
+    }
+    put('trailer\n<< /Size ' + (maxObj + 1) + ' /Root 1 0 R /Info ' + infoId + ' 0 R >>\n');
+    put('startxref\n' + xrefStart + '\n%%EOF\n');
+
+    return chunks;
+  }
+
+  /* ---------- page geometry ---------- */
+
+  function geometry(mode, w, h) {
+    if (mode === 'fit') {
+      var s = A4.h / Math.max(w, h);
+      var pw = w * s, ph = h * s;
+      return { pageW: pw, pageH: ph, drawW: pw, drawH: ph, x: 0, y: 0, pxLong: Math.min(MAX_EDGE_PX, Math.max(w, h)) };
+    }
+    var base = mode === 'letter' ? LETTER : A4;
+    var landscape = w > h;
+    var pageW = landscape ? base.h : base.w;
+    var pageH = landscape ? base.w : base.h;
+    var availW = pageW - MARGIN_PT * 2;
+    var availH = pageH - MARGIN_PT * 2;
+    var scale = Math.min(availW / w, availH / h);
+    var drawW = w * scale, drawH = h * scale;
+    return {
+      pageW: pageW, pageH: pageH, drawW: drawW, drawH: drawH,
+      x: (pageW - drawW) / 2, y: (pageH - drawH) / 2,
+      pxLong: Math.min(MAX_EDGE_PX, Math.round(Math.max(drawW, drawH) / 72 * 200))
+    };
+  }
+
+  function loadImage(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('Could not decode the image')); };
+      img.src = url;
+    });
+  }
+
+  function renderJpeg(img, pxLong, quality) {
+    var w = img.naturalWidth, h = img.naturalHeight;
+    var longSide = Math.max(w, h);
+    var scale = Math.min(1, pxLong / longSide);
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return { bytes: dataUrlToBytes(canvas.toDataURL('image/jpeg', quality)), w: cw, h: ch };
+  }
+
+  /* ---------- main ---------- */
+
+  function nextFrame() {
+    return new Promise(function (r) { setTimeout(r, 0); });
+  }
+
+  async function createPdf() {
+    if (state.busy || state.items.length === 0) return;
+    var good = state.items.filter(function (it) { return it.ok; });
+    if (good.length === 0) {
+      setStatus('Nothing to convert', 'None of the selected files could be read as an image.');
+      return;
+    }
+
+    state.busy = true;
+    el.go.disabled = true;
+    el.clear.disabled = true;
+    el.dl.hidden = true;
+    el.jobs.innerHTML = '';
+    if (state.url) { URL.revokeObjectURL(state.url); state.url = null; }
+
+    var mode = el.size.value;
+    var quality = parseFloat(el.quality.value) || 0.85;
+    var pages = [];
+    setStatus('Building PDF…', 'Page 0 of ' + good.length);
+
+    try {
+      for (var i = 0; i < good.length; i++) {
+        var item = good[i];
+        var img = await loadImage(item.url);
+        var g = geometry(mode, img.naturalWidth, img.naturalHeight);
+        var made = renderJpeg(img, g.pxLong, quality);
+        pages.push({
+          jpeg: made.bytes,
+          pxW: made.w,
+          pxH: made.h,
+          pageW: g.pageW, pageH: g.pageH,
+          drawW: g.drawW, drawH: g.drawH,
+          x: g.x, y: g.y
+        });
+        addJob(item.name + ' · page ' + (i + 1));
+        setStatus('Building PDF…', 'Page ' + (i + 1) + ' of ' + good.length);
+        await nextFrame();
+      }
+
+      var chunks = buildPdf(pages, 'Images (' + pages.length + ' pages)');
+      var blob = new Blob(chunks, { type: 'application/pdf' });
+      state.url = URL.createObjectURL(blob);
+      el.dl.href = state.url;
+      el.dl.download = 'images-' + pages.length + 'p.pdf';
+      el.dl.hidden = false;
+      el.dlNote.textContent = pages.length + ' page' + (pages.length === 1 ? '' : 's') + ' · ' + bytes(blob.size) +
+        ' · built on this device.';
+      setStatus('PDF ready', pages.length + ' page' + (pages.length === 1 ? '' : 's') + ' · ' + bytes(blob.size));
+      if (pages.length < state.items.length) {
+        window.showToast((state.items.length - pages.length) + ' unreadable image(s) left out');
+      }
+    } catch (err) {
+      setStatus('Could not build the PDF', (err && err.message) || 'Something went wrong while reading the images.');
+    } finally {
+      state.busy = false;
+      render();
+    }
+  }
+
+  function addJob(text) {
+    var li = document.createElement('li');
+    li.className = 'ok';
+    li.innerHTML = '<span class="tick">✓</span>';
+    li.appendChild(document.createTextNode(text));
+    el.jobs.appendChild(li);
+  }
+
+  /* ---------- wiring ---------- */
+
+  el.drop.addEventListener('click', function () { el.input.click(); });
+  el.drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.input.click(); }
+  });
+  el.input.addEventListener('change', function () {
+    addFiles(el.input.files);
+    el.input.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    el.drop.addEventListener(ev, function (e) {
+      e.preventDefault();
+      el.drop.classList.add('over');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    el.drop.addEventListener(ev, function (e) {
+      e.preventDefault();
+      el.drop.classList.remove('over');
+    });
+  });
+  el.drop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('drop', function (e) { e.preventDefault(); });
+
+  el.go.addEventListener('click', createPdf);
+  el.clear.addEventListener('click', clearAll);
+
+  render();
+})();
+</script>
+</body>
+</html>
