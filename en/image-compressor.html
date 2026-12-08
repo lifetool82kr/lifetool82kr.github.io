@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Compressor &amp; Resizer — JPG, PNG, WebP in Your Browser | LifeTool</title>
+<meta name="description" content="Compress and resize JPG, PNG and WebP images for free. Choose quality, maximum width and height, and convert to WebP, then download the smaller file. Nothing is uploaded — the work happens in your browser.">
+<meta name="keywords" content="image compressor, compress jpg, compress png, resize image, reduce photo size, convert to webp, free image resizer, no upload, browser image compressor">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/en/image-compressor.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="Free Image Compressor &amp; Resizer — no upload">
+<meta property="og:description" content="Shrink photos for email and websites in your browser. Quality and size control, WebP output, batch download.">
+<meta property="og:url" content="https://lifetool82kr.github.io/en/image-compressor.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<style>
+  .drop {
+    display: grid; place-items: center; gap: 6px; text-align: center;
+    padding: 26px 18px; border-radius: var(--radius); cursor: pointer;
+    background: #f7f9ff; border: 1.5px dashed #c9d4ee; color: var(--ink-soft);
+  }
+  .drop:hover, .drop.over { border-color: var(--brand); background: var(--brand-soft); }
+  .drop strong { font-size: 1rem; color: var(--ink); }
+  .drop .sub { font-size: .84rem; color: var(--muted); }
+  .drop .big-icon { font-size: 1.8rem; line-height: 1; }
+  .ic-list { display: grid; gap: 10px; margin-top: 4px; }
+  .ic-item {
+    display: grid; grid-template-columns: 56px 1fr auto auto; gap: 10px; align-items: center;
+    padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff;
+  }
+  .ic-thumb {
+    width: 56px; height: 56px; border-radius: 8px; object-fit: cover;
+    background: #eef1f9; border: 1px solid var(--line);
+  }
+  .ic-name { font-size: .88rem; font-weight: 700; word-break: break-all; line-height: 1.35; }
+  .ic-dims, .ic-sizes { font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ic-sizes strong { color: var(--ink); }
+  .ic-save { color: var(--mint); font-weight: 700; }
+  .ic-dl { padding: 8px 12px; font-size: .82rem; }
+  .ic-x {
+    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 1rem;
+    cursor: pointer; padding: 6px 8px; border-radius: 8px;
+  }
+  .ic-x:hover { background: #fff0ec; color: var(--rose); }
+  .ic-error { font-size: .8rem; color: var(--rose); }
+  .ic-summary {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline;
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed #dde3f2;
+    font-size: .88rem; color: var(--ink-soft);
+  }
+  .ic-summary b { font-variant-numeric: tabular-nums; }
+  .quality-row { display: flex; align-items: center; gap: 12px; }
+  .quality-row input[type="range"] { flex: 1; accent-color: var(--brand); }
+  .quality-row .q-val {
+    min-width: 54px; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .two-col { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 420px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="image-compressor.html" aria-current="page">🖼️ Compress</a>
+      <a class="tab" href="invoice-generator.html">🧾 Invoice</a>
+      <a class="tab" href="korea-travel-budget.html">🇰🇷 Korea Budget</a>
+      <a class="tab" href="../kname.html">K-Name</a>
+      <a class="tab" href="../index.html">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">ON-DEVICE · FREE · NO WATERMARK</span>
+      <h1>Image Compressor &amp; Resizer</h1>
+      <p class="lede">Make a photo small enough to email or quick enough for a website. Pick your files, set a quality
+        level and a maximum size, and download. Your images are read and re-encoded by this browser tab — they are not
+        uploaded anywhere.</p>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card" aria-labelledby="ic-setup">
+        <div class="card-head">
+          <h2 id="ic-setup">1. Choose images &amp; settings</h2>
+          <span class="hint">JPG · PNG · WebP</span>
+        </div>
+
+        <label class="drop" id="drop" for="file-input" tabindex="0">
+          <span class="big-icon" aria-hidden="true">🖼️</span>
+          <strong>Drop photos here, or tap to choose</strong>
+          <span class="sub">Several files at once is fine · originals are never changed</span>
+          <input id="file-input" type="file" accept="image/*" multiple class="sr-only">
+        </label>
+
+        <label class="field" style="margin-top:16px">
+          <span class="lbl">Quality <span id="q-note" style="font-weight:400;color:var(--muted)">— 80% is a good balance</span></span>
+          <span class="quality-row">
+            <input id="quality" type="range" min="10" max="100" step="5" value="80">
+            <span class="q-val" id="q-val">80%</span>
+          </span>
+        </label>
+
+        <div class="two-col">
+          <label class="field">
+            <span class="lbl">Max width (px)</span>
+            <input class="input" id="max-w" type="number" inputmode="numeric" min="0" step="10" value="1920" placeholder="0 = keep">
+          </label>
+          <label class="field">
+            <span class="lbl">Max height (px)</span>
+            <input class="input" id="max-h" type="number" inputmode="numeric" min="0" step="10" value="1920" placeholder="0 = keep">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="lbl">Output format</span>
+          <select class="input" id="format">
+            <option value="image/jpeg">JPG — smallest for photos</option>
+            <option value="image/webp" selected>WebP — smallest overall (modern browsers)</option>
+            <option value="image/png">PNG — lossless, keeps transparency</option>
+          </select>
+        </label>
+
+        <p style="font-size:.8rem;color:var(--muted);margin:0">
+          Set either box to <strong>0</strong> to leave that dimension alone. Images are only ever scaled down, never stretched.
+          With JPG, transparent areas become white.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="ic-result">
+        <div class="card-head">
+          <h2 id="ic-result">2. Download the smaller files</h2>
+          <span class="hint" id="ic-count">No files yet</span>
+        </div>
+        <div class="ic-list" id="ic-list">
+          <p style="color:var(--muted);font-size:.9rem;margin:0">Compressed images will appear here with their before and after size.</p>
+        </div>
+        <div class="ic-summary" id="ic-summary" hidden></div>
+        <div class="btn-row" style="margin-top:14px">
+          <a class="btn" id="dl-all" hidden download>Download all</a>
+          <button class="btn ghost" id="clear-all" type="button" hidden>Clear</button>
+        </div>
+        <p style="font-size:.8rem;color:var(--muted);margin:14px 0 0">
+          If a download does not start, your browser may be blocking multiple downloads — allow them for this site, or
+          use the button on each file.
+        </p>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+
+    <section class="card prose">
+      <h2>How the compression works</h2>
+      <p>Your browser decodes the picture, draws it onto a canvas at the size you asked for, and re-encodes it with the
+        quality you chose. That is the same operation an image editor does when you use “Save for web”. Because the tab
+        has the file already, there is no round trip: a 5 MB photo usually comes out in a second or two.</p>
+      <p><strong>Which format?</strong> WebP usually beats JPG at the same quality by 25–35% and is supported everywhere
+        these days. Choose JPG if the file has to open in an old program such as Word 2007 or an older email client.
+        Choose PNG only when you need transparency or a screenshot with crisp text — PNG ignores the quality slider,
+        so the size reduction there comes from the pixel limit alone.</p>
+      <p><strong>What quality should I use?</strong> 75–85% is where most photos stop looking different to the eye.
+        Below 60% you will see blocks in gradients and around sharp edges. For a large hero image on a website, 70% at
+        1600 px wide is often better than 90% at 3000 px.</p>
+      <p><strong>Exact pixel limits.</strong> Many forms ask for a photo “under 200 KB” or “no wider than 1000 px”.
+        Set the width limit first; if the file is still too big, lower the quality in steps of 10 and check the size
+        shown next to the file.</p>
+      <p class="note">Your files never leave the device. Nothing is stored after you close the tab, and there is no
+        upload, account or history on the server side — there is no server side.</p>
+
+      <h3>Small print</h3>
+      <ul>
+        <li>Animated GIFs are converted to a single still frame.</li>
+        <li>HEIC photos from some iPhones may not decode in every browser; export as JPG from the Photos app first.</li>
+        <li>Extremely large images (over about 40 megapixels) can run out of memory on phones — resize in two steps or use a computer.</li>
+        <li>The original file is never modified; you are always downloading a new copy.</li>
+      </ul>
+    </section>
+
+    <section class="card faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is there a file size or number limit?</summary>
+        <p>No fixed limit — it depends on your device's memory. A dozen 12-megapixel photos at once is comfortable on a laptop; on an older phone, do a few at a time.</p>
+      </details>
+      <details>
+        <summary>Are my photos uploaded to a server?</summary>
+        <p>No. The image is read with the browser's own file API and processed in the page. You can even turn off the network after the page has loaded and it will still work.</p>
+      </details>
+      <details>
+        <summary>Why did my PNG get bigger?</summary>
+        <p>Re-encoding a PNG sometimes produces a larger file than the original if the original was already optimised. In that case choose WebP, or keep the original.</p>
+      </details>
+      <details>
+        <summary>Can I keep the photo's metadata?</summary>
+        <p>No — the re-encoded image drops EXIF data such as GPS location and camera model. That is usually good for privacy, but it also removes the rotation flag, which is why the browser applies rotation before resizing.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">Free browser tools for everyday admin. Your files stay on your device.</p>
+      </div>
+      <div>
+        <h4>English tools</h4>
+        <ul>
+          <li><a href="image-compressor.html">Image compressor</a></li>
+          <li><a href="invoice-generator.html">Invoice generator</a></li>
+          <li><a href="korea-travel-budget.html">Korea travel budget</a></li>
+          <li><a href="../kname.html">Korean name generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../index.html">한국어 도구 모음</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var drop = document.getElementById('drop');
+  var input = document.getElementById('file-input');
+  var quality = document.getElementById('quality');
+  var qVal = document.getElementById('q-val');
+  var maxW = document.getElementById('max-w');
+  var maxH = document.getElementById('max-h');
+  var format = document.getElementById('format');
+  var list = document.getElementById('ic-list');
+  var summary = document.getElementById('ic-summary');
+  var countEl = document.getElementById('ic-count');
+  var dlAll = document.getElementById('dl-all');
+  var clearAll = document.getElementById('clear-all');
+
+  var items = [];
+  var uid = 0;
+  var timer = null;
+
+  function humanSize(bytes) {
+    if (!bytes) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes < 10240 ? 1 : 0) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function num(el) {
+    var v = parseInt(el.value, 10);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  function extFor(type) {
+    if (type === 'image/jpeg') return '.jpg';
+    if (type === 'image/webp') return '.webp';
+    if (type === 'image/png') return '.png';
+    return '.img';
+  }
+
+  function baseName(name) {
+    return name.replace(/\.[^.]+$/, '') || 'image';
+  }
+
+  function decode(file) {
+    if (window.createImageBitmap) {
+      var p;
+      try {
+        p = createImageBitmap(file, { imageOrientation: 'from-image' });
+      } catch (e) {
+        p = createImageBitmap(file);
+      }
+      return p.catch(function () {
+        return decodeWithImg(file);
+      });
+    }
+    return decodeWithImg(file);
+  }
+
+  function decodeWithImg(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('decode'));
+      };
+      img.src = url;
+    });
+  }
+
+  function toBlob(canvas, type, q) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) {
+        if (blob) resolve(blob);
+        else reject(new Error('encode'));
+      }, type, q);
+    });
+  }
+
+  async function processItem(item) {
+    var file = item.file;
+    item.error = null;
+    try {
+      var src = await decode(file);
+      var sw = src.width || src.naturalWidth;
+      var sh = src.height || src.naturalHeight;
+      if (!sw || !sh) throw new Error('decode');
+
+      var wLimit = num(maxW);
+      var hLimit = num(maxH);
+      var scale = 1;
+      if (wLimit > 0) scale = Math.min(scale, wLimit / sw);
+      if (hLimit > 0) scale = Math.min(scale, hLimit / sh);
+      scale = Math.min(scale, 1);
+
+      var w = Math.max(1, Math.round(sw * scale));
+      var h = Math.max(1, Math.round(sh * scale));
+
+      var canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      var ctx = canvas.getContext('2d');
+      if (format.value === 'image/jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(src, 0, 0, w, h);
+
+      if (typeof src.close === 'function') src.close();
+
+      var type = format.value;
+      var q = quality.value / 100;
+      var blob = await toBlob(canvas, type, q);
+
+      if (item.url) URL.revokeObjectURL(item.url);
+      item.url = URL.createObjectURL(blob);
+      item.blob = blob;
+      item.outW = w;
+      item.outH = h;
+      item.srcW = sw;
+      item.srcH = sh;
+      item.outType = blob.type || type;
+      item.name = baseName(file.name) + '-' + w + 'x' + h + extFor(item.outType);
+    } catch (e) {
+      item.error = (e && e.message === 'decode')
+        ? 'This file could not be decoded here — try a JPG or PNG copy.'
+        : 'Could not process this file (the image may be too large for this device).';
+      item.blob = null;
+      if (item.url) { URL.revokeObjectURL(item.url); item.url = null; }
+    }
+    render();
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      items.forEach(processItem);
+    }, 220);
+  }
+
+  function render() {
+    list.innerHTML = '';
+
+    if (!items.length) {
+      var empty = document.createElement('p');
+      empty.style.cssText = 'color:var(--muted);font-size:.9rem;margin:0';
+      empty.textContent = 'Compressed images will appear here with their before and after size.';
+      list.appendChild(empty);
+      summary.hidden = true;
+      dlAll.hidden = true;
+      clearAll.hidden = true;
+      countEl.textContent = 'No files yet';
+      return;
+    }
+
+    var inBytes = 0, outBytes = 0, done = 0;
+
+    items.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'ic-item';
+
+      var thumb = document.createElement('img');
+      thumb.className = 'ic-thumb';
+      thumb.alt = '';
+      if (item.url) thumb.src = item.url;
+      row.appendChild(thumb);
+
+      var meta = document.createElement('div');
+      var nm = document.createElement('div');
+      nm.className = 'ic-name';
+      nm.textContent = item.file.name;
+      meta.appendChild(nm);
+
+      if (item.error) {
+        var err = document.createElement('div');
+        err.className = 'ic-error';
+        err.textContent = item.error;
+        meta.appendChild(err);
+      } else if (item.blob) {
+        var dims = document.createElement('div');
+        dims.className = 'ic-dims';
+        dims.textContent = item.srcW + '×' + item.srcH + ' → ' + item.outW + '×' + item.outH +
+          ' · ' + (item.outType.replace('image/', '').toUpperCase() || 'FILE');
+        meta.appendChild(dims);
+
+        var sizes = document.createElement('div');
+        sizes.className = 'ic-sizes';
+        sizes.innerHTML = humanSize(item.file.size) + ' → <strong>' + humanSize(item.blob.size) + '</strong> ';
+        var pct = item.file.size ? Math.round((1 - item.blob.size / item.file.size) * 100) : 0;
+        var save = document.createElement('span');
+        save.className = 'ic-save';
+        save.textContent = pct > 0 ? '−' + pct + '%' : '+' + Math.abs(pct) + '%';
+        if (pct <= 0) save.style.color = 'var(--rose)';
+        sizes.appendChild(save);
+        meta.appendChild(sizes);
+
+        inBytes += item.file.size;
+        outBytes += item.blob.size;
+        done++;
+      } else {
+        var wait = document.createElement('div');
+        wait.className = 'ic-dims';
+        wait.textContent = 'Compressing…';
+        meta.appendChild(wait);
+      }
+
+      row.appendChild(meta);
+
+      var dl = document.createElement('a');
+      dl.className = 'btn ghost ic-dl';
+      dl.textContent = 'Download';
+      dl.setAttribute('download', item.name || item.file.name);
+      if (item.url && item.blob) {
+        dl.href = item.url;
+      } else {
+        dl.setAttribute('aria-disabled', 'true');
+        dl.style.opacity = '.45';
+        dl.style.pointerEvents = 'none';
+      }
+      row.appendChild(dl);
+
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'ic-x';
+      x.setAttribute('aria-label', 'Remove ' + item.file.name);
+      x.textContent = '✕';
+      x.addEventListener('click', function () {
+        if (item.url) URL.revokeObjectURL(item.url);
+        items = items.filter(function (it) { return it.id !== item.id; });
+        render();
+      });
+      row.appendChild(x);
+
+      list.appendChild(row);
+    });
+
+    if (done) {
+      var pctAll = inBytes ? Math.round((1 - outBytes / inBytes) * 100) : 0;
+      summary.hidden = false;
+      summary.innerHTML = '<span><b>' + done + '</b> file' + (done > 1 ? 's' : '') + '</span>' +
+        '<span><b>' + humanSize(inBytes) + '</b> → <b>' + humanSize(outBytes) + '</b></span>' +
+        '<span>' + (pctAll > 0 ? '<b class="ic-save">' + pctAll + '%</b> smaller' : 'no size gain — try a lower quality') + '</span>';
+      dlAll.hidden = false;
+      dlAll.href = '#';
+      dlAll.textContent = 'Download all (' + done + ')';
+      clearAll.hidden = false;
+    } else {
+      summary.hidden = true;
+      dlAll.hidden = true;
+      clearAll.hidden = items.length === 0;
+    }
+
+    countEl.textContent = items.length + (items.length === 1 ? ' file' : ' files');
+  }
+
+  function addFiles(fileList) {
+    var added = 0;
+    Array.prototype.forEach.call(fileList, function (file) {
+      if (!file) return;
+      if (file.type && file.type.indexOf('image/') !== 0) {
+        if (!/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name)) return;
+      }
+      var item = { id: ++uid, file: file, blob: null, url: null, error: null };
+      items.push(item);
+      processItem(item);
+      added++;
+    });
+    if (added) render();
+  }
+
+  input.addEventListener('change', function () {
+    addFiles(input.files);
+    input.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) {
+      e.preventDefault();
+      drop.classList.add('over');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) {
+      e.preventDefault();
+      drop.classList.remove('over');
+    });
+  });
+  drop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      input.click();
+    }
+  });
+
+  quality.addEventListener('input', function () {
+    qVal.textContent = quality.value + '%';
+    schedule();
+  });
+  [maxW, maxH].forEach(function (el) {
+    el.addEventListener('input', schedule);
+  });
+  format.addEventListener('change', function () {
+    quality.disabled = format.value === 'image/png';
+    document.getElementById('q-note').textContent = format.value === 'image/png'
+      ? '— PNG ignores quality; the pixel limit does the work'
+      : '— 80% is a good balance';
+    schedule();
+  });
+  // initial label
+  quality.disabled = format.value === 'image/png';
+
+  dlAll.addEventListener('click', function (e) {
+    e.preventDefault();
+    var ready = items.filter(function (it) { return it.url && it.blob; });
+    ready.forEach(function (it, i) {
+      setTimeout(function () {
+        var a = document.createElement('a');
+        a.href = it.url;
+        a.download = it.name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }, i * 280);
+    });
+  });
+
+  clearAll.addEventListener('click', function () {
+    items.forEach(function (it) { if (it.url) URL.revokeObjectURL(it.url); });
+    items = [];
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -10,9 +10,15 @@
 | `calculator.html` | 프리랜서 3.3% 원천징수 실수령액 계산기 + 원하는 실수령액에서 계약금액 역산 |
 | `salary.html` | 2026 연봉·월급 실수령액 계산기 (4대보험·소득세·지방소득세, 부양가족 수, 연간 명세 표) |
 | `savings.html` | 적금·예금 만기 이자 계산기 (월 납입·거치, 단리·월복리·연복리, 일반과세 15.4%·비과세) |
+| `severance.html` | 2026 퇴직금 간편 계산기 (재직일수·평균임금 3개월, 상여금·연차수당 3/12, 1년 미만 경고) |
+| `unemployment.html` | 2026 실업급여 모의 계산기 (연령·가입기간별 소정급여일수, 상한 68,100원·하한 66,048원) |
 | `qr.html` | 무료 QR 코드 생성기 (URL·글자 → QR, PNG 저장, 크기·오류복원 수준 선택) |
 | `text.html` | 글자수 세기 (공백 포함·제외, 단어·줄 수, UTF-8/한글 2바이트) |
 | `kname.html` | Korean Name Generator (영어 UI, 성별·분위기·출생월 → 한글+로마자+뜻) |
+| `en/` | 영어권 글로벌 툴 허브 (English Free Tools Hub) |
+| `en/image-compressor.html` | 브라우저 이미지 압축·리사이즈 (Canvas, 서버 전송 없음, JPG/PNG/WebP) |
+| `en/invoice-generator.html` | 프리랜서 인보이스 생성기 (인쇄/PDF 저장, 10개 통화, 세금·할인) |
+| `en/korea-travel-budget.html` | 한국 여행 경비 계산기 (숙박·식비·교통·관광·쇼핑, 원/달러) |
 | `privacy.html` | 개인정보처리방침 (AdSense 대응) |
 | `404.html` | 없는 주소 안내 |
 
