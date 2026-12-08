@@ -499,12 +499,13 @@
     var r = window.__last;
     if (!r || !r.principal) { window.showToast('금액을 먼저 입력해 주세요'); return; }
     var i = currentInputs();
+    var taxLabel = i.taxMode === 'normal' ? '세금(15.4%)' : '세금(비과세 적용)';
     var lines = [
       (mode === 'save' ? '월 납입액: ' : '거치 원: ') + won(i.principal),
       '기간: ' + i.months + '개월 / 연이율: ' + i.rate + '%',
       '납입 원금: ' + won(r.principal),
       '세전 이자: ' + won(r.interest),
-      '세금(15.4%): -' + won(r.taxTotal),
+      taxLabel + ': -' + won(r.taxTotal),
       '세후 이자: ' + won(r.netInterest),
       '세후 만기 수령액: ' + won(r.total)
     ];
