@@ -109,12 +109,12 @@ main { padding: 26px 0 10px; }
 .card-head .hint { color: var(--muted); font-size: .85rem; }
 
 .grid { display: grid; gap: 14px; }
+.grid-2 { display: grid; gap: 16px; grid-template-columns: 1fr; }
 .grid-3 { grid-template-columns: 1fr; }
 @media (min-width: 720px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-2 { grid-template-columns: 1fr 1fr; }
 }
-.grid-2 { display: grid; gap: 16px; grid-template-columns: 1fr; }
 
 /* ---------- Tool launcher cards (home) ---------- */
 .tool-card {
