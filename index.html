@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LifeTool — 무료 생활 계산기·유틸리티 (3.3% 실수령액, QR 코드, 글자수, K-Name)</title>
-<meta name="description" content="프리랜서 3.3% 원천징수 실수령액 계산기, 무료 QR 코드 생성기, 글자수·바이트 세기, 영어 K-Name 생성기까지. 설치·로그인·광고 팝업 없이 브라우저에서 바로 쓰는 무료 생활 미니툴 모음.">
-<meta name="keywords" content="3.3% 계산기, 실수령액 계산기, 프리랜서 세금, QR 코드 생성기, 글자수 세기, 바이트 계산, 한국 이름 생성기, Korean name generator">
+<title>LifeTool — 무료 생활 계산기·유틸리티 (연봉 실수령액, 적금 이자, 3.3%, QR, 글자수)</title>
+<meta name="description" content="2026년 연봉·월급 실수령액 계산기, 적금·예금 만기 이자 계산기, 프리랜서 3.3% 원천징수 계산기, 무료 QR 코드 생성기, 글자수·바이트 세기, 영어 K-Name 생성기까지. 설치·로그인·광고 팝업 없이 브라우저에서 바로 쓰는 무료 생활 미니툴 모음.">
+<meta name="keywords" content="연봉 실수령액 계산기, 월급 실수령액, 4대보험 계산, 적금 이자 계산기, 예금 이자 계산기, 3.3% 계산기, 프리랜서 세금, QR 코드 생성기, 글자수 세기, 바이트 계산, 한국 이름 생성기, Korean name generator">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#3b5bfd">
 <link rel="canonical" href="https://lifetool82kr.github.io/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LifeTool">
 <meta property="og:title" content="LifeTool — 무료 생활 계산기·유틸리티">
-<meta property="og:description" content="3.3% 실수령액 계산기, 무료 QR 코드 생성기, 글자수 세기, K-Name 생성기. 설치 없이 바로 쓰는 무료 미니툴.">
+<meta property="og:description" content="연봉 실수령액, 적금 이자, 3.3% 실수령액, QR 코드, 글자수, K-Name. 설치 없이 바로 쓰는 무료 미니툴.">
 <meta property="og:url" content="https://lifetool82kr.github.io/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
@@ -30,7 +30,7 @@
   "@type": "WebSite",
   "name": "LifeTool",
   "url": "https://lifetool82kr.github.io/",
-  "description": "무료 생활 계산기와 유틸리티: 3.3% 실수령액 계산기, QR 코드 생성기, 글자수 세기, K-Name 생성기",
+  "description": "무료 생활 계산기와 유틸리티: 연봉·월급 실수령액 계산기, 적금·예금 이자 계산기, 3.3% 실수령액 계산기, QR 코드 생성기, 글자수 세기, K-Name 생성기",
   "inLanguage": ["ko", "en"]
 }
 </script>
@@ -43,8 +43,10 @@
   <div class="wrap header-inner">
     <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
     <nav class="tabs" aria-label="도구 목록">
-      <a class="tab" href="calculator.html">💰 실수령액</a>
-      <a class="tab" href="qr.html">⚡ QR 코드</a>
+      <a class="tab" href="calculator.html">💰 3.3%</a>
+      <a class="tab" href="salary.html">💼 연봉</a>
+      <a class="tab" href="savings.html">🏦 적금·예금</a>
+      <a class="tab" href="qr.html">⚡ QR</a>
       <a class="tab" href="text.html">🔤 글자수</a>
       <a class="tab" href="kname.html">🇰🇷 K-Name</a>
     </nav>
@@ -56,19 +58,33 @@
     <section class="hero">
       <span class="eyebrow">무료 · 설치 없이 바로 사용</span>
       <h1>생활 계산기 &amp; 유틸리티,<br>필요할 때 3초 만에</h1>
-      <p class="lede">프리랜서 세금 계산부터 QR 코드, 글자수 세기, 한국 이름 만들기까지.
+      <p class="lede">연봉 실수령액과 적금 이자, 프리랜서 3.3% 세금 계산부터 QR 코드, 글자수 세기, 한국 이름 만들기까지.
         회원가입도, 앱 설치도, 결제도 없습니다. 모든 계산은 지금 쓰고 계신 브라우저 안에서만 이루어지고,
         입력한 내용은 어디로도 전송되지 않습니다.</p>
     </section>
 
     <section aria-label="도구 모음">
       <div class="grid grid-3">
+        <a class="tool-card" href="salary.html">
+          <span class="icon" aria-hidden="true">💼</span>
+          <strong>2026 연봉·월급 실수령액 계산기</strong>
+          <span class="desc">2026년 4대보험 요율과 소득세·지방소득세를 반영해, 세전 연봉·월급에서 통장에 실제로 들어오는 금액을 계산합니다. 부양가족 수에 따라 소득세가 달라집니다.</span>
+          <span class="go">계산하기 →</span>
+        </a>
+        <a class="tool-card" href="savings.html">
+          <span class="icon" aria-hidden="true">🏦</span>
+          <strong>적금·예금 만기 이자 계산기</strong>
+          <span class="desc">월 납입액이나 거치금, 기간, 연이율을 넣으면 만기 이자와 세후 수령액을 계산합니다. 일반과세 15.4%와 비과세, 단리와 복리를 비교할 수 있습니다.</span>
+          <span class="go">계산하기 →</span>
+        </a>
         <a class="tool-card" href="calculator.html">
           <span class="icon" aria-hidden="true">💰</span>
           <strong>3.3% 실수령액 계산기</strong>
           <span class="desc">계약금액에서 원천징수 3.3%(소득세 3% + 지방소득세 0.3%)를 뺀 실수령액을 계산하고, 원하는 실수령액에서 계약금액을 역산합니다.</span>
           <span class="go">계산하기 →</span>
         </a>
+      </div>
+      <div class="grid grid-3" style="margin-top:14px">
         <a class="tool-card" href="qr.html">
           <span class="icon" aria-hidden="true">⚡</span>
           <strong>무료 QR 코드 생성기</strong>
@@ -81,8 +97,6 @@
           <span class="desc">공백 포함·제외 글자수, 단어 수, 줄 수, 바이트 수를 입력하는 동안 실시간으로 보여 줍니다. 자소서·블로그·SNS에 유용합니다.</span>
           <span class="go">세어 보기 →</span>
         </a>
-      </div>
-      <div class="grid grid-3" style="margin-top:14px">
         <a class="tool-card" href="kname.html">
           <span class="icon" aria-hidden="true">🇰🇷</span>
           <strong>K-Name Generator</strong>
@@ -100,6 +114,8 @@
         입력한 금액·텍스트·이름 같은 정보는 서버로 보내지 않고 저장하지도 않습니다. 그래서 로그인이 필요 없고, 인터넷이 느려도 금방 열립니다.</p>
       <h3>주로 이런 때 씁니다</h3>
       <ul>
+        <li><strong>연봉 협상·이직 앞두고</strong> — 연봉 3,600만원이면 월급이 실제로 얼마 들어오는지, 부양가족을 등록하면 세금이 얼마나 줄어드는지 확인할 때</li>
+        <li><strong>적금·예금 만기 계산</strong> — 월 30만원씩 24개월 적금의 세후 이자가 얼마인지, 1,000만원 예금을 3년 맡기면 얼마가 되는지 비교할 때</li>
         <li><strong>프리랜서·외주 작업 정산</strong> — 계약서에 적힌 금액에서 실제로 통장에 들어오는 금액이 얼마인지, 반대로 목표 실수령액을 채우려면 얼마를 청구해야 하는지 확인할 때</li>
         <li><strong>QR 코드가 급할 때</strong> — 매장 메뉴판, 명함, 이벤트 링크, SNS 주소를 휴대폰으로 찍어 이동시키는 코드가 필요할 때</li>
         <li><strong>글자수 제한이 있는 원고</strong> — 자기소개서 1,000자, 블로그·SNS 글자 제한, 제출용 양식의 바이트 제한을 넘지 않는지 확인할 때</li>
@@ -123,6 +139,14 @@
         <p>네. 휴대폰 브라우저에서도 같은 화면으로 열리고, 홈 화면에 추가하면 앱처럼 쓸 수 있습니다.</p>
       </details>
       <details>
+        <summary>연봉 실수령액 계산기와 3.3% 계산기는 무엇이 다른가요?</summary>
+        <p>직장인(근로소득)은 <a href="salary.html">연봉 실수령액 계산기</a>로 4대보험과 근로소득세를 계산합니다. 사업자등록 없이 프리랜서로 용역비를 받아 3.3% 원천징수되는 경우에는 <a href="calculator.html">3.3% 계산기</a>를 쓰세요.</p>
+      </details>
+      <details>
+        <summary>적금 이자는 왜 예금보다 적나요?</summary>
+        <p>적금은 매달 돈이 들어가서 마지막에 넣은 돈에는 한 달치 이자만 붙기 때문입니다. 같은 금액·이율이면 예금 이자의 절반 남짓입니다. <a href="savings.html">적금·예금 이자 계산기</a>에서 두 방식을 직접 비교해 볼 수 있습니다.</p>
+      </details>
+      <details>
         <summary>3.3% 계산기는 어떤 경우에 쓰나요?</summary>
         <p>사업자등록 없이 개인 자격으로 프리랜서·외주 용역을 제공하고 원천징수 3.3%(소득세 3% + 지방소득세 0.3%)가 떼어지는 경우에 씁니다. 자세한 계산 방법은 <a href="calculator.html">실수령액 계산기</a> 페이지에 정리해 두었습니다.</p>
       </details>
@@ -143,6 +167,8 @@
         <h4>도구</h4>
         <ul>
           <li><a href="calculator.html">3.3% 실수령액 계산기</a></li>
+          <li><a href="salary.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="savings.html">적금·예금 만기 이자 계산기</a></li>
           <li><a href="qr.html">무료 QR 코드 생성기</a></li>
           <li><a href="text.html">글자수 세기</a></li>
           <li><a href="kname.html">K-Name Generator</a></li>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>적금·예금 만기 이자 계산기 (세후 실수령액, 2026) — LifeTool</title>
+<meta name="description" content="월 납입액이나 거치금, 기간, 연이율을 넣으면 적금·예금 만기 이자와 세후 실수령액을 바로 계산합니다. 일반과세 15.4%(이자소득세 14% + 지방소득세 1.4%)와 비과세를 선택할 수 있고, 단리·월복리·연복리 방식을 비교할 수 있습니다. 설치·로그인 없이 무료.">
+<meta name="keywords" content="적금 이자 계산기, 예금 이자 계산기, 만기 이자, 세후 이자, 이자소득세 15.4, 비과세, 단리 복리 계산, 적금 만기 수령액">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/savings.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="적금·예금 만기 이자 계산기 — LifeTool">
+<meta property="og:description" content="월 납입액·거치금, 기간, 연이율로 만기 이자와 세후 실수령액을 계산합니다.">
+<meta property="og:url" content="https://lifetool82kr.github.io/savings.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="적금·예금 만기 이자 계산기 — LifeTool">
+<meta name="twitter:description" content="세후 이자와 만기 수령액을 단리·복리로 비교해 계산합니다.">
+<meta name="twitter:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이자소득세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반과세의 경우 이자소득세 14%와 그 10%인 지방소득세 1.4%를 합쳐 이자의 15.4%를 뗍니다. 예를 들어 세전 이자가 10만원이면 세금 1만 5,400원을 빼고 8만 4,600원을 받습니다. 비과세종합저축 등 비과세 상품은 세금이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "적금 이자는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "적금은 매달 넣은 돈마다 이자가 붙는 기간이 달라서, 첫 회차는 전체 기간만큼, 마지막 회차는 한 달치만 이자가 붙습니다. 단리 기준으로 월 납입액 × 연이율 ÷ 12 × (개월수 × (개월수+1) ÷ 2)로 계산합니다. 예를 들어 월 30만원씩 12개월, 연 4%라면 이자는 300,000 × 0.04 ÷ 12 × 78 = 78,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단리와 복리는 얼마나 차이가 나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기간이 짧으면 차이가 거의 없습니다. 월 30만원씩 12개월, 연 4%라면 단리 이자는 78,000원, 월복리는 약 78,961원으로 1,000원 안팎 차이입니다. 36개월이면 단리 666,000원, 월복리 약 692,650원으로 2만 6천원 정도 차이가 납니다. 실제 은행 적금은 대부분 단리이고, 예금은 상품별로 단리·복리를 선택합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이자에 세금이 붙는 기준이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이자소득은 원칙적으로 15.4%로 분리과세되지만, 한 사람의 이자·배당소득이 연 2,000만원을 넘으면 다른 소득과 합쳐 종합과세됩니다. 또 만 65세 이상이나 장애인 등은 비과세종합저축(5,000만원 한도)을 이용할 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- 광고 코드 자리: AdSense 승인 후 주석을 풀고 ca-pub-XXXXXXXX 를 실제 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="도구 목록">
+      <a class="tab" href="calculator.html">💰 3.3%</a>
+      <a class="tab" href="salary.html">💼 연봉</a>
+      <a class="tab" href="savings.html" aria-current="page">🏦 적금·예금</a>
+      <a class="tab" href="qr.html">⚡ QR</a>
+      <a class="tab" href="text.html">🔤 글자수</a>
+      <a class="tab" href="kname.html">🇰🇷 K-Name</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">적금 · 예금 · 세후 기준</span>
+      <h1>적금·예금 만기 이자 계산기</h1>
+      <p class="lede">월 납입액(또는 거치금), 기간, 연이율을 넣으면 <strong>세전 이자</strong>와
+        <strong>세금을 뺀 세후 만기 수령액</strong>이 바로 나옵니다.
+        일반과세(15.4%)·비과세를 고르고, 단리와 복리도 비교해 보세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="calc-title">
+      <div class="card-head">
+        <h2 id="calc-title">계산기</h2>
+        <span class="hint">값을 바꾸면 바로 계산됩니다</span>
+      </div>
+
+      <div class="seg" role="group" aria-label="상품 종류">
+        <button type="button" id="mode-save" aria-pressed="true">적금 (매월 납입)</button>
+        <button type="button" id="mode-deposit" aria-pressed="false">예금 (목돈 거치)</button>
+      </div>
+
+      <label class="field">
+        <span class="lbl" id="amount-label">월 납입액</span>
+        <span class="input-wrap">
+          <input class="input input-amount" id="amount" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="0" aria-describedby="amount-help">
+          <span class="unit">원</span>
+        </span>
+        <span class="hint" id="amount-help" style="display:block;margin-top:6px;font-size:.82rem;color:var(--muted)">
+          숫자만 입력해도 콤마가 자동으로 붙습니다.
+        </span>
+      </label>
+
+      <div class="chips" role="group" aria-label="빠른 납입액" id="amount-chips">
+        <button type="button" class="chip" data-quick="100000">10만</button>
+        <button type="button" class="chip" data-quick="200000">20만</button>
+        <button type="button" class="chip" data-quick="300000">30만</button>
+        <button type="button" class="chip" data-quick="500000">50만</button>
+        <button type="button" class="chip" data-quick="1000000">100만</button>
+      </div>
+
+      <div class="grid grid-2">
+        <label class="field">
+          <span class="lbl">기간 (개월)</span>
+          <input class="input" id="months" type="number" inputmode="numeric" min="1" max="600" value="12">
+        </label>
+        <label class="field">
+          <span class="lbl">연이율 (%)</span>
+          <input class="input" id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="3.5">
+        </label>
+      </div>
+
+      <div class="chips" role="group" aria-label="빠른 기간" id="month-chips">
+        <button type="button" class="chip" data-months="6">6개월</button>
+        <button type="button" class="chip" data-months="12">12개월</button>
+        <button type="button" class="chip" data-months="24">24개월</button>
+        <button type="button" class="chip" data-months="36">36개월</button>
+        <button type="button" class="chip" data-months="60">60개월</button>
+      </div>
+
+      <div class="grid grid-2">
+        <label class="field">
+          <span class="lbl">이자 방식</span>
+          <select class="input" id="interest-mode">
+            <option value="simple" selected>단리 (은행 적금 기본)</option>
+            <option value="monthly">월복리</option>
+            <option value="yearly" id="opt-yearly" hidden>연복리</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="lbl">과세</span>
+          <select class="input" id="tax-mode">
+            <option value="normal" selected>일반과세 (15.4%)</option>
+            <option value="none">비과세 (0%)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="sub" id="result-label">세후 만기 수령액</div>
+        <div class="big" id="result-big">0<small>원</small></div>
+        <ul class="rows">
+          <li><span class="k" id="r-principal-k">납입 원금 합계</span><span class="v" id="r-principal">0원</span></li>
+          <li><span class="k">세전 이자</span><span class="v" id="r-interest">0원</span></li>
+          <li><span class="k">이자소득세 14%</span><span class="v minus" id="r-tax">-0원</span></li>
+          <li><span class="k">지방소득세 1.4%</span><span class="v minus" id="r-local">-0원</span></li>
+          <li><span class="k">세금 합계 (15.4%)</span><span class="v minus" id="r-tax-total">-0원</span></li>
+          <li><span class="k">세후 이자</span><span class="v" id="r-net-interest">0원</span></li>
+          <li class="total"><span class="k">세후 만기 수령액</span><span class="v" id="r-total">0원</span></li>
+        </ul>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn ghost" type="button" id="copy-result">결과 복사</button>
+          <button class="btn ghost" type="button" id="reset">초기화</button>
+        </div>
+      </div>
+
+      <div class="legal">
+        본 계산 결과는 참고용입니다. 실제 이자는 은행의 이자 계산 방식(월 단위·일 단위, 우대금리 조건)과
+        세금 처리에 따라 달라질 수 있으므로 가입 상품의 설명서와 만기 안내를 확인해 주세요.
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">광고 영역 (Google AdSense / 카카오 애드핏)</div>
+
+    <section class="card">
+      <div class="card-head"><h2 id="table-title">이율별 세후 이자 비교</h2></div>
+      <p class="hint" style="margin-top:-6px;color:var(--muted);font-size:.85rem" id="table-hint">
+        지금 입력한 금액·기간·이자 방식·과세 기준으로 연이율만 바꿔 비교한 표입니다.
+      </p>
+      <div class="table-scroll">
+        <table class="data" id="ref-table">
+          <caption class="sr-only">연이율별 세전·세후 이자와 만기 수령액</caption>
+          <thead>
+            <tr><th scope="col">연이율</th><th scope="col">세전 이자</th><th scope="col">세금</th><th scope="col">세후 이자</th><th scope="col">만기 수령액</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card prose">
+      <h2>적금과 예금, 이자 계산이 다릅니다</h2>
+      <p><strong>예금</strong>은 목돈을 한 번에 맡기므로 원금 전체에 같은 기간 이자가 붙습니다.
+        <strong>적금</strong>은 매달 돈이 들어가서, 먼저 넣은 돈은 오래, 마지막에 넣은 돈은 한 달만 이자가 붙습니다.
+        그래서 같은 금액·같은 이율이어도 적금 이자는 예금 이자의 절반 남짓입니다.</p>
+
+      <h3>단리 계산식</h3>
+      <ul>
+        <li><strong>예금</strong> — 세전 이자 = 원금 × 연이율 × (개월 ÷ 12)</li>
+        <li><strong>적금</strong> — 세전 이자 = 월 납입액 × 연이율 ÷ 12 × (개월 × (개월+1) ÷ 2)</li>
+      </ul>
+      <p>예를 들어 월 30만원씩 12개월, 연 4% 적금이라면 300,000 × 0.04 ÷ 12 × 78 = <strong>78,000원</strong>이 세전 이자입니다.
+        여기서 15.4%(12,012원)를 떼면 세후 이자는 65,988원, 원금 360만원을 더해 만기 수령액은 3,665,988원입니다.</p>
+
+      <h3>복리는 언제 유리한가</h3>
+      <p>복리는 이자에 다시 이자가 붙는 방식이라 기간이 길수록 유리합니다. 다만 국내 은행 적금은 대부분 단리이고,
+        예금도 단리 상품이 많습니다. 상품 설명서에 ‘단리’인지 ‘복리’인지 표시되어 있으니 가입 전에 확인하세요.
+        이 계산기의 월복리는 매월 이자가 원금에 더해지는 조건(월 복리)으로 계산합니다.</p>
+
+      <h3>세금은 이자의 15.4%</h3>
+      <ul>
+        <li><strong>이자소득세 14%</strong> + 그 10%인 <strong>지방소득세 1.4%</strong> = 15.4%</li>
+        <li>세전 이자 10만원 → 세금 15,400원 → 세후 84,600원</li>
+        <li><strong>비과세</strong>는 세금이 0원입니다. 비과세종합저축(만 65세 이상, 장애인 등, 5,000만원 한도)이나
+          농협·수협 등 조합의 일부 상품이 여기에 해당합니다.</li>
+      </ul>
+      <p class="note">한 사람의 이자·배당소득이 연 2,000만원을 넘으면 금융소득종합과세 대상이 되어 다른 소득과 합산됩니다.
+        목돈이 큰 경우에는 세금이 달라질 수 있으니 세무 전문가 확인을 권합니다.</p>
+
+      <h3>만기 이자를 조금이라도 늘리는 방법</h3>
+      <ul>
+        <li><strong>우대금리 조건 확인</strong> — 자동이체, 첫 거래, 카드 실적 등 조건을 채우면 0.1~0.5%p가 더 붙습니다.</li>
+        <li><strong>기간 비교</strong> — 12개월과 24개월 상품의 금리가 비슷하다면, 만기가 짧은 쪽이 금리 변동에 유리합니다.</li>
+        <li><strong>세금 우대 상품</strong> — 청년도약계좌, 주택청약, ISA처럼 비과세·분리과세 혜택이 있는 상품을 함께 보세요.</li>
+      </ul>
+    </section>
+
+    <section class="card faq">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>은행에서 받은 이자와 계산이 다른데요?</summary>
+        <p>은행은 보통 일 단위로 이자를 계산하고(1년을 365일로 봄), 월 중간에 납입한 날짜에 따라 이자일수가 달라집니다. 이 계산기는 월 단위로 단순화했기 때문에 몇백 원~몇천 원 차이가 날 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>세금은 언제 떼나요?</summary>
+        <p>만기나 중도해지 시 이자를 받을 때 원천징수됩니다. 중도해지하면 약정 이율보다 낮은 중도해지 이율이 적용되고, 이미 받은 세금은 정산됩니다.</p>
+      </details>
+      <details>
+        <summary>비과세 상품인지 어떻게 알 수 있나요?</summary>
+        <p>상품 설명서에 ‘비과세종합저축’ 또는 ‘세금우대’ 표시가 있는지 확인하세요. 가입 시 주민센터에서 비과세종합저축 가입 가능 확인서가 필요할 수 있습니다. 일반 예·적금은 대부분 15.4% 과세입니다.</p>
+      </details>
+      <details>
+        <summary>이자에 건강보험료도 붙나요?</summary>
+        <p>직장가입자는 이자소득이 건강보험료 산정에 직접 반영되지 않지만, 지역가입자는 소득·재산에 따라 보험료가 달라질 수 있습니다. 금융소득이 큰 경우 국민건강보험공단에 확인하는 것이 좋습니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">광고 영역 (Google AdSense / 카카오 애드핏)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">돈 계산, QR, 글자수, 이름 짓기까지 — 매일 쓰는 작은 도구를 한곳에 모았습니다. 모든 도구는 무료이고, 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <ul>
+          <li><a href="calculator.html">3.3% 실수령액 계산기</a></li>
+          <li><a href="salary.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="savings.html">적금·예금 만기 이자 계산기</a></li>
+          <li><a href="qr.html">무료 QR 코드 생성기</a></li>
+          <li><a href="text.html">글자수 세기</a></li>
+          <li><a href="kname.html">K-Name Generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>유튜브 채널</h4>
+        <ul>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCmlxW4LFf2IuEkrzZvBW-yQ" target="_blank" rel="noopener"><span class="tube">▶</span>매일건강생활꿀팁</a></li>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+        <h4 style="margin-top:18px">안내</h4>
+        <ul>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — 본 사이트의 계산 결과는 참고용이며, 정확한 세액 및 환급 여부는 국세청 홈택스 또는 세무 전문가 확인이 필요합니다.</div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var TAX_NORMAL = 0.154;   // 이자소득세 14% + 지방소득세 1.4%
+  var $ = function (id) { return document.getElementById(id); };
+
+  var amountEl = $('amount');
+  var monthsEl = $('months');
+  var rateEl = $('rate');
+  var modeEl = $('interest-mode');
+  var taxEl = $('tax-mode');
+  var yearlyOpt = $('opt-yearly');
+  var quickChips = document.querySelectorAll('[data-quick]');
+  var monthChips = document.querySelectorAll('[data-months]');
+  var mode = 'save'; // 'save' | 'deposit'
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function num(v) { return isFinite(v) ? v : 0; }
+
+  // 세전 이자
+  function interestOf(principal, months, annualRate, interestMode, kind) {
+    if (principal <= 0 || months <= 0 || annualRate <= 0) return 0;
+    var r = annualRate / 100;
+    var rm = r / 12;
+
+    if (kind === 'save') {
+      var depositMonths = months * (months + 1) / 2; // 1회차 n개월, 마지막 1개월
+      if (interestMode === 'monthly') {
+        // 매월 초 납입, 매월 말 이자 가산
+        var fv = principal * (Math.pow(1 + rm, months) - 1) / rm * (1 + rm);
+        return fv - principal * months;
+      }
+      return principal * rm * depositMonths;
+    }
+
+    // 예금
+    if (interestMode === 'yearly') {
+      return principal * (Math.pow(1 + r, months / 12) - 1);
+    }
+    if (interestMode === 'monthly') {
+      return principal * (Math.pow(1 + rm, months) - 1);
+    }
+    return principal * r * (months / 12);
+  }
+
+  function calculate(principal, months, annualRate, interestMode, taxMode) {
+    var interest = interestOf(principal, months, annualRate, interestMode, mode);
+    var paidIn = mode === 'save' ? principal * months : principal;
+    var incomeTax = 0, localTax = 0;
+    if (taxMode === 'normal' && interest > 0) {
+      incomeTax = Math.floor(interest * 0.14);
+      localTax = Math.floor(incomeTax * 0.1);
+    }
+    var taxTotal = incomeTax + localTax;
+    var netInterest = interest - taxTotal;
+    return {
+      principal: paidIn,
+      interest: interest,
+      incomeTax: incomeTax,
+      localTax: localTax,
+      taxTotal: taxTotal,
+      netInterest: netInterest,
+      total: paidIn + netInterest
+    };
+  }
+
+  function currentInputs() {
+    var raw = window.digitsOnly(amountEl.value);
+    var principal = raw ? parseInt(raw, 10) : 0;
+    var months = Math.min(Math.max(parseInt(monthsEl.value, 10) || 0, 0), 600);
+    var rate = Math.max(parseFloat(rateEl.value) || 0, 0);
+    return {
+      principal: principal,
+      months: months,
+      rate: rate,
+      interestMode: (mode === 'save' && modeEl.value === 'yearly') ? 'simple' : modeEl.value,
+      taxMode: taxEl.value
+    };
+  }
+
+  function render() {
+    var i = currentInputs();
+    var r = calculate(i.principal, i.months, i.rate, i.interestMode, i.taxMode);
+
+    $('r-principal-k').textContent = mode === 'save' ? '납입 원금 합계' : '거치 원금';
+    $('r-principal').textContent = won(r.principal);
+    $('r-interest').textContent = won(r.interest);
+    $('r-tax').textContent = '-' + won(r.incomeTax);
+    $('r-local').textContent = '-' + won(r.localTax);
+    $('r-tax-total').textContent = '-' + won(r.taxTotal);
+    $('r-net-interest').textContent = won(r.netInterest);
+    $('r-total').textContent = won(r.total);
+    $('result-big').innerHTML = won(r.total).replace('원', '') + '<small>원</small>';
+    $('result-label').textContent = r.principal > 0 ? '세후 만기 수령액' : '세후 만기 수령액 (금액을 입력하세요)';
+
+    window.__last = r;
+    renderRefTable(i);
+  }
+
+  // 이율별 비교 표 (현재 입력 조건 유지)
+  function renderRefTable(i) {
+    var tbody = document.querySelector('#ref-table tbody');
+    tbody.innerHTML = '';
+    [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0].forEach(function (rate) {
+      var r = calculate(i.principal, i.months, rate, i.interestMode, i.taxMode);
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<th scope="row" style="font-weight:600">연 ' + rate.toFixed(1) + '%</th>' +
+        '<td>' + won(r.interest) + '</td>' +
+        '<td style="color:var(--rose)">-' + won(r.taxTotal) + '</td>' +
+        '<td>' + won(r.netInterest) + '</td>' +
+        '<td style="font-weight:700">' + won(r.total) + '</td>';
+      tbody.appendChild(tr);
+    });
+    $('table-hint').textContent = mode === 'save'
+      ? '월 ' + won(i.principal) + ' × ' + i.months + '개월 · ' + (i.interestMode === 'monthly' ? '월복리' : '단리') +
+        ' · ' + (i.taxMode === 'normal' ? '일반과세 15.4%' : '비과세') + ' 기준'
+      : won(i.principal) + ' 거치 ' + i.months + '개월 · ' +
+        (i.interestMode === 'monthly' ? '월복리' : i.interestMode === 'yearly' ? '연복리' : '단리') +
+        ' · ' + (i.taxMode === 'normal' ? '일반과세 15.4%' : '비과세') + ' 기준';
+  }
+
+  function formatInput() {
+    var raw = window.digitsOnly(amountEl.value);
+    if (raw === '') { amountEl.value = ''; return; }
+    raw = raw.replace(/^0+(?=\d)/, '');
+    amountEl.value = parseInt(raw, 10).toLocaleString('ko-KR');
+  }
+
+  amountEl.addEventListener('input', function () { formatInput(); render(); });
+  monthsEl.addEventListener('input', render);
+  rateEl.addEventListener('input', render);
+  modeEl.addEventListener('change', render);
+  taxEl.addEventListener('change', render);
+
+  quickChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      amountEl.value = parseInt(chip.getAttribute('data-quick'), 10).toLocaleString('ko-KR');
+      quickChips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      render();
+    });
+  });
+
+  monthChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      monthsEl.value = chip.getAttribute('data-months');
+      monthChips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      render();
+    });
+  });
+
+  function setMode(next) {
+    mode = next;
+    modeEl.value = 'simple';
+    yearlyOpt.hidden = next === 'save';
+    yearlyOpt.disabled = next === 'save';
+    $('mode-save').setAttribute('aria-pressed', next === 'save' ? 'true' : 'false');
+    $('mode-deposit').setAttribute('aria-pressed', next === 'deposit' ? 'true' : 'false');
+    $('amount-label').textContent = next === 'save' ? '월 납입액' : '거치 금액(원금)';
+    var chips = next === 'save'
+      ? [['100000', '10만'], ['200000', '20만'], ['300000', '30만'], ['500000', '50만'], ['1000000', '100만']]
+      : [['1000000', '100만'], ['3000000', '300만'], ['5000000', '500만'], ['10000000', '1,000만'], ['30000000', '3,000만']];
+    var wrap = $('amount-chips');
+    wrap.innerHTML = '';
+    chips.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.setAttribute('data-quick', c[0]);
+      b.textContent = c[1];
+      b.addEventListener('click', function () {
+        amountEl.value = parseInt(c[0], 10).toLocaleString('ko-KR');
+        b.setAttribute('aria-pressed', 'true');
+        wrap.querySelectorAll('.chip').forEach(function (o) { if (o !== b) o.setAttribute('aria-pressed', 'false'); });
+        render();
+      });
+      wrap.appendChild(b);
+    });
+    render();
+  }
+
+  $('mode-save').addEventListener('click', function () { setMode('save'); });
+  $('mode-deposit').addEventListener('click', function () { setMode('deposit'); });
+
+  $('reset').addEventListener('click', function () {
+    amountEl.value = '';
+    monthsEl.value = '12';
+    rateEl.value = '3.5';
+    modeEl.value = 'simple';
+    taxEl.value = 'normal';
+    document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    render();
+    amountEl.focus();
+  });
+
+  $('copy-result').addEventListener('click', function () {
+    var r = window.__last;
+    if (!r || !r.principal) { window.showToast('금액을 먼저 입력해 주세요'); return; }
+    var i = currentInputs();
+    var lines = [
+      (mode === 'save' ? '월 납입액: ' : '거치 원: ') + won(i.principal),
+      '기간: ' + i.months + '개월 / 연이율: ' + i.rate + '%',
+      '납입 원금: ' + won(r.principal),
+      '세전 이자: ' + won(r.interest),
+      '세금(15.4%): -' + won(r.taxTotal),
+      '세후 이자: ' + won(r.netInterest),
+      '세후 만기 수령액: ' + won(r.total)
+    ];
+    window.copyText(lines.join('\n'));
+  });
+
+  // ?mode=deposit&amount=&months=&rate=&interest=&tax= 딥링크
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('mode') === 'deposit') { setMode('deposit'); } else { setMode('save'); }
+    if (q.get('amount')) { amountEl.value = parseInt(window.digitsOnly(q.get('amount')), 10).toLocaleString('ko-KR'); }
+    if (q.get('months')) { monthsEl.value = String(parseInt(window.digitsOnly(q.get('months')), 10)); }
+    if (q.get('rate')) { rateEl.value = String(parseFloat(q.get('rate'))); }
+    if (q.get('interest') && ['simple', 'monthly', 'yearly'].indexOf(q.get('interest')) >= 0) { modeEl.value = q.get('interest'); }
+    if (q.get('tax') === 'none') { taxEl.value = 'none'; }
+  } catch (e) { setMode('save'); }
+
+  render();
+})();
+</script>
+</body>
+</html>
