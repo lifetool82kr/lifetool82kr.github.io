@@ -254,7 +254,6 @@
             <div class="paper-top">
               <div class="paper-brand">
                 <span data-out="from-name" data-fallback="Your name">Your name</span>
-                <small>Invoice</small>
               </div>
               <div class="paper-title">
                 <h2>Invoice</h2>
@@ -301,11 +300,11 @@
             </div>
 
             <div class="paper-notes">
-              <div>
+              <div class="note-block" id="nb-notes">
                 <h4>Notes</h4>
                 <p data-out="notes" data-hide-empty>Payment due within 14 days.</p>
               </div>
-              <div>
+              <div class="note-block" id="nb-pay">
                 <h4>Payment details</h4>
                 <p data-out="pay" data-hide-empty></p>
               </div>
@@ -566,8 +565,15 @@
       }
     });
     document.querySelectorAll('[data-hide-empty]').forEach(function (el) {
-      el.style.display = el.textContent.trim() ? '' : 'none';
+      var empty = !el.textContent.trim();
+      el.style.display = empty ? 'none' : '';
+      var block = el.closest('.note-block');
+      if (block) block.hidden = empty;
     });
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('.note-block'));
+    var anyBlock = blocks.some(function (b) { return !b.hidden; });
+    var notesWrap = document.querySelector('.paper-notes');
+    if (notesWrap) notesWrap.style.display = anyBlock ? '' : 'none';
     document.querySelector('[data-out="issue-fmt"]').textContent = fmtDate(inputs.issue.value);
     document.querySelector('[data-out="due-fmt"]').textContent = fmtDate(inputs.due.value);
     document.querySelector('[data-out="cur-code"]').textContent = cur;
