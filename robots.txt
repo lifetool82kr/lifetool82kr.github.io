@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 관리용 경로는 없습니다. 모든 페이지가 검색에 노출되어도 됩니다.
+Sitemap: https://lifetool82kr.github.io/sitemap.xml

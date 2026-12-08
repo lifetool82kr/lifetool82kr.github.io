@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Name Generator — Real K-Names with Meaning (Hangul + Romanization) | LifeTool</title>
+<meta name="description" content="Generate a real Korean name in seconds. Pick a gender, a mood (Classic, Modern, Trendy) and a birth month to get a Korean name in Hangul, romanised, with the English meaning — and copy it. Free, no sign-up.">
+<meta name="keywords" content="Korean name generator, K-name, Korean names with meaning, Hangul name, Korean baby name, Korean name for foreigners, K-culture">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/kname.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="Korean Name Generator — real K-names with meaning">
+<meta property="og:description" content="Pick a gender, mood and birth month. Get a Korean name in Hangul, romanised, with its meaning.">
+<meta property="og:url" content="https://lifetool82kr.github.io/kname.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<!-- AdSense slot: uncomment after approval and replace ca-pub-XXXXXXXX
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="calculator.html">💰 Take-home pay</a>
+      <a class="tab" href="qr.html">⚡ QR code</a>
+      <a class="tab" href="text.html">🔤 Character count</a>
+      <a class="tab" href="kname.html" aria-current="page">🇰🇷 K-Name</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">K-CULTURE · FREE · NO SIGN-UP</span>
+      <h1>Korean Name Generator</h1>
+      <p class="lede">Pick a gender, a mood and the month you were born, and get a Korean name that people actually use
+        today — written in Hangul, romanised the way Koreans spell it, and explained in plain English.</p>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card" aria-labelledby="kname-form-title">
+        <div class="card-head">
+          <h2 id="kname-form-title">Make my Korean name</h2>
+          <span class="hint">3 choices</span>
+        </div>
+
+        <label class="field">
+          <span class="lbl">Gender</span>
+          <select class="input" id="k-gender">
+            <option value="any" selected>Any</option>
+            <option value="f">Female</option>
+            <option value="m">Male</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="lbl">Mood</span>
+          <select class="input" id="k-mood">
+            <option value="classic">Classic — the names of parents' generation</option>
+            <option value="modern" selected>Modern — popular names of the 2000s–2020s</option>
+            <option value="trendy">Trendy — fresh, stylish, a little unusual</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="lbl">Birth month</span>
+          <select class="input" id="k-month">
+            <option value="0" selected>Any</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="lbl">Family name (optional)</span>
+          <select class="input" id="k-surname">
+            <option value="any" selected>Surprise me</option>
+          </select>
+        </label>
+
+        <div class="btn-row" style="margin-top:4px">
+          <button class="btn" type="button" id="k-generate">Give me a name</button>
+          <button class="btn ghost" type="button" id="k-copy">Copy</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="kname-result-title">
+        <div class="card-head">
+          <h2 id="kname-result-title">Your name</h2>
+          <span class="hint" aria-live="polite" id="k-note"></span>
+        </div>
+        <div class="name-card" id="k-name-card">
+          <div class="hangul" id="k-hangul">김하은</div>
+          <div class="romaja" id="k-roman">Kim Haeun</div>
+          <div class="syl" id="k-syl" aria-hidden="true"></div>
+          <div class="meaning" id="k-meaning">“grace of summer”</div>
+          <div class="meta" id="k-meta">Modern · Female</div>
+        </div>
+        <p style="margin-top:14px;font-size:.86rem;color:var(--muted)">
+          Romanisation follows the spelling Koreans usually use (Revised Romanisation, written as one word).
+          Press <strong>Copy</strong> to take it with you.
+        </p>
+        <p style="font-size:.86rem">
+          <a href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener">→ Learn more Korean culture every day on K-Vibe Daily</a>
+        </p>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+
+    <section class="card prose">
+      <h2>How Korean names work</h2>
+      <p>A Korean name has two parts: the <strong>family name</strong> first, then the <strong>given name</strong>.
+        The family name is almost always one syllable (Kim, Lee, Park), and the given name is usually two syllables
+        that each carry a meaning — sometimes chosen from Chinese characters (hanja), sometimes chosen purely for the
+        sound and its modern feel.</p>
+      <p>Because of that, a Korean given name is not a “word” with one fixed translation. <em>Haeun</em> might be written
+        with characters meaning “grace of summer”, or with different characters meaning “wide kindness”. The meanings on
+        this page follow the most common reading of each name, so treat them as the name's usual feeling rather than a
+        dictionary entry.</p>
+
+      <h3>What the three moods mean</h3>
+      <ul>
+        <li><strong>Classic</strong> — names common among Koreans born in the 1950s–1980s, like Jiyoung, Sunyoung, Seongsu.
+          Timeless, warm, and easy to pronounce for older generations.</li>
+        <li><strong>Modern</strong> — the names you hear in Korean classrooms and dramas now: Haeun, Jiwoo, Minjun, Seojun.
+          Soft consonants and open vowel sounds.</li>
+        <li><strong>Trendy</strong> — short, stylish names that are rising fast: Ayun, Seoa, Rian, Sion. A little more
+          unusual, a little more “one of a kind”.</li>
+      </ul>
+
+      <h3>Why the birth month matters</h3>
+      <p>Korean naming has long taken seasons and nature as a source of meaning: snow and clarity for winter births,
+        blossoms and softness for spring, sun and abundance for summer, harvest and ripeness for autumn. When you choose a
+        month, this generator leans towards names whose meaning fits that season — but it will never hand you a name that
+        does not exist in real life.</p>
+
+      <h3>Picking a name to actually use</h3>
+      <ul>
+        <li><strong>Say it out loud</strong> with your own family name in front, in Korean order. Some syllables repeat or
+          clash: if your surname ends with an “n” sound, a given name starting with “n” can blur together.</li>
+        <li><strong>Keep it to two syllables.</strong> It reads faster on a name card, a passport and a Slack profile.</li>
+        <li><strong>One meaning is enough.</strong> Koreans rarely explain their name's hanja; the sound carries the impression.</li>
+        <li><strong>Ask a Korean friend to check it</strong> before you print it on anything. A name that is fine on paper
+          can sound like a different word when spoken — a native ear catches that instantly.</li>
+      </ul>
+      <p class="note">This tool is for fun and for K-culture fans: it assembles names that really are used in Korea, but it
+        cannot check for awkward homophones with your surname, and it is not a substitute for a naming service. All of the
+        name lists below were written into the page, so nothing you choose is sent anywhere.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Is this a real Korean name?</summary>
+        <p>Yes. Every name here is a name Koreans actually use, tagged by generation and gender. The meaning given is the
+          usual one associated with the name, not a character-by-character translation.</p>
+      </details>
+      <details>
+        <summary>Can I use the name for a character, a game ID or a brand?</summary>
+        <p>Yes, for personal, creative and non-commercial use. Treat it as a real name, though: it is somebody's actual name
+          somewhere in Korea.</p>
+      </details>
+      <details>
+        <summary>Why is my family name written first?</summary>
+        <p>Korean order is family name then given name — “Kim Haeun”, not “Haeun Kim”. On international forms you will often
+          see it split into a surname field and a given-name field.</p>
+      </details>
+      <details>
+        <summary>Does the birth month really change the name?</summary>
+        <p>It shifts the choice towards names whose meaning fits the season. With “Any” the generator picks freely.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">Small free tools for everyday life — money maths, QR codes, character counts and Korean names.
+          No sign-up, and nothing you type leaves your browser.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="calculator.html">3.3% take-home pay calculator</a></li>
+          <li><a href="qr.html">Free QR code generator</a></li>
+          <li><a href="text.html">Character counter</a></li>
+          <li><a href="kname.html">Korean name generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>YouTube</h4>
+        <ul>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCmlxW4LFf2IuEkrzZvBW-yQ" target="_blank" rel="noopener"><span class="tube">▶</span>Daily Life Tips (KR)</a></li>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily (EN)</a></li>
+        </ul>
+        <h4 style="margin-top:18px">Info</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — Names and meanings are for reference and fun. 한국어 안내: 이 페이지의 이름은 실제로 쓰이는 한국 이름을 성별·분위기별로 모은 것입니다.</div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // g: f | m | u (unisex)   m(mood): classic | modern | trendy   s: season
+  var NAMES = [
+    // ---- Classic, female
+    { h: '지영', r: 'Jiyoung', g: 'f', m: 'classic', mean: 'wise and radiant' },
+    { h: '선영', r: 'Sunyoung', g: 'f', m: 'classic', mean: 'a good heart and a bright spirit' },
+    { h: '은주', r: 'Eunju', g: 'f', m: 'classic', mean: 'a silver pearl' },
+    { h: '혜진', r: 'Hyejin', g: 'f', m: 'classic', mean: 'wise as a jewel' },
+    { h: '정은', r: 'Jeongeun', g: 'f', m: 'classic', mean: 'quiet grace' },
+    { h: '영희', r: 'Younghee', g: 'f', m: 'classic', mean: 'blooming joy' },
+    { h: '미경', r: 'Migyeong', g: 'f', m: 'classic', mean: 'beautiful and clear' },
+    { h: '수진', r: 'Sujin', g: 'f', m: 'classic', mean: 'excellent as a pearl' },
+    { h: '은영', r: 'Eunyoung', g: 'f', m: 'classic', mean: 'bright with silver shine' },
+    { h: '정숙', r: 'Jeongsuk', g: 'f', m: 'classic', mean: 'calm and pure' },
+    { h: '보람', r: 'Boram', g: 'u', m: 'classic', mean: 'worth and reward' },
+    { h: '아름', r: 'Areum', g: 'u', m: 'classic', mean: 'beautiful' },
+    { h: '하늘', r: 'Haneul', g: 'u', m: 'classic', mean: 'the sky' },
+    // ---- Modern, female
+    { h: '하은', r: 'Haeun', g: 'f', m: 'modern', mean: 'grace of summer', s: 'summer' },
+    { h: '지우', r: 'Jiwoo', g: 'u', m: 'modern', mean: 'a wise friend' },
+    { h: '서연', r: 'Seoyeon', g: 'f', m: 'modern', mean: 'auspicious and gentle' },
+    { h: '수아', r: 'Sua', g: 'f', m: 'modern', mean: 'clear and lovely' },
+    { h: '예린', r: 'Yerin', g: 'f', m: 'modern', mean: 'artful and graceful' },
+    { h: '다인', r: 'Dain', g: 'f', m: 'modern', mean: 'one of many talents' },
+    { h: '채원', r: 'Chaewon', g: 'f', m: 'modern', mean: 'a garden of colours' },
+    { h: '유나', r: 'Yuna', g: 'f', m: 'modern', mean: 'gentle and soft' },
+    { h: '소율', r: 'Soyul', g: 'f', m: 'modern', mean: 'small and graceful' },
+    { h: '은서', r: 'Eunseo', g: 'f', m: 'modern', mean: 'a silver dawn', s: 'winter' },
+    { h: '지민', r: 'Jimin', g: 'u', m: 'modern', mean: 'wise and quick-minded' },
+    { h: '연우', r: 'Yeonwoo', g: 'u', m: 'modern', mean: 'a soft and lasting friendship' },
+    // ---- Trendy, female
+    { h: '아윤', r: 'Ayun', g: 'f', m: 'trendy', mean: 'elegant and shining' },
+    { h: '서아', r: 'Seoa', g: 'f', m: 'trendy', mean: 'an auspicious child' },
+    { h: '하린', r: 'Harin', g: 'f', m: 'trendy', mean: 'summer grace, clear as jade', s: 'summer' },
+    { h: '시은', r: 'Sieun', g: 'f', m: 'trendy', mean: 'deep and lasting grace' },
+    { h: '지안', r: 'Jian', g: 'u', m: 'trendy', mean: 'wise and peaceful' },
+    { h: '이서', r: 'Iseo', g: 'f', m: 'trendy', mean: 'this auspicious grace' },
+    { h: '봄', r: 'Bom', g: 'f', m: 'trendy', mean: 'spring', s: 'spring' },
+    { h: '가온', r: 'Gaon', g: 'u', m: 'trendy', mean: 'the centre of everything' },
+    { h: '설아', r: 'Seola', g: 'f', m: 'trendy', mean: 'snow and grace', s: 'winter' },
+    // ---- Classic, male
+    { h: '성수', r: 'Seongsu', g: 'm', m: 'classic', mean: 'sincere and excellent' },
+    { h: '광호', r: 'Gwangho', g: 'm', m: 'classic', mean: 'wide and bright' },
+    { h: '영철', r: 'Youngchul', g: 'm', m: 'classic', mean: 'brave and bright' },
+    { h: '대성', r: 'Daeseong', g: 'm', m: 'classic', mean: 'a great achievement' },
+    { h: '진우', r: 'Jinwoo', g: 'm', m: 'classic', mean: 'a true friend' },
+    { h: '상현', r: 'Sanghyeon', g: 'm', m: 'classic', mean: 'noble and wise' },
+    { h: '정민', r: 'Jeongmin', g: 'm', m: 'classic', mean: 'upright and quick-witted' },
+    { h: '태양', r: 'Taeyang', g: 'm', m: 'classic', mean: 'the sun', s: 'summer' },
+    { h: '동수', r: 'Dongsu', g: 'm', m: 'classic', mean: 'a bright and steady pillar' },
+    // ---- Modern, male
+    { h: '민준', r: 'Minjun', g: 'm', m: 'modern', mean: 'clever and handsome' },
+    { h: '서준', r: 'Seojun', g: 'm', m: 'modern', mean: 'auspicious and handsome' },
+    { h: '도윤', r: 'Doyun', g: 'm', m: 'modern', mean: 'a path of grace' },
+    { h: '하준', r: 'Hajun', g: 'm', m: 'modern', mean: 'summer and talent', s: 'summer' },
+    { h: '시우', r: 'Siwoo', g: 'm', m: 'modern', mean: 'a friend from the beginning' },
+    { h: '지호', r: 'Jiho', g: 'm', m: 'modern', mean: 'wise and broad' },
+    { h: '예준', r: 'Yejun', g: 'm', m: 'modern', mean: 'artful and handsome' },
+    { h: '주원', r: 'Juwon', g: 'm', m: 'modern', mean: 'a bright origin' },
+    { h: '건우', r: 'Gunwoo', g: 'm', m: 'modern', mean: 'strong and friendly' },
+    // ---- Trendy, male
+    { h: '리안', r: 'Rian', g: 'm', m: 'trendy', mean: 'wise and gentle' },
+    { h: '재이', r: 'Jaei', g: 'u', m: 'trendy', mean: 'talented and one of a kind' },
+    { h: '은우', r: 'Eunwoo', g: 'm', m: 'trendy', mean: 'grace and friendship' },
+    { h: '태오', r: 'Taeo', g: 'm', m: 'trendy', mean: 'great and noble' },
+    { h: '유준', r: 'Yujun', g: 'm', m: 'trendy', mean: 'gentle and handsome' },
+    { h: '하율', r: 'Hayul', g: 'u', m: 'trendy', mean: 'summer grace', s: 'summer' },
+    { h: '시온', r: 'Sion', g: 'u', m: 'trendy', mean: 'a warm beginning' },
+    { h: '가을', r: 'Gaeul', g: 'u', m: 'trendy', mean: 'autumn', s: 'autumn' },
+    { h: '여름', r: 'Yeoreum', g: 'u', m: 'trendy', mean: 'summer', s: 'summer' }
+  ];
+
+  var SURNAMES = [
+    { h: '김', r: 'Kim' }, { h: '이', r: 'Lee' }, { h: '박', r: 'Park' }, { h: '최', r: 'Choi' },
+    { h: '정', r: 'Jung' }, { h: '강', r: 'Kang' }, { h: '조', r: 'Cho' }, { h: '윤', r: 'Yoon' },
+    { h: '장', r: 'Jang' }, { h: '임', r: 'Lim' }, { h: '한', r: 'Han' }, { h: '오', r: 'Oh' },
+    { h: '서', r: 'Seo' }, { h: '신', r: 'Shin' }, { h: '권', r: 'Kwon' }
+  ];
+
+  var current = null;
+
+  // fill surname select
+  var sSel = $('k-surname');
+  SURNAMES.forEach(function (s, i) {
+    var o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = s.h + ' (' + s.r + ')';
+    sSel.appendChild(o);
+  });
+
+  function seasonOf(month) {
+    if (!month) return null;
+    if (month >= 3 && month <= 5) return 'spring';
+    if (month >= 6 && month <= 8) return 'summer';
+    if (month >= 9 && month <= 11) return 'autumn';
+    return 'winter';
+  }
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  var MOOD_LABEL = { classic: 'Classic', modern: 'Modern', trendy: 'Trendy' };
+  var GENDER_LABEL = { f: 'Female', m: 'Male', u: 'Unisex' };
+
+  function generate() {
+    var gender = $('k-gender').value;
+    var mood = $('k-mood').value;
+    var month = parseInt($('k-month').value, 10) || 0;
+
+    var pool = NAMES.filter(function (n) {
+      var gm = gender === 'any' || n.g === gender || n.g === 'u';
+      return n.m === mood && gm;
+    });
+    if (!pool.length) {
+      pool = NAMES.filter(function (n) { return n.m === mood; });
+    }
+
+    var season = seasonOf(month);
+    var pickPool = pool;
+    var matched = false;
+    if (season) {
+      var seasonal = pool.filter(function (n) { return n.s === season; });
+      if (seasonal.length && Math.random() < 0.75) {
+        pickPool = seasonal;
+        matched = true;
+      }
+    }
+
+    var name = pick(pickPool);
+    var surname = sSel.value === 'any' ? pick(SURNAMES) : SURNAMES[parseInt(sSel.value, 10)];
+
+    current = {
+      hangul: surname.h + name.h,
+      roman: surname.r + ' ' + name.r,
+      meaning: name.mean,
+      gender: GENDER_LABEL[name.g],
+      mood: MOOD_LABEL[name.m],
+      season: name.s
+    };
+
+    $('k-hangul').textContent = current.hangul;
+    $('k-roman').textContent = current.roman;
+    $('k-meaning').textContent = '\u201C' + current.meaning + '\u201D';
+    $('k-meta').textContent = current.mood + ' \u00B7 ' + current.gender +
+      (current.season ? ' \u00B7 ' + current.season + ' meaning' : '');
+    $('k-note').textContent = matched ? 'Chosen for a ' + season + ' birth' : '';
+
+    var syl = $('k-syl');
+    syl.innerHTML = '';
+    Array.from(surname.h).concat(Array.from(name.h)).forEach(function (ch) {
+      var sp = document.createElement('span');
+      sp.textContent = ch;
+      syl.appendChild(sp);
+    });
+  }
+
+  $('k-generate').addEventListener('click', generate);
+  $('k-copy').addEventListener('click', function () {
+    if (!current) { generate(); }
+    window.copyText(current.roman + ' (' + current.hangul + ') \u2014 ' + current.meaning);
+  });
+
+  // first name on load
+  generate();
+})();
+</script>
+</body>
+</html>

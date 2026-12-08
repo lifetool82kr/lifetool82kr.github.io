@@ -1,0 +1,49 @@
+# LifeTool — 무료 생활 계산기 & 미니툴
+
+`https://lifetool82kr.github.io` 로 서비스되는 정적 사이트입니다. 서버·데이터베이스·외부 API 없이 HTML/CSS/JS만으로 동작하고, GitHub Pages로 무료 호스팅됩니다(유지비 0원).
+
+## 들어 있는 도구
+
+| 페이지 | 내용 |
+| --- | --- |
+| `index.html` | 포털 첫 화면 (도구 소개, SEO 본문, FAQ) |
+| `calculator.html` | 프리랜서 3.3% 원천징수 실수령액 계산기 + 원하는 실수령액에서 계약금액 역산 |
+| `qr.html` | 무료 QR 코드 생성기 (URL·글자 → QR, PNG 저장, 크기·오류복원 수준 선택) |
+| `text.html` | 글자수 세기 (공백 포함·제외, 단어·줄 수, UTF-8/한글 2바이트) |
+| `kname.html` | Korean Name Generator (영어 UI, 성별·분위기·출생월 → 한글+로마자+뜻) |
+| `privacy.html` | 개인정보처리방침 (AdSense 대응) |
+| `404.html` | 없는 주소 안내 |
+
+## 구조
+
+```
+assets/style.css        전체 디자인 (프레임워크 없음)
+assets/site.js          공통 헬퍼 (토스트, 복사, 숫자 포맷)
+assets/qrcode.min.js    qrcodejs 1.0.0 (MIT) — CDN 대신 저장소에서 직접 서빙
+robots.txt, sitemap.xml SEO 기본
+.nojekyll               GitHub Pages에서 Jekyll 처리 생략
+```
+
+## 수정 방법
+
+1. 해당 HTML 파일을 연다. 각 도구의 로직은 파일 하단 `<script>` 안에 그대로 들어 있다.
+2. 계산 규칙(예: 3.3% 상수, 세율)은 각 페이지 스크립트 상단의 상수로 모아 두었다.
+3. `sitemap.xml`의 `lastmod`를 수정 날짜로 바꾼다.
+
+## 광고 붙이는 곳
+
+- 각 HTML의 `<head>`에 AdSense 스크립트 주석을 풀고 `ca-pub-XXXXXXXX`를 실제 게시자 ID로 교체.
+- 본문의 `<div class="ad-slot">` 자리에 광고 단위 코드를 넣는다. 자리(여백)는 이미 확보되어 있다.
+- 카카오 애드핏도 같은 자리에 붙일 수 있다.
+
+## 배포
+
+`main` 브랜치 루트(`/`)를 GitHub Pages 소스로 사용한다. push 후 1~2분 내 반영.
+
+```bash
+git add -A && git commit -m "update" && git push
+```
+
+## 라이선스
+
+사이트 코드는 자유롭게 참고해도 됩니다. `assets/qrcode.min.js`는 MIT 라이선스이며 원문은 `THIRD-PARTY-NOTICES.md`에 있습니다.

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3% 원천징수 실수령액 계산기 (프리랜서 계약금액 역산) — LifeTool</title>
+<meta name="description" content="프리랜서 3.3% 원천징수 계산기. 계약금액을 넣으면 소득세 3% + 지방소득세 0.3%를 뺀 실수령액을 바로 계산하고, 원하는 실수령액에서 청구해야 할 계약금액을 역산합니다. 설치·로그인 없이 무료.">
+<meta name="keywords" content="3.3% 계산기, 실수령액 계산기, 프리랜서 원천징수, 사업소득 3.3, 계약금액 역산, 지방소득세 0.3%, 외주 세금 계산">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/calculator.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="3.3% 원천징수 실수령액 계산기 — LifeTool">
+<meta property="og:description" content="계약금액 → 실수령액, 원하는 실수령액 → 청구할 계약금액까지 한 번에 계산합니다.">
+<meta property="og:url" content="https://lifetool82kr.github.io/calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "3.3% 원천징수는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계약금액의 3.3%를 공제합니다. 소득세 3%와 그 소득세의 10%인 지방소득세 0.3%로 이루어지며, 실수령액은 계약금액에서 두 세금을 뺀 금액입니다. 예를 들어 100만 원이면 소득세 30,000원 + 지방소득세 3,000원 = 33,000원이 공제되어 실수령액은 967,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원하는 실수령액에서 계약금액을 어떻게 역산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원하는 실수령액을 0.967로 나누면 됩니다. 실수령액이 계약금액의 96.7%이기 때문입니다. 예를 들어 실수령액 300만 원을 원하면 3,000,000 ÷ 0.967 ≈ 3,102,379원을 청구해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3%로 떼간 세금은 돌려받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득이 적어 실제 결정세액이 원천징수된 금액보다 적으면 5월 종합소득세 신고에서 차액을 환급받을 수 있습니다. 반대로 소득이 많으면 더 낼 수도 있습니다. 정확한 세액과 환급 여부는 국세청 홈택스 또는 세무 전문가 확인이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3%와 8.8%는 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3.3%는 계속·반복적으로 용역을 제공하는 사업소득에 적용되는 원천징수율(소득세 3% + 지방소득세 0.3%)이고, 8.8%는 일시적·우발적인 기타소득에 적용되는 원천징수율(소득세 8% + 지방소득세 0.8%)입니다. 어떤 소득으로 처리되는지는 계약 내용과 실제 활동에 따라 달라질 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- 광고 코드 자리: AdSense 승인 후 주석을 풀고 ca-pub-XXXXXXXX 를 실제 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+-->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="도구 목록">
+      <a class="tab" href="calculator.html" aria-current="page">💰 실수령액</a>
+      <a class="tab" href="qr.html">⚡ QR 코드</a>
+      <a class="tab" href="text.html">🔤 글자수</a>
+      <a class="tab" href="kname.html">🇰🇷 K-Name</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">프리랜서 · 외주 · 사업소득 3.3%</span>
+      <h1>3.3% 원천징수 실수령액 계산기</h1>
+      <p class="lede">계약금액을 넣으면 소득세 3%와 지방소득세 0.3%를 뺀 <strong>실수령액</strong>이 바로 나옵니다.
+        반대로 “실수령액 300만 원을 받고 싶다”처럼 원하는 금액에서 <strong>청구할 계약금액</strong>을 역산할 수도 있습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="calc-title">
+      <div class="card-head">
+        <h2 id="calc-title">계산기</h2>
+        <span class="hint">금액을 입력하면 바로 계산됩니다</span>
+      </div>
+
+      <div class="seg" role="group" aria-label="계산 방향">
+        <button type="button" id="mode-gross" aria-pressed="true">계약금액 → 실수령액</button>
+        <button type="button" id="mode-net" aria-pressed="false">실수령액 → 계약금액</button>
+      </div>
+
+      <label class="field">
+        <span class="lbl" id="input-label">계약금액 (세전)</span>
+        <span class="input-wrap">
+          <input class="input input-amount" id="amount" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="0" aria-describedby="amount-help">
+          <span class="unit">원</span>
+        </span>
+        <span class="hint" id="amount-help" style="display:block;margin-top:6px;font-size:.82rem;color:var(--muted)">
+          숫자만 입력해도 콤마가 자동으로 붙습니다
+        </span>
+      </label>
+
+      <div class="chips" role="group" aria-label="빠른 금액">
+        <button type="button" class="chip" data-quick="1000000">100만</button>
+        <button type="button" class="chip" data-quick="2000000">200만</button>
+        <button type="button" class="chip" data-quick="3000000">300만</button>
+        <button type="button" class="chip" data-quick="5000000">500만</button>
+        <button type="button" class="chip" data-quick="10000000">1,000만</button>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="sub" id="result-label">예상 실수령액</div>
+        <div class="big" id="result-big">0<small>원</small></div>
+        <ul class="rows">
+          <li><span class="k">계약금액 (세전)</span><span class="v" id="r-gross">0원</span></li>
+          <li><span class="k">소득세 3%</span><span class="v minus" id="r-income">-0원</span></li>
+          <li><span class="k">지방소득세 0.3%</span><span class="v minus" id="r-local">-0원</span></li>
+          <li><span class="k">총 공제액 (3.3%)</span><span class="v minus" id="r-total">-0원</span></li>
+          <li class="total"><span class="k">실수령액</span><span class="v" id="r-net">0원</span></li>
+        </ul>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn ghost" type="button" id="copy-result">결과 복사</button>
+          <button class="btn ghost" type="button" id="reset">초기화</button>
+        </div>
+      </div>
+
+      <div class="legal">
+        본 계산 결과는 참고용이며, 정확한 세액 및 환급 여부는 국세청 홈택스 또는 세무 전문가 확인이 필요합니다.
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">광고 영역 (Google AdSense / 카카오 애드핏)</div>
+
+    <section class="card">
+      <div class="card-head"><h2>계약금액별 실수령액 한눈에 보기</h2></div>
+      <div class="table-scroll">
+        <table class="data" id="ref-table">
+          <caption class="sr-only">계약금액별 3.3% 공제 후 실수령액</caption>
+          <thead>
+            <tr><th scope="col">계약금액</th><th scope="col">소득세 3%</th><th scope="col">지방소득세 0.3%</th><th scope="col">실수령액</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:10px;color:var(--muted);font-size:.82rem">원 단위 미만은 절사했습니다. 실제 회사·플랫폼에 따라 1원 정도 차이가 날 수 있습니다.</p>
+    </section>
+
+    <section class="card prose">
+      <h2>3.3% 원천징수, 이렇게 계산합니다</h2>
+      <p>사업자등록 없이 개인 자격으로 프리랜서·외주 용역을 하고 대가를 받으면, 지급하는 쪽(회사·플랫폼)이
+        <strong>사업소득의 3.3%</strong>를 원천징수해 국세청에 대신 납부합니다. 이 3.3%는 두 가지 세금의 합입니다.</p>
+      <ul>
+        <li><strong>소득세 3%</strong> — 계약금액 기준</li>
+        <li><strong>지방소득세 0.3%</strong> — 소득세의 10%</li>
+      </ul>
+      <p>따라서 <code>실수령액 = 계약금액 × (1 − 0.033) = 계약금액 × 0.967</code>이 됩니다.
+        거꾸로 원하는 실수령액이 정해져 있다면 <code>계약금액 = 실수령액 ÷ 0.967</code>로 청구 금액을 구할 수 있습니다.
+        예를 들어 300만 원을 받고 싶다면 약 3,102,379원을 청구해야 하고, 3,102,379원을 청구하면 실수령액은 3,000,000원 안팎이 됩니다.</p>
+
+      <h3>계산할 때 자주 하는 실수</h3>
+      <ul>
+        <li><strong>부가세를 3.3%에 더하는 경우</strong> — 일반과세 사업자라면 부가세 10%가 별도로 붙지만, 3.3% 원천징수는 보통 사업자등록이 없는 개인(간이·면세 또는 사업소득자)에게 적용됩니다. 세금계산서를 발행한다면 3.3%가 아니라 부가세를 다룹니다.</li>
+        <li><strong>3.3%를 “내가 내는 세금의 전부”로 생각하는 경우</strong> — 원천징수는 미리 떼어 두는 것일 뿐입니다. 다음 해 5월 종합소득세 신고에서 소득·경비에 따라 환급되거나 추가 납부될 수 있습니다.</li>
+        <li><strong>8.8%와 혼동하는 경우</strong> — 일시적·우발적인 기타소득(강연료, 원고료 등 성격에 따라)은 8.8%가 적용될 수 있습니다. 계약의 성격을 확인하세요.</li>
+      </ul>
+
+      <h3>환급은 어떻게 되나요?</h3>
+      <p>3.3%는 소득이 많다고 가정한 세율이라, 연 소득이 크지 않은 프리랜서는 실제 결정세액이 원천징수액보다 적어
+        <strong>5월 종합소득세 신고 때 차액을 돌려받는 경우가 많습니다.</strong> 반대로 다른 소득이 합쳐져 세율 구간이 올라가면 더 낼 수도 있습니다.
+        경비(사용료·재료비 등)를 증빙으로 인정받으면 과세표준이 줄어 환급액이 커질 수 있으므로, 관련 서류를 모아 두는 것이 좋습니다.</p>
+      <p class="note">이 페이지의 계산기는 3.3% 단일 세율만 반영합니다. 인적용역 소득 외에 사업소득·근로소득이 함께 있거나, 경비율·세액공제를 반영한 정확한 금액이 필요하면 국세청 홈택스의 모의계산 또는 세무 전문가 상담을 이용하세요.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>3.3%는 누가 떼나요?</summary>
+        <p>대가를 지급하는 회사나 플랫폼이 지급할 때 원천징수해 대신 납부합니다. 그래서 통장에 들어오는 금액은 계약금액보다 3.3% 적습니다.</p>
+      </details>
+      <details>
+        <summary>계약금액에 부가세를 포함해서 계산해야 하나요?</summary>
+        <p>세금계산서를 발행하는 사업자라면 부가세는 별도로 다루고, 3.3% 원천징수 대상이 아닙니다. 사업자등록이 없는 개인으로 용역비를 받는 경우에는 부가세 없이 계약금액의 3.3%만 공제되는 것이 일반적입니다. 계약서의 지급 조건을 확인하세요.</p>
+      </details>
+      <details>
+        <summary>계산 결과와 실제 입금액이 1원 정도 다른데요?</summary>
+        <p>지방소득세를 소득세의 10%로 계산할 때 원 단위 절사 방식이 회사·시스템마다 달라 1~2원 차이가 날 수 있습니다. 실무에서는 큰 차이가 아니며, 정산서의 공제 내역을 기준으로 확인하면 됩니다.</p>
+      </details>
+      <details>
+        <summary>연봉 협상 때 이 계산기를 써도 되나요?</summary>
+        <p>프리랜서 계약이라면 “세전 계약금액”과 “세후 실수령액”을 구분해 이야기하는 데 유용합니다. 근로계약(4대보험·근로소득세)은 공제 항목이 달라 이 계산기로는 정확하지 않습니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">광고 영역 (Google AdSense / 카카오 애드핏)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">돈 계산, QR, 글자수, 이름 짓기까지 — 매일 쓰는 작은 도구를 한곳에 모았습니다. 모든 도구는 무료이고, 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <ul>
+          <li><a href="calculator.html">3.3% 실수령액 계산기</a></li>
+          <li><a href="qr.html">무료 QR 코드 생성기</a></li>
+          <li><a href="text.html">글자수 세기</a></li>
+          <li><a href="kname.html">K-Name Generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>유튜브 채널</h4>
+        <ul>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCmlxW4LFf2IuEkrzZvBW-yQ" target="_blank" rel="noopener"><span class="tube">▶</span>매일건강생활꿀팁</a></li>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+        <h4 style="margin-top:18px">안내</h4>
+        <ul>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — 본 사이트의 계산 결과는 참고용이며, 정확한 세액 및 환급 여부는 국세청 홈택스 또는 세무 전문가 확인이 필요합니다.</div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var RATE = 0.033;
+  var mode = 'gross'; // gross → net, or net → gross
+
+  var $ = function (id) { return document.getElementById(id); };
+  var amountEl = $('amount');
+  var labelEl = $('input-label');
+  var resultLabel = $('result-label');
+  var bigEl = $('result-big');
+  var quickChips = document.querySelectorAll('[data-quick]');
+  var modeGross = $('mode-gross');
+  var modeNet = $('mode-net');
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  // 3.3% breakdown: 소득세 3% (원 미만 절사), 지방소득세 = 소득세의 10%
+  function breakdown(gross) {
+    var income = Math.floor(gross * 0.03);
+    var local = Math.floor(income * 0.1);
+    return { gross: gross, income: income, local: local, total: income + local, net: gross - income - local };
+  }
+
+  function render() {
+    var raw = window.digitsOnly(amountEl.value);
+    var v = raw ? parseInt(raw, 10) : 0;
+    var b, net;
+
+    if (mode === 'gross') {
+      b = breakdown(v);
+      net = b.net;
+      bigEl.innerHTML = won(net).replace('원', '') + '<small>원</small>';
+      resultLabel.textContent = '예상 실수령액';
+      setRows(b);
+    } else {
+      // desired net → gross: gross = net / 0.967, rounded up so the net is at least the target
+      var grossNeeded = v > 0 ? Math.ceil(v / (1 - RATE)) : 0;
+      b = breakdown(grossNeeded);
+      net = b.net;
+      bigEl.innerHTML = won(grossNeeded).replace('원', '') + '<small>원</small>';
+      resultLabel.textContent = '청구해야 할 계약금액 (세전)';
+      setRows(b, v);
+    }
+    window.__lastResult = b;
+    window.__lastMode = mode;
+    window.__lastTarget = v;
+  }
+
+  function setRows(b, target) {
+    $('r-gross').textContent = won(b.gross);
+    $('r-income').textContent = '-' + won(b.income);
+    $('r-local').textContent = '-' + won(b.local);
+    $('r-total').textContent = '-' + won(b.total);
+    $('r-net').textContent = won(b.net);
+  }
+
+  // --- input formatting -------------------------------------------------
+  function formatInput() {
+    var raw = window.digitsOnly(amountEl.value);
+    if (raw === '') { amountEl.value = ''; return; }
+    raw = raw.replace(/^0+(?=\d)/, '');
+    amountEl.value = parseInt(raw, 10).toLocaleString('ko-KR');
+  }
+
+  amountEl.addEventListener('input', function () {
+    formatInput();
+    render();
+  });
+
+  // keep the caret reasonable: put it at the end after formatting
+  amountEl.addEventListener('click', function () {
+    var len = amountEl.value.length;
+    try { amountEl.setSelectionRange(len, len); } catch (e) {}
+  });
+
+  quickChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      amountEl.value = parseInt(chip.getAttribute('data-quick'), 10).toLocaleString('ko-KR');
+      quickChips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      render();
+      amountEl.focus();
+    });
+  });
+
+  function setMode(next) {
+    mode = next;
+    modeGross.setAttribute('aria-pressed', next === 'gross' ? 'true' : 'false');
+    modeNet.setAttribute('aria-pressed', next === 'net' ? 'true' : 'false');
+    labelEl.textContent = next === 'gross' ? '계약금액 (세전)' : '원하는 실수령액 (세후)';
+    amountEl.setAttribute('placeholder', next === 'gross' ? '예: 3,000,000' : '예: 3,000,000');
+    render();
+  }
+  modeGross.addEventListener('click', function () { setMode('gross'); });
+  modeNet.addEventListener('click', function () { setMode('net'); });
+
+  $('reset').addEventListener('click', function () {
+    amountEl.value = '';
+    quickChips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    render();
+    amountEl.focus();
+  });
+
+  $('copy-result').addEventListener('click', function () {
+    var b = window.__lastResult;
+    if (!b || !b.gross) { window.showToast('금액을 먼저 입력해 주세요'); return; }
+    var lines;
+    if (window.__lastMode === 'gross') {
+      lines = [
+        '계약금액: ' + won(b.gross),
+        '소득세 3%: -' + won(b.income),
+        '지방소득세 0.3%: -' + won(b.local),
+        '실수령액: ' + won(b.net)
+      ];
+    } else {
+      lines = [
+        '목표 실수령액: ' + won(window.__lastTarget),
+        '청구할 계약금액: ' + won(b.gross),
+        '공제액(3.3%): -' + won(b.total),
+        '예상 실수령액: ' + won(b.net)
+      ];
+    }
+    window.copyText(lines.join('\n'));
+  });
+
+  // --- reference table --------------------------------------------------
+  var rows = [1000000, 2000000, 3000000, 4000000, 5000000, 7000000, 10000000];
+  var tbody = document.querySelector('#ref-table tbody');
+  rows.forEach(function (g) {
+    var b = breakdown(g);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<th scope="row" style="font-weight:600">' + won(g) + '</th>' +
+      '<td>-' + won(b.income) + '</td>' +
+      '<td>-' + won(b.local) + '</td>' +
+      '<td style="font-weight:700">' + won(b.net) + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  // support ?amount= & ?mode= deep links
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('mode') === 'net') { setMode('net'); } else { setMode('gross'); }
+    if (q.get('amount')) {
+      amountEl.value = parseInt(window.digitsOnly(q.get('amount')), 10).toLocaleString('ko-KR');
+      formatInput();
+    }
+  } catch (e) { setMode('gross'); }
+
+  render();
+})();
+</script>
+</body>
+</html>
