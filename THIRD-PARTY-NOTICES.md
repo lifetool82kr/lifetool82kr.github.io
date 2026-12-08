@@ -1,15 +1,18 @@
 # Third-party notices
 
-## qrcodejs (assets/qrcode.min.js)
+## qrcode-generator (assets/qrcode-generator.js)
 
-- Project: https://github.com/davidshimjs/qrcodejs
-- Version: 1.0.0
+- Project: https://github.com/kazuhikoarase/qrcode-generator
+- Version: 1.4.4
 - License: MIT
 
 ```
-The MIT License (MIT)
+Copyright (c) 2009 Kazuhiko Arase
 
-Copyright (c) 2012 davidshimjs
+URL: http://www.d-project.com/
+
+Licensed under the MIT license:
+  http://www.opensource.org/licenses/mit-license.php
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
@@ -29,5 +32,6 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-The library is served from this repository (not from a CDN), so the site keeps
-working even when an external CDN is blocked.
+Served from this repository rather than a CDN, so the page keeps working even
+when an external CDN is blocked. UTF-8 mode is used for Korean text, and the
+quiet zone (4 modules) is drawn into the exported PNG.

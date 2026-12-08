@@ -188,7 +188,7 @@
   </div>
 </footer>
 
-<script src="assets/qrcode.min.js"></script>
+<script src="assets/qrcode-generator.js"></script>
 <script src="assets/site.js"></script>
 <script>
 (function () {
@@ -212,24 +212,44 @@
 
   function build(text) {
     resetStage();
-    var size = parseInt(sizeSel.value, 10);
+    var target = parseInt(sizeSel.value, 10);
     try {
-      qr = new QRCode(stage, {
-        text: text,
-        width: size,
-        height: size,
-        colorDark: '#000000',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel[ecSel.value]
-      });
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      qr = qrcode(0, ecSel.value);
+      qr.addData(text, 'Byte');
+      qr.make();
+
+      var n = qr.getModuleCount();
+      var cell = Math.max(2, Math.ceil(target / (n + 8)));
+      var dim = cell * (n + 8);
+
+      var canvas = document.createElement('canvas');
+      canvas.width = dim;
+      canvas.height = dim;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', text);
+
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, dim, dim);
+      ctx.fillStyle = '#000000';
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect((c + 4) * cell, (r + 4) * cell, cell, cell);
+          }
+        }
+      }
+
+      stage.appendChild(canvas);
       empty.style.display = 'none';
       dlBtn.disabled = false;
-      statusEl.textContent = 'QR 코드가 만들어졌습니다. ‘PNG로 저장’을 누르면 내려받을 수 있어요.';
+      statusEl.textContent = 'QR 코드가 만들어졌습니다 (' + dim + '×' + dim + 'px, 흰 여백 포함). ‘PNG로 저장’을 누르면 내려받을 수 있어요.';
     } catch (err) {
       resetStage();
       empty.style.display = '';
       dlBtn.disabled = true;
-      statusEl.textContent = '내용이 너무 길어 QR 코드로 만들 수 없습니다. 글자 수를 줄이거나 주소로 바꿔 보세요.';
+      statusEl.textContent = '내용이 너무 길어 QR 코드로 만들 수 없습니다. 긴 글은 주소(링크)로 바꿔 넣어 보세요.';
     }
   }
 
@@ -267,39 +287,14 @@
 
   dlBtn.addEventListener('click', function () {
     var canvas = stage.querySelector('canvas');
-    var source = canvas;
-    var img = stage.querySelector('img');
-    if (!source && img && img.src) {
-      // draw the image-data fallback onto a canvas so we can add a quiet zone
-      var tmp = document.createElement('canvas');
-      tmp.width = img.naturalWidth || parseInt(sizeSel.value, 10);
-      tmp.height = img.naturalHeight || parseInt(sizeSel.value, 10);
-      try { tmp.getContext('2d').drawImage(img, 0, 0); source = tmp; } catch (e) { source = null; }
-    }
-    if (!source) { window.showToast('먼저 QR 코드를 만들어 주세요'); return; }
-
-    // QR codes need a white quiet zone (4 modules) to scan reliably, so add it on export
-    var w = source.width, h = source.height;
-    var modules = 0;
-    try { modules = qr && qr._oQRCode ? qr._oQRCode.getModuleCount() : 0; } catch (e) { modules = 0; }
-    var pad = modules ? Math.round(w * 4 / modules) : Math.round(w * 0.08);
-
-    var out = document.createElement('canvas');
-    out.width = w + pad * 2;
-    out.height = h + pad * 2;
-    var ctx = out.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, out.width, out.height);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(source, pad, pad, w, h);
-
+    if (!canvas) { window.showToast('먼저 QR 코드를 만들어 주세요'); return; }
     var a = document.createElement('a');
-    a.href = out.toDataURL('image/png');
+    a.href = canvas.toDataURL('image/png');
     a.download = 'qr-code.png';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    window.showToast('PNG 파일로 저장했어요 (' + out.width + '×' + out.height + 'px, 여백 포함)');
+    window.showToast('PNG 파일로 저장했어요 (' + canvas.width + '×' + canvas.height + 'px, 여백 포함)');
   });
 
   // preload sample so the page shows the tool working

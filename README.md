@@ -19,7 +19,7 @@
 ```
 assets/style.css        전체 디자인 (프레임워크 없음)
 assets/site.js          공통 헬퍼 (토스트, 복사, 숫자 포맷)
-assets/qrcode.min.js    qrcodejs 1.0.0 (MIT) — CDN 대신 저장소에서 직접 서빙
+assets/qrcode-generator.js qrcode-generator 1.4.4 (MIT) — CDN 대신 저장소에서 직접 서빙, UTF-8(한글) 지원
 robots.txt, sitemap.xml SEO 기본
 .nojekyll               GitHub Pages에서 Jekyll 처리 생략
 ```
@@ -46,4 +46,4 @@ git add -A && git commit -m "update" && git push
 
 ## 라이선스
 
-사이트 코드는 자유롭게 참고해도 됩니다. `assets/qrcode.min.js`는 MIT 라이선스이며 원문은 `THIRD-PARTY-NOTICES.md`에 있습니다.
+사이트 코드는 자유롭게 참고해도 됩니다. `assets/qrcode-generator.js`는 MIT 라이선스이며 원문은 `THIRD-PARTY-NOTICES.md`에 있습니다.
