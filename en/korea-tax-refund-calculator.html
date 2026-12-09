@@ -718,8 +718,8 @@
           flags.push('<div class="flag ok"><span>✓</span><span><b>Instant refund at the till.</b> Under ₩1,000,000, and after this receipt ' +
             won(room - amount) + ' of your ₩5,000,000 trip allowance is left.</span></div>');
         } else {
-          flags.push('<div class="flag no"><span>!</span><span><b>Instant refund is used up.</b> You have ' + won(Math.max(0, room)) +
-            ' of the ₩5,000,000 trip allowance, this receipt is ' + won(amount) + '. Ask for a general tax-free form and claim at the airport.</span></div>');
+          flags.push('<div class="flag no"><span>!</span><span><b>Instant refund is used up.</b> Only ' + won(Math.max(0, room)) +
+            ' of the ₩5,000,000 trip allowance is left and this receipt is ' + won(amount) + '. Ask for a general tax-free form and claim at the airport.</span></div>');
         }
       } else if (amount < DOWNTOWN_MAX || amount === DOWNTOWN_MAX) {
         flags.push('<div class="flag no"><span>!</span><span><b>Not at the till.</b> ₩1,000,000 or more is over the instant-refund cap — ' +
