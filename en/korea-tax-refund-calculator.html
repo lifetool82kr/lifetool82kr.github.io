@@ -715,8 +715,8 @@
       if (amount < INSTANT_MAX) {
         var room = INSTANT_TRIP_CAP - used;
         if (amount <= room) {
-          flags.push('<div class="flag ok"><span>✓</span><span><b>Instant refund at the till.</b> Under ₩1,000,000, and ' +
-            won(amount) + ' of your ₩5,000,000 trip allowance left ' + won(room) + ' after this.</span></div>');
+          flags.push('<div class="flag ok"><span>✓</span><span><b>Instant refund at the till.</b> Under ₩1,000,000, and after this receipt ' +
+            won(room - amount) + ' of your ₩5,000,000 trip allowance is left.</span></div>');
         } else {
           flags.push('<div class="flag no"><span>!</span><span><b>Instant refund is used up.</b> You have ' + won(Math.max(0, room)) +
             ' of the ₩5,000,000 trip allowance, this receipt is ' + won(amount) + '. Ask for a general tax-free form and claim at the airport.</span></div>');
