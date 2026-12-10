@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓国 免税還付 計算機 2026｜レシートで戻る金額と上限 | LifeTool</title>
+<meta name="description" content="レシート合計から韓国の免税還付額を計算。1レシート15,000ウォンの下限、1回100万ウォン・旅行全体500万ウォンの即時還付上限、手数料を引いた受取額まで表示します。">
+<meta name="keywords" content="韓国 免税還付, タックスリファンド 計算, 韓国 消費税 還付, 韓国 買い物 税金, 15,000ウォン 以上, 即時還付 上限, 韓国 免税">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="ja" href="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="韓国 免税還付計算機 — レシートで実際に戻る額">
+<meta property="og:description" content="15,000ウォンの下限、即時還付の上限、事業者手数料。韓国のレシートが実際いくら戻るかをウォンと自国通貨で。">
+<meta property="og:url" content="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>
+  .tr-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 920px) { .tr-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: start; } }
+
+  .money-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 460px) { .money-grid { grid-template-columns: 1fr; } }
+
+  .quick-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 0; }
+  .quick-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+    font: inherit; font-size: .82rem; font-weight: 700; padding: 7px 11px; border-radius: 999px;
+    cursor: pointer; font-variant-numeric: tabular-nums;
+  }
+  .quick-btn:hover { border-color: var(--brand); color: var(--brand-dark); }
+
+  /* Receipt */
+  .receipt {
+    position: relative; background: #fffdf7; border: 1px solid #e7e0cd;
+    border-radius: 4px; padding: 20px 18px 16px;
+    box-shadow: 0 1px 0 #e7e0cd, 0 10px 24px -18px rgba(23,32,64,.5);
+    font-variant-numeric: tabular-nums;
+  }
+  .receipt::before, .receipt::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 8px;
+    background-image: radial-gradient(circle at 6px 0, transparent 5px, #fffdf7 5.5px);
+    background-size: 12px 12px; background-repeat: repeat-x;
+  }
+  .receipt::before { top: -1px; transform: rotate(180deg); }
+  .receipt::after { bottom: -1px; }
+  .receipt-head { text-align: center; padding-bottom: 12px; border-bottom: 1.5px dashed #ddd3ba; }
+  .receipt-head .shop { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #8a7f66; font-weight: 700; }
+  .receipt-head h2 { margin: 4px 0 2px; font-size: 1.05rem; letter-spacing: .04em; }
+  .receipt-head .sub { font-size: .74rem; color: #8a7f66; }
+  .receipt-big { text-align: center; padding: 16px 0 12px; }
+  .receipt-big .cap { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #8a7f66; font-weight: 700; }
+  .receipt-big .won {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(2rem, 8.4vw, 2.9rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1;
+    color: #1e2a4a;
+  }
+  .receipt-big .fx { font-size: .9rem; color: #6f7689; margin-top: 2px; }
+  .receipt-big .pct {
+    display: inline-block; margin-top: 8px; font-size: .78rem; font-weight: 700;
+    background: #eaf0ff; color: #2d49c4; border-radius: 999px; padding: 3px 10px;
+  }
+  .receipt-line {
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+    font-size: .86rem; padding: 7px 0; border-bottom: 1px dotted #e2dac4;
+  }
+  .receipt-line .k { color: #6f6650; }
+  .receipt-line .v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #1e2a4a; }
+  .receipt-line.total { border-bottom: 0; border-top: 1.5px dashed #ddd3ba; margin-top: 6px; padding-top: 10px; font-weight: 800; }
+  .receipt-line.minus .v { color: #b3405c; }
+  .receipt-foot { text-align: center; font-size: .72rem; color: #8a7f66; margin-top: 12px; }
+  .tier-tip {
+    margin-top: 12px; border: 1px solid #ffe3b8; background: #fff8ec; border-radius: 10px;
+    padding: 10px 12px; font-size: .84rem; color: #6a5325;
+  }
+  .tier-tip strong { color: #4a3912; }
+  .flag {
+    margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: .84rem;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .flag.ok { background: #f1fbf4; border: 1px solid #c9eed6; color: #1e6b3e; }
+  .flag.no { background: #fff5f6; border: 1px solid #ffd3da; color: #9c2f47; }
+  .flag b { font-weight: 800; }
+
+  .track-list { list-style: none; margin: 12px 0 0; padding: 0; }
+  .track-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 0; border-top: 1px solid var(--line); font-size: .88rem;
+  }
+  .track-list li:first-child { border-top: 0; }
+  .track-list .amt { color: var(--muted); font-size: .78rem; display: block; }
+  .track-list .right { display: flex; align-items: center; gap: 10px; }
+  .track-list .val { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .track-list .del {
+    border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1;
+    padding: 2px 4px; border-radius: 6px;
+  }
+  .track-list .del:hover { color: var(--rose); background: #fff1f3; }
+  .track-empty { color: var(--muted); font-size: .86rem; margin: 10px 0 0; }
+
+  .flow { display: grid; gap: 10px; margin-top: 12px; }
+  .flow-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; font-size: .84rem; }
+  .flow-row .bar { height: 10px; border-radius: 999px; background: #eceff7; overflow: hidden; }
+  .flow-row .bar > span { display: block; height: 100%; border-radius: 999px; }
+  .flow-row .lbl { color: var(--ink-soft); text-align: right; }
+  .flow-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .78rem; color: var(--muted); margin-top: 10px; }
+  .flow-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; }
+  .price-table td:first-child { white-space: normal; }
+  .no-break { white-space: nowrap; }
+  .calc-note { font-size: .78rem; color: var(--muted); margin: 10px 0 0; }
+</style>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "韓国 免税還付計算機",
+      "url": "https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (browser)",
+      "inLanguage": "ja",
+      "offers": { "@type": "Offer", "price": "0", "price通貨": "KRW" },
+      "description": "レシート金額から韓国の免税還付額を計算。1レシート15,000ウォンの下限、1回100万ウォン・旅行全体500万ウォンの即時還付上限、手数料を引いた受取額を表示します。",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "韓国の免税還付の最低購入額はいくらですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "税込で1レシート15,000ウォンです。2024年1月1日から旧30,000ウォンに代わって適用されています。同じ店の同日の小さいレシートを合算することはできません。" }
+        },
+        {
+          "@type": "Question",
+          "name": "10%の消費税のうち実際に戻るのはいくらですか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "支払額の約5〜8.18%で、10%ではありません。価格に含まれる税は11分の1（9.09%）で、還付事業者の手数料がその15〜34%を取ります。金額が大きいほど率は良くなります。" }
+        },
+        {
+          "@type": "Question",
+          "name": "即時還付の上限は？",
+          "acceptedAnswer": { "@type": "Answer", "text": "1回の購入100万ウォン未満、入国後からの即時還付の合計500万ウォンまでです。どちらも2024年1月に倍になり、2026年も同じです。ちょうど100万ウォンは対象外（「未満」）です。" }
+        },
+        {
+          "@type": "Question",
+          "name": "レジで還付を受けたら税関に行く必要はありますか？",
+          "acceptedAnswer": { "@type": "Answer", "text": "商品は3か月以内に未開封で国外に持ち出す必要があります。電子記録があるので通常キオスクに寄る必要はありませんが、税関が商品とパスポートの提示を求めることがあるので手荷物に入れておきましょう。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="image-compressor.html">🖼️ 画像圧縮</a>
+      <a class="tab" href="image-to-pdf.html">📄 画像→PDF</a>
+      <a class="tab" href="invoice-generator.html">🧾 請求書</a>
+      <a class="tab" href="compound-interest.html">📈 複利</a>
+      <a class="tab" href="hourly-to-salary.html">💵 年収</a>
+      <a class="tab" href="korea-travel-budget.html">🇰🇷 予算</a>
+      <a class="tab" href="korea-tax-refund-calculator.html" aria-current="page">🧾 免税還付</a>
+      <a class="tab" href="../kname.html">K-Name</a>
+      <a class="tab" href="../index.html">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap"><nav class="lang-switch" aria-label="Language"><a href="../en/korea-tax-refund-calculator.html" hreflang="en">English</a><a href="korea-tax-refund-calculator.html" hreflang="ja" aria-current="true">日本語</a><a href="../zh-hant/korea-tax-refund-calculator.html" hreflang="zh-Hant">繁體中文</a><a href="../index.html" hreflang="ko">한국어</a></nav></div>
+
+<main>
+  <div class="wrap">
+    <div class="verified">
+      <span><strong>確認日 2026-12-10</strong></span>
+      <span class="src">公式出典: <a href="https://www.customs.go.kr/japanese/" target="_blank" rel="noopener">韓国関税庁</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">韓国国税庁</a></span>
+      <span class="src">本ページの数字は上記の日付に公式資料で確認したものです。</span>
+    </div>
+
+
+    <section class="hero">
+      <span class="eyebrow">韓国・2026年の制度・無料</span>
+      <h1>韓国 免税還付の計算機</h1>
+      <p class="lede">ソウルで10万ウォンのレシートに1万ウォン戻るわけではありません。韓国の価格には10%の付加価値税が含まれ、還付事業者が手数料を引き、金額は段階で決まります。レシートの合計を入れると、レジで戻る額、上限の範囲、あと1点足すと増える額がわかります。</p>
+    </section>
+
+    <div class="tr-grid">
+      <section class="card" aria-labelledby="r-form">
+        <div class="card-head">
+          <h2 id="r-form">レシート1枚</h2>
+          <span class="hint">税込の支払額</span>
+        </div>
+
+        <label class="field">
+          <span class="lbl">レシート合計</span>
+          <div class="input-wrap">
+            <input class="input" id="r-amount" type="number" inputmode="numeric" min="0" step="1000" value="100000">
+            <span class="unit">₩</span>
+          </div>
+        </label>
+        <div class="quick-row" role="group" aria-label="Common amounts">
+          <button class="quick-btn" type="button" data-amt="15000">₩15,000</button>
+          <button class="quick-btn" type="button" data-amt="30000">₩30,000</button>
+          <button class="quick-btn" type="button" data-amt="50000">₩50,000</button>
+          <button class="quick-btn" type="button" data-amt="100000">₩100,000</button>
+          <button class="quick-btn" type="button" data-amt="300000">₩300,000</button>
+          <button class="quick-btn" type="button" data-amt="800000">₩800,000</button>
+          <button class="quick-btn" type="button" data-amt="1500000">₩1,500,000</button>
+        </div>
+
+        <div class="money-grid" style="margin-top:16px">
+          <label class="field">
+            <span class="lbl">この旅行ですでに受けた即時還付</span>
+            <div class="input-wrap">
+              <input class="input" id="r-used" type="number" inputmode="numeric" min="0" step="10000" value="0">
+              <span class="unit">₩</span>
+            </div>
+          </label>
+          <label class="field">
+            <span class="lbl">通貨</span>
+            <select class="input" id="r-cur">
+              <option value="USD" data-rate="1320" selected>米ドル (USD)</option>
+              <option value="EUR" data-rate="1430">ユーロ (EUR)</option>
+              <option value="JPY" data-rate="8.7">日本円 (JPY)</option>
+              <option value="CNY" data-rate="185">人民元 (CNY)</option>
+              <option value="TWD" data-rate="42">台湾ドル (TWD)</option>
+              <option value="HKD" data-rate="169">香港ドル (HKD)</option>
+              <option value="GBP" data-rate="1670">英ポンド (GBP)</option>
+              <option value="AUD" data-rate="870">豪ドル (AUD)</option>
+              <option value="CAD" data-rate="960">カナダドル (CAD)</option>
+              <option value="SGD" data-rate="980">シンガポールドル (SGD)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="lbl">1あたり ₩ <span id="r-cur-name">USD</span> <span style="font-weight:400;color:var(--muted)">（今日のレートを入力）</span></span>
+          <input class="input" id="r-rate" type="number" inputmode="decimal" min="0.01" step="0.01" value="1320">
+        </label>
+
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn" type="button" id="r-add">旅行にレシートを追加</button>
+          <button class="btn ghost" type="button" id="r-copy">集計をコピー</button>
+        </div>
+
+        <p class="calc-note">
+          還付額は韓国の主要な還付事業者（Global Tax Free）の公表レート表に基づきます（2026年12月確認）。Global Blue、Easy Tax 還付、NICE、Cube還付 は表が少し違うため、実際の還付は数百〜数千ウォンずれることがあります。
+        </p>
+      </section>
+
+      <section aria-labelledby="r-out">
+        <div class="receipt" role="status" aria-live="polite">
+          <div class="receipt-head">
+            <div class="shop">免税還付の試算</div>
+            <h2 id="r-out">レシート</h2>
+            <div class="sub" id="r-sub">₩100,000・税込</div>
+          </div>
+          <div class="receipt-big">
+            <div class="cap">還付見込み</div>
+            <div class="won" id="r-refund">₩7,000</div>
+            <div class="fx" id="r-fx">≈ $5.30</div>
+            <span class="pct" id="r-pct">支払額の7.0%</span>
+          </div>
+          <div class="receipt-line">
+            <span class="k">価格に含まれる税</span>
+            <span class="v" id="r-vat">₩9,091</span>
+          </div>
+          <div class="receipt-line minus">
+            <span class="k">事業者の手数料</span>
+            <span class="v" id="r-fee">−₩2,091</span>
+          </div>
+          <div class="receipt-line total">
+            <span class="k">受取額</span>
+            <span class="v" id="r-back">₩7,000</span>
+          </div>
+          <div class="receipt-foot" id="r-bracket">区分 ₩100,000〜₩124,999</div>
+        </div>
+
+        <div id="r-flags"></div>
+        <div id="r-tip"></div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2>ここまでの旅行分</h2>
+            <span class="hint" id="r-trip-sum">0件</span>
+          </div>
+          <ul class="track-list" id="r-list"></ul>
+          <p class="track-empty" id="r-empty">上でレシートを追加すると即時還付の累計がたまり、500万ウォンの上限に近づいているかがわかります。</p>
+          <div class="flow" id="r-flow" hidden></div>
+          <div class="flow-legend" id="r-legend" hidden>
+            <span><i style="background:#2d49c4"></i>還付</span>
+            <span><i style="background:#cdd6f2"></i>手数料</span>
+          </div>
+          <p class="calc-note" id="r-cap"></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">広告スペース</div>
+
+    <section class="card prose">
+      <h2>還付が10%より小さく見える理由</h2>
+      <p>韓国の棚の価格はすべて税込なので、税は10%の上乗せではなく合計の11分の1、約9.09%です。11万ウォンのコートには1万ウォン、10万ウォンのレシートには9,090ウォンの税が入っています。しかも店がそのまま返すのではなく、還付事業者（よく見るのは Global Blue と Global Tax Free）が書類を処理して手数料を取ります。手数料は段階制で税のおよそ15〜34%、残るのは支払額の5〜8.18%です。</p>
+      <p>Olive Young で10万ウォン買っても戻るのが1万ウォンではなく約7,000ウォンなのはそのためです。「韓国で還付はいくら？」にひとつの数字がないのは、レシートの金額で変わるからです。</p>
+
+      <h3>レシートごとの還付額</h3>
+      <div class="table-scroll">
+        <table class="data price-table">
+          <thead>
+            <tr><th>レシート合計（税込）</th><th>含まれる税</th><th>還付の目安</th><th>実質率</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>₩15,000</td><td>₩1,364</td><td>₩1,000</td><td>6.7%</td></tr>
+            <tr><td>₩30,000</td><td>₩2,727</td><td>₩2,000</td><td>6.7%</td></tr>
+            <tr><td>₩50,000</td><td>₩4,545</td><td>₩3,000</td><td>6.0%</td></tr>
+            <tr><td>₩100,000</td><td>₩9,091</td><td>₩7,000</td><td>7.0%</td></tr>
+            <tr><td>₩300,000</td><td>₩27,273</td><td>₩19,000</td><td>6.3%</td></tr>
+            <tr><td>₩500,000</td><td>₩45,455</td><td>₩35,000</td><td>7.0%</td></tr>
+            <tr><td>₩1,000,000</td><td>₩90,909</td><td>₩75,000</td><td>7.5%</td></tr>
+            <tr><td>₩2,000,000</td><td>₩181,818</td><td>₩150,000</td><td>7.5%</td></tr>
+            <tr><td>600万ウォン以上</td><td>₩545,455</td><td>₩490,900</td><td>8.18%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">600万ウォンで段階は終わり。それ以上は税の90%（100ウォン未満切り捨て）で、制度上もっとも有利な率になります。</p>
+
+      <h3>1,000ウォンの崖</h3>
+      <p>段階はなめらかな割合ではなく飛び飛びなので、一番損なのは段のすぐ下。99,999ウォンのレシートは5,000ウォン、1ウォン多い10万ウォンなら7,000ウォン戻ります。覚えておきたい境目は<span class="no-break">3万</span>、<span class="no-break">5万</span>、<span class="no-break">7万5千</span>、<span class="no-break">10万</span>、<span class="no-break">20万</span>、<span class="no-break">50万</span>、<span class="no-break">100万ウォン</span>。買い物かごが9万8千ウォンで、どうせパックを買う予定なら、1枚足すだけで約2,000ウォン戻る計算です。</p>
+      <p>やってはいけない2つ：上限に収めるため1つの商品を2枚のレシートに分けてくれと頼むこと（店は免税ライセンスを失うことがあります）、同じ店の小さなレシート2枚が合算されると思い込むこと。1レシート、1申請です。</p>
+    </section>
+
+    <section class="card prose">
+      <h2>受け取り方3つ</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>方法</th><th>受け取る時</th><th>上限</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>即時還付</strong> レジで</td>
+              <td>その場で——免税価格を支払う</td>
+              <td>15,000ウォン以上、1回の購入100万ウォン未満、入国後合計500万ウォン</td>
+            </tr>
+            <tr>
+              <td><strong>市内</strong> 還付カウンター</td>
+              <td>出国前の同日、ソウルや釜山の還付ブースで</td>
+              <td>15,000ウォン以上、1取引600万ウォンまで、カードを担保に保留</td>
+            </tr>
+            <tr>
+              <td><strong>空港</strong> キオスク／窓口</td>
+              <td>出国時、税関が商品を確認したあと</td>
+              <td>15,000ウォン以上、現金またはカード（自国通貨の場合も）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>簡単なのは即時還付。<em>「택스리펀 해주세요（タックスリファンドお願いします）」</em>と言って、会計前にパスポートを渡します。店がパスポートを確認し、税を引いて記録を税関に電子送信します。安く買って店を出れば、空港ですることは通常ありません。</p>
+      <p>市内カウンターの場合、現金かカードで還付し、クレジットカードに還付額の約110%を保証として抑えます。出国時に税関で商品を見せる必要があり（通常25日以内）、見せないと保証分が請求されます。空港は最後の手段で、キオスクがレシートを読み取り申請票を印刷し、窓口かカードで受け取ります。</p>
+
+      <h3>店での手順</h3>
+      <ol>
+        <li>入口やレジに<strong>「Tax 還付」</strong>か<strong>「Tax Free」</strong>、または Global Blue / Global Tax Free / Easy Tax 還付 のステッカーがあるか確認します。チェーンでも全店が対象とは限りません。</li>
+        <li>1回の会計で<strong>15,000ウォン</strong>以上にします。それ未満は還付対象外です。</li>
+        <li><strong>パスポート</strong>（原本）を渡します。写真ではほぼ対応してもらえません。</li>
+        <li>免税価格で払っても還付票やレシートは受け取ります。税関で求められることがあります。</li>
+        <li>商品は<strong>開けず</strong>、保安検査を抜けるまで手荷物の届くところに置きます。</li>
+      </ol>
+
+      <h3>還付されないもの</h3>
+      <ul>
+        <li>レシート15,000ウォン未満のもの、免税店で買ったもの（すでに税なし）。</li>
+        <li>サービス：外食、ホテル宿泊、スパ、チケット、交通。</li>
+        <li>たばこ、武器・弾薬、文化財、麻薬・習慣性医薬品、法律で輸出が制限される品。</li>
+        <li>韓国を出る前に使ったり開けたり食べたりした品——税関確認が制度の要だからです。</li>
+        <li>法人名義や代理での購入、6か月以上滞在する人の購入品。</li>
+      </ul>
+      <p class="note">免税店（ロッテ・新羅・新世界）は別の制度で、そもそも価格に税が入りません。よく見る800ドルの免税枠は韓国に持ち込める量の話で、ここで買える量の上限ではありません。</p>
+    </section>
+
+    <section class="card prose">
+      <h2>計算例：43万ウォンの買い物の日</h2>
+      <p>ある午後のレシート3枚：Olive Young でスキンケア18万ウォン、弘大の服屋で15万ウォン、免税書類を扱う市場の店でお土産10万ウォン。15,000ウォンの下限も段階もレシート単位なので、3枚を別々に申請します。</p>
+      <ul>
+        <li>18万ウォン → 約1万ウォン（17万5千の段階）、 <strong>5.6%</strong></li>
+        <li>15万ウォン → 9,000ウォン、 <strong>6.0%</strong></li>
+        <li>10万ウォン → 7,000ウォン、 <strong>7.0%</strong></li>
+      </ul>
+      <p>戻る合計： <strong>₩26,000</strong>、43万ウォンの約6.0%——2人でちょっと良いランチ1回分です。どれも100万ウォン未満なので3枚ともレジで即時還付でき、43万ウォンは100万ウォンの上限ではなく旅行全体500万ウォンの枠に数えられます。</p>
+      <p>同じ43万ウォンを百貨店で1回の購入にすると約2万8千ウォン戻ります（42万5千の段階）。大きな金額ほど段階が有利だからですが、買い方を変える理由ではなく、9万8千ウォンのレシートを段の上まで押し上げない理由です。</p>
+    </section>
+
+    <section class="card faq">
+      <h2>よくある質問</h2>
+      <details>
+        <summary>韓国の免税還付の最低購入額は？</summary>
+        <p>税込で1レシート15,000ウォンです。2024年1月1日から旧30,000ウォンに代わりました。30,000ウォンと書いたガイドは古いです。同じ店の同日のレシートは合算できません。</p>
+      </details>
+      <details>
+        <summary>10%の税のうち実際に戻るのは？</summary>
+        <p>支払額の約5〜8.18%で、10%ではありません。価格に含まれる税は11分の1（9.09%）で、その15〜34%を事業者の手数料が取ります。金額が大きいほど率は良くなります。</p>
+      </details>
+      <details>
+        <summary>即時還付の上限は？</summary>
+        <p>1回の購入100万ウォン未満、入国後からの即時還付の合計500万ウォンまで。どちらも2024年1月に倍になり、2026年も同じです。ちょうど100万ウォンは対象外（「未満」）です。</p>
+      </details>
+      <details>
+        <summary>レジで還付を受けたら税関に行く必要は？</summary>
+        <p>商品は3か月以内に未開封で国外に持ち出す必要があります。電子記録があるので通常キオスクに寄る必要はありませんが、税関が商品とパスポートの提示を求めることがあるので手荷物に入れておきましょう。</p>
+      </details>
+      <details>
+        <summary>対象外になるのは？</summary>
+        <p>6か月以上滞在する人、韓国で働く・事業をする人、外交官と駐留米軍・国連軍の関係者、法人名義や代理での購入。在外韓国人は海外居住2年以上かつ3か月未満の滞在なら対象です。</p>
+      </details>
+      <details>
+        <summary>食事・ホテル・美容院は還付される？</summary>
+        <p>いいえ。国外に持ち出す商品だけです。外食、宿泊、スパなどのサービスは対象外。</p>
+      </details>
+      <details>
+        <summary>100万ウォンを超える買い物なら？</summary>
+        <p>即時還付ではなく一般免税書類をもらい、市内カウンター（1取引600万ウォンまで、カード担保）か、税関確認後の空港で申請します。</p>
+      </details>
+      <details>
+        <summary>還付はいつ届く？</summary>
+        <p>窓口の現金は即時。カードは発行会社により数日〜数週間かかり、適用される為替は伝票に印字されたものではなくカード会社のレートです。</p>
+      </details>
+      <details>
+        <summary>レシートが複数あっても計算できる？</summary>
+        <p>はい。1枚ずつ追加すると累計がたまり、500万ウォンの上限を追加した順に適用し、レジではなく空港で申請が必要なレシートに印を付けます。</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>買い物の前に：無料チェックリスト</h2>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+        <a href="https://hoonnam.gumroad.com/l/korea-starter-checklist" target="_blank" rel="noopener" style="flex:0 0 210px;max-width:100%">
+          <img src="../assets/korea-starter-checklist-cover.png" alt="Korea K-Culture Starter Checklist — free 4-page PDF cover" width="1280" height="720" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)">
+        </a>
+        <div style="flex:1 1 320px;min-width:250px">
+          <span class="eyebrow">無料PDF・4ページ・45項目</span>
+          <p style="margin-top:8px"><strong>Korea K-Culture Starter Checklist</strong>は、免税還付の下限、交通パスの損益分岐、e-Arrivalカード、食べ物のお土産のルールを印刷できる4ページにまとめています。数字はすべて2026年12月時点、公式出典は最終ページに。</p>
+          <div class="btn-row">
+            <a class="btn" href="https://hoonnam.gumroad.com/l/korea-starter-checklist" target="_blank" rel="noopener">チェックリストを受け取る — $0</a>
+            <a class="btn ghost" href="korea-travel-budget.html">旅行全体の予算を出す →</a>
+          </div>
+          <p style="color:var(--muted);font-size:.85rem;margin:10px 0 0">チェックアウト時にコード<strong>WELCOME20</strong>で有料ガイドが20%オフ。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>旅程まで用意したい方へ</h2>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+        <a href="https://hoonnam.gumroad.com/l/korea-convenience-guide" target="_blank" rel="noopener" style="flex:0 0 240px;max-width:100%">
+          <img src="../assets/korea-guide-cover.png" alt="2026 Korea Convenience Store &amp; Travel Survival Guide — cover" width="1280" height="720" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)">
+        </a>
+        <div style="flex:1 1 300px;min-width:250px">
+          <p style="margin-top:0"><strong>2026 Korea Convenience Store &amp; Travel Survival Guide</strong>は買い物まわりの用事を担当：棚札コード（1+1、2+1、행사）、税関で断られるレシート、交通運賃、指さしフレーズカード12枚（免税還付をお願いするカードも）。</p>
+          <p style="color:var(--muted);font-size:.9rem">12ページPDF・スマホで読めて印刷もきれい・すぐダウンロード</p>
+          <p style="margin-bottom:0"><a class="btn" href="https://hoonnam.gumroad.com/l/korea-convenience-guide" target="_blank" rel="noopener">ガイドを購入 — $7</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>根拠と免責</h2>
+      <p><strong>制度の最終確認：2026年12月。</strong> 本ページの金額は「外国人事観光客に対する付加価値税及び個別消費税の特例規定」（외국인관광객 등에 대한 부가가치세 및 개별소비세 특례규정、2026年1月2日施行）と施行規則に基づきます：1レシート15,000ウォンの下限、1回100万ウォン未満・入国後500万ウォンの即時還付上限、市内カウンター600万ウォン、3か月の輸出期限。還付額は Global Tax Free の公表レート表による試算で、他の事業者では少し異なります。為替は入力したレートです。</p>
+      <p class="note"><strong>この結果は参考用です。</strong> 税務助言でも見積もりでもありません。正確な還付額と適用される規定は、韓国関税庁（관세청）、還付事業者、または店舗の窓口で確認してください。</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">広告スペース</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">毎日の事務に使える無料ブラウザツール。ファイルは端末の外に出ません。</p>
+      </div>
+      <div>
+        <h4>ツール</h4>
+        <ul>
+          <li><a href="image-compressor.html">画像圧縮</a></li>
+          <li><a href="image-to-pdf.html">画像→PDF</a></li>
+          <li><a href="invoice-generator.html">請求書作成</a></li>
+          <li><a href="youtube-thumbnail.html">YouTubeサムネイル保存</a></li>
+          <li><a href="compound-interest.html">複利計算</a></li>
+          <li><a href="hourly-to-salary.html">時給→年収計算</a></li>
+          <li><a href="korea-travel-budget.html">韓国旅行の予算</a></li>
+          <li><a href="korea-tax-refund-calculator.html">韓国免税還付の計算</a></li>
+          <li><a href="../kname.html">韓国式名前ジェネレーター</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>その他</h4>
+        <ul>
+          <li><a href="../index.html">韓国語のツール一覧</a></li>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — 試算は参考用です。還付は税関・事業者・店舗で確認してください。</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* 還付 bands, won. From the published Global Tax Free rate table (December 2026),
+     with the long tail between the anchors spaced evenly. Above ₩6,000,000 the rule is
+     90% of the VAT, rounded down to ₩100. */
+  var BANDS = [
+    [0, 0],
+    [15000, 1000], [30000, 2000], [50000, 3000], [75000, 5000], [100000, 7000],
+    [125000, 8000], [150000, 9000], [175000, 10000], [200000, 12000], [225000, 13000],
+    [250000, 15000], [275000, 17000], [300000, 19000], [325000, 21000], [350000, 23000],
+    [375000, 25000], [400000, 27000], [425000, 28000], [450000, 30000], [475000, 32000],
+    [500000, 35000], [550000, 37000], [600000, 41000], [650000, 45000], [700000, 50000],
+    [750000, 53000], [800000, 58000], [850000, 63000], [900000, 67000], [950000, 71000],
+    [1000000, 75000], [1100000, 82000], [1200000, 90000], [1300000, 97000], [1400000, 105000],
+    [1500000, 112000], [1600000, 120000], [1700000, 127000], [1800000, 135000], [1900000, 142000],
+    [2000000, 150000], [2500000, 190000], [3000000, 225000], [3500000, 262000], [4000000, 300000],
+    [4500000, 345000], [5000000, 390000], [5500000, 435000], [5900000, 480000], [6000000, 490900]
+  ];
+  var MIN_PURCHASE = 15000;
+  var INSTANT_MAX = 1000000;
+  var INSTANT_TRIP_CAP = 5000000;
+  var DOWNTOWN_MAX = 6000000;
+
+  var el = {
+    amount: document.getElementById('r-amount'),
+    used: document.getElementById('r-used'),
+    cur: document.getElementById('r-cur'),
+    curName: document.getElementById('r-cur-name'),
+    rate: document.getElementById('r-rate'),
+    sub: document.getElementById('r-sub'),
+    refund: document.getElementById('r-refund'),
+    fx: document.getElementById('r-fx'),
+    pct: document.getElementById('r-pct'),
+    vat: document.getElementById('r-vat'),
+    fee: document.getElementById('r-fee'),
+    back: document.getElementById('r-back'),
+    bracket: document.getElementById('r-bracket'),
+    flags: document.getElementById('r-flags'),
+    tip: document.getElementById('r-tip'),
+    list: document.getElementById('r-list'),
+    empty: document.getElementById('r-empty'),
+    tripSum: document.getElementById('r-trip-sum'),
+    cap: document.getElementById('r-cap'),
+    flow: document.getElementById('r-flow'),
+    legend: document.getElementById('r-legend')
+  };
+
+  var trip = [];
+
+  function won(n) {
+    return '₩' + Math.round(n).toLocaleString('en-US');
+  }
+  function money(n) {
+    var c = el.cur.value || 'USD';
+    var r = Math.max(0.0001, parseFloat(el.rate.value) || 1);
+    var v = n / r;
+    var digits = (c === 'JPY' || c === 'KRW') ? 0 : (v < 100 ? 2 : (v < 1000 ? 1 : 0));
+    try {
+      return v.toLocaleString('en-US', { style: 'currency', currency: c, maximumFractionDigits: digits, minimumFractionDigits: digits });
+    } catch (e) {
+      return c + ' ' + v.toFixed(digits);
+    }
+  }
+  function vatOf(amount) { return amount * 10 / 110; }
+
+  /* 還付 for one receipt: band lookup, plus the 90%-of-VAT rule above ₩6,000,000. */
+  function refundOf(amount) {
+    if (!(amount >= MIN_PURCHASE)) return 0;
+    if (amount >= 6000000) return Math.floor(vatOf(amount) * 0.9 / 100) * 100;
+    var i;
+    for (i = BANDS.length - 1; i >= 0; i--) {
+      if (amount >= BANDS[i][0]) return BANDS[i][1];
+    }
+    return 0;
+  }
+  function bandOf(amount) {
+    var i, lo = null, hi = null;
+    for (i = 0; i < BANDS.length; i++) {
+      if (amount >= BANDS[i][0]) lo = BANDS[i];
+      else { hi = BANDS[i]; break; }
+    }
+    return { lo: lo, hi: hi };
+  }
+  function num(input, fallback) {
+    var v = parseFloat(input.value);
+    if (!isFinite(v) || v < 0) return fallback || 0;
+    return v;
+  }
+
+  function render() {
+    var amount = num(el.amount, 0);
+    var refund = refundOf(amount);
+    var vat = vatOf(amount);
+    var fee = Math.max(0, vat - refund);
+    var rate = amount ? refund / amount * 100 : 0;
+    var used = num(el.used, 0);
+
+    el.sub.textContent = won(amount) + '・税込';
+    el.refund.textContent = won(refund);
+    el.fx.textContent = '≈ ' + money(refund);
+    el.pct.textContent = amount ? (rate.toFixed(1) + '%') : '金額を入力';
+    el.vat.textContent = won(vat);
+    el.fee.textContent = '−' + won(fee);
+    el.back.textContent = won(refund);
+
+    var band = bandOf(amount);
+    if (amount >= 6000000) {
+      el.bracket.textContent = '600万ウォン以上・税の90%';
+    } else if (band.lo && band.hi) {
+      el.bracket.textContent = '区分 ' + won(band.lo[0]) + '–' + won(band.hi[0] - 1);
+    } else if (band.lo) {
+      el.bracket.textContent = '区分 ' + won(band.lo[0]) + ' 以上';
+    } else {
+      el.bracket.textContent = '15,000ウォンの下限未満';
+    }
+
+    /* flags */
+    var flags = [];
+    if (amount < MIN_PURCHASE) {
+      flags.push('<div class="flag no"><span>✕</span><span><b>還付なし。</b>下限は1レシート15,000ウォン。このレシートは  ' +
+        won(MIN_PURCHASE - amount) + '  足りません。同じ会計で小さな商品を足せば対象になります。</span></div>');
+    } else {
+      if (amount < INSTANT_MAX) {
+        var room = INSTANT_TRIP_CAP - used;
+        if (amount <= room) {
+          flags.push('<div class="flag ok"><span>✓</span><span><b>レジで即時還付。</b>100万ウォン未満。このレシートのあと旅行枠500万ウォンの残りは  ' +
+            won(room - amount) + '  です。</span></div>');
+        } else {
+          flags.push('<div class="flag no"><span>!</span><span><b>即時還付の枠が残っていません。</b>旅行枠500万ウォンの残りは  ' + won(Math.max(0, room)) +
+            '  、このレシートは  ' + won(amount) + ' 。一般免税書類をもらい、空港で申請してください。</span></div>');
+        }
+      } else if (amount < DOWNTOWN_MAX || amount === DOWNTOWN_MAX) {
+        flags.push('<div class="flag no"><span>!</span><span><b>レジでは不可。</b>100万ウォン以上は即時還付の上限を超えます—— ' +
+          '一般免税書類をもらい、市内カウンター（600万ウォンまで）か空港で申請してください。</span></div>');
+      } else {
+        flags.push('<div class="flag no"><span>!</span><span><b>空港のみ。</b>600万ウォンを超えると市内カウンターも扱えません。 ' +
+          '税関の確認後、空港で申請してください。</span></div>');
+      }
+    }
+    el.flags.innerHTML = flags.join('');
+
+    /* tier tip */
+    if (amount >= MIN_PURCHASE && amount < 6000000) {
+      var next = band.hi;
+      if (next) {
+        var gain = refundOf(next[0]) - refund;
+        if (gain > 0) {
+          el.tip.innerHTML = '<div class="tier-tip">同じ会計であと<strong>' + won(next[0] - amount) +
+            '</strong> を足すと ' + won(next[0]) + ' の段階に届き、<strong>' +
+            won(gain) + ' 多く戻ります</strong>（合計 ' + won(refundOf(next[0])) + '）。段階はレシート単位なので、同じ会計でないと意味がありません。</div>';
+        } else { el.tip.innerHTML = ''; }
+      } else { el.tip.innerHTML = ''; }
+    } else if (amount < MIN_PURCHASE && amount > 0) {
+      el.tip.innerHTML = '<div class="tier-tip">この会計であと<strong>' + won(MIN_PURCHASE - amount) +
+        '</strong> 使うと15,000ウォンの下限を超え、約<strong>1,000ウォン</strong>戻ります。</div>';
+    } else { el.tip.innerHTML = ''; }
+  }
+
+  /* Trip tracker: caps applied in the order receipts were added. */
+  function renderTrip() {
+    el.tripSum.textContent = trip.length + (trip.length === 1 ? '件' : '件');
+    el.list.innerHTML = '';
+    var used = num(el.used, 0);
+    var totalPaid = 0, totalBack = 0, instantTotal = 0, overflow = false;
+
+    trip.forEach(function (row, idx) {
+      var instant = row.amount < INSTANT_MAX && (instantTotal + row.amount) <= INSTANT_TRIP_CAP;
+      if (instant) instantTotal += row.amount; else overflow = overflow || row.amount < INSTANT_MAX;
+      totalPaid += row.amount;
+      totalBack += row.refund;
+
+      var li = document.createElement('li');
+      var left = document.createElement('span');
+      left.innerHTML = '<span class="val" style="display:inline">' + won(row.refund) + '</span>' +
+        '<span class="amt">' + won(row.amount) + ' · ' + (instant ? 'レジで即時' : (row.amount >= 6000000 ? '空港のみ' : '空港か市内')) + '</span>';
+      var right = document.createElement('span');
+      right.className = 'right';
+      var del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.setAttribute('aria-label', 'レシートを削除 ' + won(row.amount));
+      del.textContent = '×';
+      del.addEventListener('click', function () { trip.splice(idx, 1); renderTrip(); });
+      right.appendChild(del);
+      li.appendChild(left);
+      li.appendChild(right);
+      el.list.appendChild(li);
+    });
+
+    el.empty.hidden = trip.length > 0;
+    if (trip.length && used) instantTotal += used;
+
+    if (trip.length) {
+      var vatTotal = vatOf(totalPaid);
+      el.flow.hidden = false;
+      el.legend.hidden = false;
+      var backPct = totalPaid ? totalBack / totalPaid * 100 : 0;
+      el.flow.innerHTML =
+        '<div class="flow-row"><span class="lbl">還付</span><span class="bar"><span style="width:' + Math.min(100, backPct).toFixed(1) + '%;background:#2d49c4"></span></span></div>' +
+        '<div class="flow-row"><span class="lbl">手数料</span><span class="bar"><span style="width:' + Math.min(100, (vatTotal - totalBack) / (totalPaid || 1) * 100).toFixed(1) + '%;background:#cdd6f2"></span></span></div>';
+      el.cap.textContent = '支払額は ' + won(totalPaid) + ' 、還付見込みは約 ' + won(totalBack) + ' (' +
+        backPct.toFixed(1) + '%）、 ' + money(totalBack) + ' 。ここまでの即時還付は ' + won(instantTotal) +
+        ' ／ ' + won(INSTANT_TRIP_CAP) + '（上限）' + (overflow ? '。少なくとも1枚は空港での申請が必要です。' : '.');
+    } else {
+      el.flow.hidden = true;
+      el.legend.hidden = true;
+      el.cap.textContent = used ? 'この旅行ですでに ' + won(used) + ' の即時還付を受けています。残りは ' +
+        won(Math.max(0, INSTANT_TRIP_CAP - used)) + ' ／500万ウォンの枠。' : '';
+    }
+  }
+
+  function syncRate() {
+    var opt = el.cur.options[el.cur.selectedIndex];
+    el.curName.textContent = el.cur.value;
+    el.rate.value = opt.getAttribute('data-rate');
+    render(); renderTrip();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.quick-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      el.amount.value = btn.getAttribute('data-amt');
+      render();
+    });
+  });
+
+  el.amount.addEventListener('input', render);
+  el.used.addEventListener('input', function () { render(); renderTrip(); });
+  el.rate.addEventListener('input', function () { render(); renderTrip(); });
+  el.cur.addEventListener('change', syncRate);
+
+  document.getElementById('r-add').addEventListener('click', function () {
+    var amount = num(el.amount, 0);
+    if (!amount) { window.showToast('先にレシート合計を入力してください'); return; }
+    trip.push({ amount: amount, refund: refundOf(amount) });
+    renderTrip();
+    window.showToast('追加：' + won(amount));
+  });
+
+  document.getElementById('r-copy').addEventListener('click', function () {
+    var amount = num(el.amount, 0);
+    var refund = refundOf(amount);
+    var lines = [
+      '韓国 免税還付の試算',
+      'レシート：' + won(amount) + '（税込）',
+      '含まれる税：' + won(vatOf(amount)),
+      '還付見込み：' + won(refund) + ' (' + (amount ? (refund / amount * 100).toFixed(1) : '0') + '%)',
+      'In ' + el.cur.value + ': ' + money(refund),
+      ''
+    ];
+    if (trip.length) {
+      var paid = 0, back = 0;
+      trip.forEach(function (r) { paid += r.amount; back += r.refund; });
+      lines.push('旅行：' + trip.length + '枚、' + won(paid) + 'の支払い、還付約' + won(back) + '。');
+      lines.push('');
+    }
+    lines.push('上限：1レシート15,000ウォン・1回100万ウォン未満・旅行全体500万ウォン（即時）');
+    lines.push('制度は2026年12月確認。参考用です。税関または還付事業者に確認してください。');
+    lines.push('lifetool82kr.github.io/ja/korea-tax-refund-calculator.html');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines.join('\n')).then(function () {
+        window.showToast('集計をコピーしました');
+      }, function () { window.showToast('コピーできませんでした。数字を選択してください'); });
+    } else {
+      window.showToast('このブラウザではコピーできません');
+    }
+  });
+
+  syncRate();
+})();
+</script>
+</body>
+</html>

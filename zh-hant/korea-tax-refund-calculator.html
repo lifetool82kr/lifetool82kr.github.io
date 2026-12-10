@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓國退稅計算機 2026｜一張收據能退多少、上限在哪 | LifeTool</title>
+<meta name="description" content="依收據總額計算韓國退稅：單張 15,000 韓元下限、單筆 100 萬與整趟 500 萬韓元的即時退稅上限，以及扣掉業者手續費後實際拿到的金額。">
+<meta name="keywords" content="韓國退稅, 韓國 退稅 計算, 韓國 加值稅 退稅, 首爾 退稅, 15,000韓元 退稅, 即時退稅 上限, 韓國 購物 退稅">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="ja" href="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="韓國退稅計算機 — 一張收據實際退多少">
+<meta property="og:description" content="15,000 韓元門檻、即時退稅上限、業者手續費：韓國收據實際退回多少，韓元與你的貨幣。">
+<meta property="og:url" content="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>
+  .tr-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 920px) { .tr-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: start; } }
+
+  .money-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 460px) { .money-grid { grid-template-columns: 1fr; } }
+
+  .quick-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 0; }
+  .quick-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+    font: inherit; font-size: .82rem; font-weight: 700; padding: 7px 11px; border-radius: 999px;
+    cursor: pointer; font-variant-numeric: tabular-nums;
+  }
+  .quick-btn:hover { border-color: var(--brand); color: var(--brand-dark); }
+
+  /* Receipt */
+  .receipt {
+    position: relative; background: #fffdf7; border: 1px solid #e7e0cd;
+    border-radius: 4px; padding: 20px 18px 16px;
+    box-shadow: 0 1px 0 #e7e0cd, 0 10px 24px -18px rgba(23,32,64,.5);
+    font-variant-numeric: tabular-nums;
+  }
+  .receipt::before, .receipt::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 8px;
+    background-image: radial-gradient(circle at 6px 0, transparent 5px, #fffdf7 5.5px);
+    background-size: 12px 12px; background-repeat: repeat-x;
+  }
+  .receipt::before { top: -1px; transform: rotate(180deg); }
+  .receipt::after { bottom: -1px; }
+  .receipt-head { text-align: center; padding-bottom: 12px; border-bottom: 1.5px dashed #ddd3ba; }
+  .receipt-head .shop { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #8a7f66; font-weight: 700; }
+  .receipt-head h2 { margin: 4px 0 2px; font-size: 1.05rem; letter-spacing: .04em; }
+  .receipt-head .sub { font-size: .74rem; color: #8a7f66; }
+  .receipt-big { text-align: center; padding: 16px 0 12px; }
+  .receipt-big .cap { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #8a7f66; font-weight: 700; }
+  .receipt-big .won {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(2rem, 8.4vw, 2.9rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1;
+    color: #1e2a4a;
+  }
+  .receipt-big .fx { font-size: .9rem; color: #6f7689; margin-top: 2px; }
+  .receipt-big .pct {
+    display: inline-block; margin-top: 8px; font-size: .78rem; font-weight: 700;
+    background: #eaf0ff; color: #2d49c4; border-radius: 999px; padding: 3px 10px;
+  }
+  .receipt-line {
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+    font-size: .86rem; padding: 7px 0; border-bottom: 1px dotted #e2dac4;
+  }
+  .receipt-line .k { color: #6f6650; }
+  .receipt-line .v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #1e2a4a; }
+  .receipt-line.total { border-bottom: 0; border-top: 1.5px dashed #ddd3ba; margin-top: 6px; padding-top: 10px; font-weight: 800; }
+  .receipt-line.minus .v { color: #b3405c; }
+  .receipt-foot { text-align: center; font-size: .72rem; color: #8a7f66; margin-top: 12px; }
+  .tier-tip {
+    margin-top: 12px; border: 1px solid #ffe3b8; background: #fff8ec; border-radius: 10px;
+    padding: 10px 12px; font-size: .84rem; color: #6a5325;
+  }
+  .tier-tip strong { color: #4a3912; }
+  .flag {
+    margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: .84rem;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .flag.ok { background: #f1fbf4; border: 1px solid #c9eed6; color: #1e6b3e; }
+  .flag.no { background: #fff5f6; border: 1px solid #ffd3da; color: #9c2f47; }
+  .flag b { font-weight: 800; }
+
+  .track-list { list-style: none; margin: 12px 0 0; padding: 0; }
+  .track-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 0; border-top: 1px solid var(--line); font-size: .88rem;
+  }
+  .track-list li:first-child { border-top: 0; }
+  .track-list .amt { color: var(--muted); font-size: .78rem; display: block; }
+  .track-list .right { display: flex; align-items: center; gap: 10px; }
+  .track-list .val { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .track-list .del {
+    border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; line-height: 1;
+    padding: 2px 4px; border-radius: 6px;
+  }
+  .track-list .del:hover { color: var(--rose); background: #fff1f3; }
+  .track-empty { color: var(--muted); font-size: .86rem; margin: 10px 0 0; }
+
+  .flow { display: grid; gap: 10px; margin-top: 12px; }
+  .flow-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; font-size: .84rem; }
+  .flow-row .bar { height: 10px; border-radius: 999px; background: #eceff7; overflow: hidden; }
+  .flow-row .bar > span { display: block; height: 100%; border-radius: 999px; }
+  .flow-row .lbl { color: var(--ink-soft); text-align: right; }
+  .flow-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .78rem; color: var(--muted); margin-top: 10px; }
+  .flow-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; }
+  .price-table td:first-child { white-space: normal; }
+  .no-break { white-space: nowrap; }
+  .calc-note { font-size: .78rem; color: var(--muted); margin: 10px 0 0; }
+</style>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "韓國退稅計算機",
+      "url": "https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (browser)",
+      "inLanguage": "zh-Hant",
+      "offers": { "@type": "Offer", "price": "0", "price貨幣": "KRW" },
+      "description": "依收據金額計算韓國退稅：單張 15,000 韓元下限、單筆 100 萬韓元與整趟 500 萬韓元的即時退稅上限，以及扣掉業者手續費後實際拿到的金額。",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "韓國退稅的最低消費是多少？",
+          "acceptedAnswer": { "@type": "Answer", "text": "每張收據含稅 15,000 韓元。自 2024 年 1 月 1 日起取代原本的 30,000 韓元。同一間店同一天的收據不能合併計算。" }
+        },
+        {
+          "@type": "Question",
+          "name": "10% 的加值稅實際能退多少？",
+          "acceptedAnswer": { "@type": "Answer", "text": "約為實付金額的 5% 到 8.18%，不是 10%。價格內含的稅是總額的十一分之一（9.09%），退稅業者再從中抽 15–34% 手續費。金額越大，比例越好。" }
+        },
+        {
+          "@type": "Question",
+          "name": "即時退稅的上限是多少？",
+          "acceptedAnswer": { "@type": "Answer", "text": "單筆未滿 100 萬韓元，且入境韓國後即時退稅合計不超過 500 萬韓元。兩項都在 2024 年 1 月加倍，2026 年未變。剛好 100 萬韓元不符合（規定是未滿）。" }
+        },
+        {
+          "@type": "Question",
+          "name": "在櫃檯退完稅還需要去海關嗎？",
+          "acceptedAnswer": { "@type": "Answer", "text": "商品仍須在三個月內未拆封帶出境。有電子紀錄通常不必去自助機，但海關可以要求看商品與護照，所以放在手提行李裡。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="image-compressor.html">🖼️ 壓縮</a>
+      <a class="tab" href="image-to-pdf.html">📄 圖→PDF</a>
+      <a class="tab" href="invoice-generator.html">🧾 發票</a>
+      <a class="tab" href="compound-interest.html">📈 複利</a>
+      <a class="tab" href="hourly-to-salary.html">💵 年薪</a>
+      <a class="tab" href="korea-travel-budget.html">🇰🇷 預算</a>
+      <a class="tab" href="korea-tax-refund-calculator.html" aria-current="page">🧾 退稅</a>
+      <a class="tab" href="../kname.html">K-Name</a>
+      <a class="tab" href="../index.html">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap"><nav class="lang-switch" aria-label="Language"><a href="../en/korea-tax-refund-calculator.html" hreflang="en">English</a><a href="../ja/korea-tax-refund-calculator.html" hreflang="ja">日本語</a><a href="korea-tax-refund-calculator.html" hreflang="zh-Hant" aria-current="true">繁體中文</a><a href="../index.html" hreflang="ko">한국어</a></nav></div>
+
+<main>
+  <div class="wrap">
+    <div class="verified">
+      <span><strong>確認日期 2026-12-10</strong></span>
+      <span class="src">官方出處: <a href="https://www.customs.go.kr/chinese/" target="_blank" rel="noopener">韓國關稅廳</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">韓國國稅廳</a></span>
+      <span class="src">本頁數字皆於上述日期依官方資料確認。</span>
+    </div>
+
+
+    <section class="hero">
+      <span class="eyebrow">韓國・2026 規定・免費</span>
+      <h1>韓國退稅計算機</h1>
+      <p class="lede">在首爾買 10 萬韓元，不會退你 1 萬韓元。韓國價格已含 10% 加值稅，退稅業者要抽一手，而且金額是階梯式的。輸入收據總額，看看櫃檯該退多少、上限在哪裡，以及再加一件能多退多少。</p>
+    </section>
+
+    <div class="tr-grid">
+      <section class="card" aria-labelledby="r-form">
+        <div class="card-head">
+          <h2 id="r-form">單張收據</h2>
+          <span class="hint">含稅實付金額</span>
+        </div>
+
+        <label class="field">
+          <span class="lbl">收據總額</span>
+          <div class="input-wrap">
+            <input class="input" id="r-amount" type="number" inputmode="numeric" min="0" step="1000" value="100000">
+            <span class="unit">₩</span>
+          </div>
+        </label>
+        <div class="quick-row" role="group" aria-label="Common amounts">
+          <button class="quick-btn" type="button" data-amt="15000">₩15,000</button>
+          <button class="quick-btn" type="button" data-amt="30000">₩30,000</button>
+          <button class="quick-btn" type="button" data-amt="50000">₩50,000</button>
+          <button class="quick-btn" type="button" data-amt="100000">₩100,000</button>
+          <button class="quick-btn" type="button" data-amt="300000">₩300,000</button>
+          <button class="quick-btn" type="button" data-amt="800000">₩800,000</button>
+          <button class="quick-btn" type="button" data-amt="1500000">₩1,500,000</button>
+        </div>
+
+        <div class="money-grid" style="margin-top:16px">
+          <label class="field">
+            <span class="lbl">本次旅行已辦的即時退稅</span>
+            <div class="input-wrap">
+              <input class="input" id="r-used" type="number" inputmode="numeric" min="0" step="10000" value="0">
+              <span class="unit">₩</span>
+            </div>
+          </label>
+          <label class="field">
+            <span class="lbl">貨幣</span>
+            <select class="input" id="r-cur">
+              <option value="USD" data-rate="1320" selected>美元 (USD)</option>
+              <option value="EUR" data-rate="1430">歐元 (EUR)</option>
+              <option value="JPY" data-rate="8.7">日圓 (JPY)</option>
+              <option value="CNY" data-rate="185">人民幣 (CNY)</option>
+              <option value="TWD" data-rate="42">新台幣 (TWD)</option>
+              <option value="HKD" data-rate="169">港幣 (HKD)</option>
+              <option value="GBP" data-rate="1670">英鎊 (GBP)</option>
+              <option value="AUD" data-rate="870">澳幣 (AUD)</option>
+              <option value="CAD" data-rate="960">加幣 (CAD)</option>
+              <option value="SGD" data-rate="980">新加坡幣 (SGD)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="lbl">每 1 單位 ₩ <span id="r-cur-name">USD</span> <span style="font-weight:400;color:var(--muted)">（輸入今天匯率）</span></span>
+          <input class="input" id="r-rate" type="number" inputmode="decimal" min="0.01" step="0.01" value="1320">
+        </label>
+
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn" type="button" id="r-add">加入本次旅行</button>
+          <button class="btn ghost" type="button" id="r-copy">複製摘要</button>
+        </div>
+
+        <p class="calc-note">
+          退稅金額依韓國主要退稅業者（Global Tax Free）公布的費率表（2026 年 12 月確認）。Global Blue、Easy Tax 退稅、NICE、Cube退稅 的表略有不同，實際退稅可能差幾百到幾千韓元。
+        </p>
+      </section>
+
+      <section aria-labelledby="r-out">
+        <div class="receipt" role="status" aria-live="polite">
+          <div class="receipt-head">
+            <div class="shop">退稅估算</div>
+            <h2 id="r-out">收據</h2>
+            <div class="sub" id="r-sub">₩100,000・含稅</div>
+          </div>
+          <div class="receipt-big">
+            <div class="cap">預估退稅</div>
+            <div class="won" id="r-refund">₩7,000</div>
+            <div class="fx" id="r-fx">≈ $5.30</div>
+            <span class="pct" id="r-pct">實付金額的 7.0%</span>
+          </div>
+          <div class="receipt-line">
+            <span class="k">價格內含稅額</span>
+            <span class="v" id="r-vat">₩9,091</span>
+          </div>
+          <div class="receipt-line minus">
+            <span class="k">業者手續費</span>
+            <span class="v" id="r-fee">−₩2,091</span>
+          </div>
+          <div class="receipt-line total">
+            <span class="k">實際退回</span>
+            <span class="v" id="r-back">₩7,000</span>
+          </div>
+          <div class="receipt-foot" id="r-bracket">級距 ₩100,000–₩124,999</div>
+        </div>
+
+        <div id="r-flags"></div>
+        <div id="r-tip"></div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2>本次旅行累計</h2>
+            <span class="hint" id="r-trip-sum">0 張</span>
+          </div>
+          <ul class="track-list" id="r-list"></ul>
+          <p class="track-empty" id="r-empty">在上面加入收據，這裡會累計即時退稅金額，讓你看到 500 萬韓元上限還有多遠。</p>
+          <div class="flow" id="r-flow" hidden></div>
+          <div class="flow-legend" id="r-legend" hidden>
+            <span><i style="background:#2d49c4"></i>退稅</span>
+            <span><i style="background:#cdd6f2"></i>手續費</span>
+          </div>
+          <p class="calc-note" id="r-cap"></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">廣告版位</div>
+
+    <section class="card prose">
+      <h2>為什麼退的比 10% 少</h2>
+      <p>韓國貨架上的價格都是含稅價，所以稅不是外加 10%，而是總額的十一分之一，約 9.09%。11 萬韓元的外套內含 1 萬韓元稅，10 萬韓元的收據內含 9,090 韓元。而且不是店家直接退你：退稅業者（最常見的是 Global Blue 與 Global Tax Free）處理單據並抽手續費，手續費分級距，大約是稅額的 15–34%。剩下的是實付金額的 5–8.18%。</p>
+      <p>所以在 Olive Young 買 10 萬韓元，退的是約 7,000 韓元而不是 1 萬韓元。「韓國能退多少」沒有單一答案，因為要看收據金額。</p>
+
+      <h3>每張收據實際退多少</h3>
+      <div class="table-scroll">
+        <table class="data price-table">
+          <thead>
+            <tr><th>收據總額（含稅）</th><th>內含稅額</th><th>大約退稅</th><th>實質比例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>₩15,000</td><td>₩1,364</td><td>₩1,000</td><td>6.7%</td></tr>
+            <tr><td>₩30,000</td><td>₩2,727</td><td>₩2,000</td><td>6.7%</td></tr>
+            <tr><td>₩50,000</td><td>₩4,545</td><td>₩3,000</td><td>6.0%</td></tr>
+            <tr><td>₩100,000</td><td>₩9,091</td><td>₩7,000</td><td>7.0%</td></tr>
+            <tr><td>₩300,000</td><td>₩27,273</td><td>₩19,000</td><td>6.3%</td></tr>
+            <tr><td>₩500,000</td><td>₩45,455</td><td>₩35,000</td><td>7.0%</td></tr>
+            <tr><td>₩1,000,000</td><td>₩90,909</td><td>₩75,000</td><td>7.5%</td></tr>
+            <tr><td>₩2,000,000</td><td>₩181,818</td><td>₩150,000</td><td>7.5%</td></tr>
+            <tr><td>600 萬韓元以上</td><td>₩545,455</td><td>₩490,900</td><td>8.18%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">600 萬韓元是級距的終點：超過就是稅額的 90%（無條件捨去到百位），也是制度裡最好的比例。</p>
+
+      <h3>1,000 韓元的斷崖</h3>
+      <p>級距是一階一階跳，不是平滑百分比，所以最吃虧的是剛好差一點。99,999 韓元的收據退 5,000 韓元，多 1 韓元到 10 萬就退 7,000 韓元。值得記住的關卡是<span class="no-break">3 萬</span>、<span class="no-break">5 萬</span>、<span class="no-break">7 萬 5 千</span>、<span class="no-break">10 萬</span>、<span class="no-break">20 萬</span>、<span class="no-break">50 萬</span>與<span class="no-break">100 萬韓元</span>。如果購物車停在 9 萬 8 千韓元、而你本來就要買面膜，多加一片就多退約 2,000 韓元。</p>
+      <p>兩件不要做的事：不要為了壓在上限內，要求店員把一件商品拆成兩張收據（店家可能因此失去免稅資格）；也不要以為同一間店的兩張小收據會合併。一張收據，一次申請。</p>
+    </section>
+
+    <section class="card prose">
+      <h2>三種領取方式</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>方式</th><th>何時拿到錢</th><th>上限</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>即時退稅</strong> 櫃檯</td>
+              <td>當場——直接付免稅價</td>
+              <td>15,000 韓元以上、單筆未滿 100 萬韓元、入境後合計 500 萬韓元</td>
+            </tr>
+            <tr>
+              <td><strong>市區</strong> 退稅櫃檯</td>
+              <td>出發前當天，在首爾或釜山的退稅櫃檯</td>
+              <td>15,000 韓元以上、單筆交易最高 600 萬韓元、以信用卡擔保</td>
+            </tr>
+            <tr>
+              <td><strong>機場</strong> 自助機或櫃檯</td>
+              <td>出境時，海關確認商品後</td>
+              <td>15,000 韓元以上；現金或刷卡，有時可用本國貨幣</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>最簡單的是即時退稅：結帳前說<em>「택스리펀 해주세요（請幫我辦退稅）」</em>並交出護照。店家核對護照、扣掉稅金，把紀錄電子傳給海關。你付得少就走出去，機場通常什麼都不用做。</p>
+      <p>走市區櫃檯的話，會退現金或退到卡片，並在信用卡上保留約退稅額 110% 的擔保。出境時要讓海關看商品（通常 25 天內），沒看就會被請款。機場是最後的備案：自助機掃收據、印出申請單，在櫃檯領現或退到卡片。</p>
+
+      <h3>在店裡，照順序</h3>
+      <ol>
+        <li>看門口或櫃檯有沒有<strong>「Tax 退稅」</strong>或<strong>「Tax Free」</strong>，或 Global Blue / Global Tax Free / Easy Tax 退稅 貼紙。同一連鎖也不是每間都參加。</li>
+        <li>一次結帳維持在<strong>15,000 韓元</strong>以上。未滿就不能退。</li>
+        <li>交出<strong>護照</strong>正本。多數櫃檯不接受照片。</li>
+        <li>就算是付免稅價，也要拿退稅單或收據。海關可能會要看。</li>
+        <li>商品<strong>不要拆封</strong>，放在手提行李拿得到的地方，直到通過安檢。</li>
+      </ol>
+
+      <h3>不能退的項目</h3>
+      <ul>
+        <li>收據未滿 15,000 韓元的、免稅店買的（本來就沒稅）。</li>
+        <li>服務：餐廳、飯店住宿、SPA、門票、交通。</li>
+        <li>菸草、武器彈藥、文化財、毒品或成癮性藥品，以及法律限制出口的商品。</li>
+        <li>離開韓國前就使用、拆封或吃掉的商品——海關查驗正是制度的核心。</li>
+        <li>以公司名義或透過代理人的購買，以及停留六個月以上者的購買。</li>
+      </ul>
+      <p class="note">免稅店（樂天、新羅、新世界）是另一套制度：稅根本不會進到價格裡。常看到的 800 美元免稅額，是可以帶進韓國的額度，不是在這裡能買多少的上限。</p>
+    </section>
+
+    <section class="card prose">
+      <h2>實例：一天買 43 萬韓元</h2>
+      <p>一個下午三張收據：Olive Young 護膚品 18 萬韓元、弘大服飾店 15 萬韓元、可開免稅單的市場攤位買紀念品 10 萬韓元。15,000 韓元的下限與級距都以單張收據計算，所以要分別申請。</p>
+      <ul>
+        <li>18 萬韓元 → 約退 1 萬韓元（17 萬 5 千的級距）、 <strong>5.6%</strong></li>
+        <li>15 萬韓元 → 退 9,000 韓元、 <strong>6.0%</strong></li>
+        <li>10 萬韓元 → 退 7,000 韓元、 <strong>7.0%</strong></li>
+      </ul>
+      <p>合計退回： <strong>₩26,000</strong>、約占 43 萬韓元的 6.0%——大約是兩人一頓不錯的午餐。三張都未滿 100 萬韓元，所以都能在櫃檯即時退稅；這 43 萬韓元算在整趟 500 萬韓元的額度，而不是單筆 100 萬韓元的上限。</p>
+      <p>同樣 43 萬韓元若在百貨公司一次結帳，約可退 2 萬 8 千韓元（42 萬 5 千的級距）——多幾千韓元，因為金額越大級距越有利。這不是改變購物方式的理由，而是別讓收據停在 9 萬 8 千韓元的理由。</p>
+    </section>
+
+    <section class="card faq">
+      <h2>常見問題</h2>
+      <details>
+        <summary>韓國退稅的最低消費是多少？</summary>
+        <p>每張收據含稅 15,000 韓元。自 2024 年 1 月 1 日起取代原本的 30,000 韓元，還寫 30,000 韓元的指南已經過時。同一間店同一天的收據不能合併。</p>
+      </details>
+      <details>
+        <summary>10% 的加值稅實際能退多少？</summary>
+        <p>約為實付金額的 5% 到 8.18%，不是 10%。價格內含的稅是十一分之一（9.09%），業者再從中抽 15–34% 手續費。金額越大，比例越好。</p>
+      </details>
+      <details>
+        <summary>即時退稅的上限是多少？</summary>
+        <p>單筆未滿 100 萬韓元，且入境韓國後即時退稅合計不超過 500 萬韓元。兩項都在 2024 年 1 月加倍，2026 年未變。剛好 100 萬韓元不符合（規定是未滿）。</p>
+      </details>
+      <details>
+        <summary>在櫃檯退完稅還需要去海關嗎？</summary>
+        <p>商品仍須在三個月內未拆封帶出境。有電子紀錄通常不必去自助機，但海關可以要求看商品與護照，所以放在手提行李裡。</p>
+      </details>
+      <details>
+        <summary>誰不符合資格？</summary>
+        <p>停留六個月以上者、在韓國工作或經營事業者、外交官與駐韓美軍及聯合國軍人員，以及以公司名義或代理人完成的購買。海外韓僑若在海外居住兩年以上、停留未滿三個月則符合資格。</p>
+      </details>
+      <details>
+        <summary>餐飲、住宿、剪髮可以退嗎？</summary>
+        <p>不行。只有帶出國的「商品」可以。餐飲、住宿、SPA 等服務都不在內。</p>
+      </details>
+      <details>
+        <summary>單筆超過 100 萬韓元怎麼辦？</summary>
+        <p>改要一般免稅單而非即時退稅，然後到市區櫃檯（單筆最高 600 萬韓元、需信用卡擔保）或海關確認後的機場申請。</p>
+      </details>
+      <details>
+        <summary>退稅多久會到？</summary>
+        <p>櫃檯領現金是立即的。退到信用卡依發卡行而定，通常幾天到幾週，適用的是發卡組織的匯率，不是單據上印的匯率。</p>
+      </details>
+      <details>
+        <summary>這個計算機能算多張收據嗎？</summary>
+        <p>可以。逐張加入會累計總額，依加入順序套用 500 萬韓元上限，並標出哪些收據必須去機場而不是櫃檯。</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>購物前：免費檢查清單</h2>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+        <a href="https://hoonnam.gumroad.com/l/korea-starter-checklist" target="_blank" rel="noopener" style="flex:0 0 210px;max-width:100%">
+          <img src="../assets/korea-starter-checklist-cover.png" alt="Korea K-Culture Starter Checklist — free 4-page PDF cover" width="1280" height="720" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)">
+        </a>
+        <div style="flex:1 1 320px;min-width:250px">
+          <span class="eyebrow">免費 PDF・4 頁・45 項檢查</span>
+          <p style="margin-top:8px"><strong>Korea K-Culture Starter Checklist</strong> 把退稅門檻、交通卡回本點、e-Arrival 卡與食物伴手禮規定放在四頁可列印的內容裡，每個數字都註明 2026 年 12 月，官方出處在最後一頁。</p>
+          <div class="btn-row">
+            <a class="btn" href="https://hoonnam.gumroad.com/l/korea-starter-checklist" target="_blank" rel="noopener">取得清單 — $0</a>
+            <a class="btn ghost" href="korea-travel-budget.html">估算整趟旅費 →</a>
+          </div>
+          <p style="color:var(--muted);font-size:.85rem;margin:10px 0 0">結帳時輸入折扣碼 <strong>WELCOME20</strong>，任何付費指南折 20%。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>想直接拿到行程的話</h2>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+        <a href="https://hoonnam.gumroad.com/l/korea-convenience-guide" target="_blank" rel="noopener" style="flex:0 0 240px;max-width:100%">
+          <img src="../assets/korea-guide-cover.png" alt="2026 Korea Convenience Store &amp; Travel Survival Guide — cover" width="1280" height="720" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)">
+        </a>
+        <div style="flex:1 1 300px;min-width:250px">
+          <p style="margin-top:0"><strong>2026 Korea Convenience Store &amp; Travel Survival Guide</strong> 負責購物周邊的雜事：貨架標籤代碼（1+1、2+1、행사）、哪些收據會被海關拒絕、交通票價，以及 12 張指給對方看的會話卡——包含請對方辦退稅的那一張。</p>
+          <p style="color:var(--muted);font-size:.9rem">12 頁 PDF・手機可讀、列印清晰・立即下載</p>
+          <p style="margin-bottom:0"><a class="btn" href="https://hoonnam.gumroad.com/l/korea-convenience-guide" target="_blank" rel="noopener">購買指南 — $7</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>依據與免責</h2>
+      <p><strong>規定最後確認：2026 年 12 月。</strong> 本頁金額依《外國觀光客加值稅及個別消費稅特例規定》（외국인관광객 등에 대한 부가가치세 및 개별소비세 특례규정，2026 年 1 月 2 日施行）及其施行規則：單張收據 15,000 韓元下限、單筆未滿 100 萬韓元與入境後 500 萬韓元的即時退稅上限、市區櫃檯 600 萬韓元、三個月出口期限。退稅估算採用 Global Tax Free 公布的費率表，其他業者略有不同。匯率由你自行輸入。</p>
+      <p class="note"><strong>此結果僅供參考。</strong> 這不是稅務建議，也不是報價。實際退稅金額與適用規定，請向韓國關稅廳（관세청）、退稅業者或店舖櫃檯確認。</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">廣告版位</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">每天行政事務都能用的免費瀏覽器工具，檔案留在你的裝置上。</p>
+      </div>
+      <div>
+        <h4>工具</h4>
+        <ul>
+          <li><a href="image-compressor.html">圖片壓縮</a></li>
+          <li><a href="image-to-pdf.html">圖片轉 PDF</a></li>
+          <li><a href="invoice-generator.html">發票產生器</a></li>
+          <li><a href="youtube-thumbnail.html">YouTube 縮圖下載</a></li>
+          <li><a href="compound-interest.html">複利計算</a></li>
+          <li><a href="hourly-to-salary.html">時薪換年薪</a></li>
+          <li><a href="korea-travel-budget.html">韓國旅遊預算</a></li>
+          <li><a href="korea-tax-refund-calculator.html">韓國退稅計算</a></li>
+          <li><a href="../kname.html">韓文名字產生器</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <ul>
+          <li><a href="../index.html">韓文工具總覽</a></li>
+          <li><a href="../privacy.html">隱私權政策</a></li>
+          <li><a class="yt" href="https://www.youtube.com/channel/UCLVIUpPX22_bpxrhLVhBj0A" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — 估算僅供參考；退稅請向海關、業者或店家確認。</div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* 退稅 bands, won. From the published Global Tax Free rate table (December 2026),
+     with the long tail between the anchors spaced evenly. Above ₩6,000,000 the rule is
+     90% of the VAT, rounded down to ₩100. */
+  var BANDS = [
+    [0, 0],
+    [15000, 1000], [30000, 2000], [50000, 3000], [75000, 5000], [100000, 7000],
+    [125000, 8000], [150000, 9000], [175000, 10000], [200000, 12000], [225000, 13000],
+    [250000, 15000], [275000, 17000], [300000, 19000], [325000, 21000], [350000, 23000],
+    [375000, 25000], [400000, 27000], [425000, 28000], [450000, 30000], [475000, 32000],
+    [500000, 35000], [550000, 37000], [600000, 41000], [650000, 45000], [700000, 50000],
+    [750000, 53000], [800000, 58000], [850000, 63000], [900000, 67000], [950000, 71000],
+    [1000000, 75000], [1100000, 82000], [1200000, 90000], [1300000, 97000], [1400000, 105000],
+    [1500000, 112000], [1600000, 120000], [1700000, 127000], [1800000, 135000], [1900000, 142000],
+    [2000000, 150000], [2500000, 190000], [3000000, 225000], [3500000, 262000], [4000000, 300000],
+    [4500000, 345000], [5000000, 390000], [5500000, 435000], [5900000, 480000], [6000000, 490900]
+  ];
+  var MIN_PURCHASE = 15000;
+  var INSTANT_MAX = 1000000;
+  var INSTANT_TRIP_CAP = 5000000;
+  var DOWNTOWN_MAX = 6000000;
+
+  var el = {
+    amount: document.getElementById('r-amount'),
+    used: document.getElementById('r-used'),
+    cur: document.getElementById('r-cur'),
+    curName: document.getElementById('r-cur-name'),
+    rate: document.getElementById('r-rate'),
+    sub: document.getElementById('r-sub'),
+    refund: document.getElementById('r-refund'),
+    fx: document.getElementById('r-fx'),
+    pct: document.getElementById('r-pct'),
+    vat: document.getElementById('r-vat'),
+    fee: document.getElementById('r-fee'),
+    back: document.getElementById('r-back'),
+    bracket: document.getElementById('r-bracket'),
+    flags: document.getElementById('r-flags'),
+    tip: document.getElementById('r-tip'),
+    list: document.getElementById('r-list'),
+    empty: document.getElementById('r-empty'),
+    tripSum: document.getElementById('r-trip-sum'),
+    cap: document.getElementById('r-cap'),
+    flow: document.getElementById('r-flow'),
+    legend: document.getElementById('r-legend')
+  };
+
+  var trip = [];
+
+  function won(n) {
+    return '₩' + Math.round(n).toLocaleString('en-US');
+  }
+  function money(n) {
+    var c = el.cur.value || 'USD';
+    var r = Math.max(0.0001, parseFloat(el.rate.value) || 1);
+    var v = n / r;
+    var digits = (c === 'JPY' || c === 'KRW') ? 0 : (v < 100 ? 2 : (v < 1000 ? 1 : 0));
+    try {
+      return v.toLocaleString('en-US', { style: 'currency', currency: c, maximumFractionDigits: digits, minimumFractionDigits: digits });
+    } catch (e) {
+      return c + ' ' + v.toFixed(digits);
+    }
+  }
+  function vatOf(amount) { return amount * 10 / 110; }
+
+  /* 退稅 for one receipt: band lookup, plus the 90%-of-VAT rule above ₩6,000,000. */
+  function refundOf(amount) {
+    if (!(amount >= MIN_PURCHASE)) return 0;
+    if (amount >= 6000000) return Math.floor(vatOf(amount) * 0.9 / 100) * 100;
+    var i;
+    for (i = BANDS.length - 1; i >= 0; i--) {
+      if (amount >= BANDS[i][0]) return BANDS[i][1];
+    }
+    return 0;
+  }
+  function bandOf(amount) {
+    var i, lo = null, hi = null;
+    for (i = 0; i < BANDS.length; i++) {
+      if (amount >= BANDS[i][0]) lo = BANDS[i];
+      else { hi = BANDS[i]; break; }
+    }
+    return { lo: lo, hi: hi };
+  }
+  function num(input, fallback) {
+    var v = parseFloat(input.value);
+    if (!isFinite(v) || v < 0) return fallback || 0;
+    return v;
+  }
+
+  function render() {
+    var amount = num(el.amount, 0);
+    var refund = refundOf(amount);
+    var vat = vatOf(amount);
+    var fee = Math.max(0, vat - refund);
+    var rate = amount ? refund / amount * 100 : 0;
+    var used = num(el.used, 0);
+
+    el.sub.textContent = won(amount) + '・含稅';
+    el.refund.textContent = won(refund);
+    el.fx.textContent = '≈ ' + money(refund);
+    el.pct.textContent = amount ? (rate.toFixed(1) + '%') : '請輸入金額';
+    el.vat.textContent = won(vat);
+    el.fee.textContent = '−' + won(fee);
+    el.back.textContent = won(refund);
+
+    var band = bandOf(amount);
+    if (amount >= 6000000) {
+      el.bracket.textContent = '600 萬韓元以上・稅額的 90%';
+    } else if (band.lo && band.hi) {
+      el.bracket.textContent = '級距 ' + won(band.lo[0]) + '–' + won(band.hi[0] - 1);
+    } else if (band.lo) {
+      el.bracket.textContent = '級距 ' + won(band.lo[0]) + ' 以上';
+    } else {
+      el.bracket.textContent = '未達 15,000 韓元下限';
+    }
+
+    /* flags */
+    var flags = [];
+    if (amount < MIN_PURCHASE) {
+      flags.push('<div class="flag no"><span>✕</span><span><b>無法退稅。</b>門檻是單張 15,000 韓元，這張還差  ' +
+        won(MIN_PURCHASE - amount) + '  韓元。同一筆結帳加個小東西就符合。</span></div>');
+    } else {
+      if (amount < INSTANT_MAX) {
+        var room = INSTANT_TRIP_CAP - used;
+        if (amount <= room) {
+          flags.push('<div class="flag ok"><span>✓</span><span><b>可在櫃檯即時退稅。</b>未滿 100 萬韓元，這張之後整趟 500 萬韓元額度還剩  ' +
+            won(room - amount) + '  韓元。</span></div>');
+        } else {
+          flags.push('<div class="flag no"><span>!</span><span><b>即時退稅額度已用完。</b>整趟 500 萬韓元只剩  ' + won(Math.max(0, room)) +
+            '  韓元，而這張是  ' + won(amount) + ' 韓元。請改要一般免稅單，到機場申請。</span></div>');
+        }
+      } else if (amount < DOWNTOWN_MAX || amount === DOWNTOWN_MAX) {
+        flags.push('<div class="flag no"><span>!</span><span><b>不能在櫃檯辦。</b>100 萬韓元以上超過即時退稅上限—— ' +
+          '請要一般免稅單，到市區櫃檯（最高 600 萬韓元）或機場辦理。</span></div>');
+      } else {
+        flags.push('<div class="flag no"><span>!</span><span><b>只能到機場。</b>超過 600 萬韓元，市區櫃檯也無法處理； ' +
+          '請在海關確認商品後於機場申請。</span></div>');
+      }
+    }
+    el.flags.innerHTML = flags.join('');
+
+    /* tier tip */
+    if (amount >= MIN_PURCHASE && amount < 6000000) {
+      var next = band.hi;
+      if (next) {
+        var gain = refundOf(next[0]) - refund;
+        if (gain > 0) {
+          el.tip.innerHTML = '<div class="tier-tip">同一筆再加 <strong>' + won(next[0] - amount) +
+            '</strong> 韓元就到達 ' + won(next[0]) + ' 的級距，可多退 <strong>' +
+            won(gain) + ' 韓元</strong>（合計 ' + won(refundOf(next[0])) + '）。級距以單張收據計算，必須是同一筆結帳。</div>';
+        } else { el.tip.innerHTML = ''; }
+      } else { el.tip.innerHTML = ''; }
+    } else if (amount < MIN_PURCHASE && amount > 0) {
+      el.tip.innerHTML = '<div class="tier-tip">同一筆再花 <strong>' + won(MIN_PURCHASE - amount) +
+        '</strong> 韓元就超過 15,000 韓元門檻，約可退 <strong>1,000 韓元</strong>。</div>';
+    } else { el.tip.innerHTML = ''; }
+  }
+
+  /* Trip tracker: caps applied in the order receipts were added. */
+  function renderTrip() {
+    el.tripSum.textContent = trip.length + (trip.length === 1 ? ' 張' : ' 張');
+    el.list.innerHTML = '';
+    var used = num(el.used, 0);
+    var totalPaid = 0, totalBack = 0, instantTotal = 0, overflow = false;
+
+    trip.forEach(function (row, idx) {
+      var instant = row.amount < INSTANT_MAX && (instantTotal + row.amount) <= INSTANT_TRIP_CAP;
+      if (instant) instantTotal += row.amount; else overflow = overflow || row.amount < INSTANT_MAX;
+      totalPaid += row.amount;
+      totalBack += row.refund;
+
+      var li = document.createElement('li');
+      var left = document.createElement('span');
+      left.innerHTML = '<span class="val" style="display:inline">' + won(row.refund) + '</span>' +
+        '<span class="amt">' + won(row.amount) + ' · ' + (instant ? '櫃檯即時退稅' : (row.amount >= 6000000 ? '只能機場' : '機場或市區')) + '</span>';
+      var right = document.createElement('span');
+      right.className = 'right';
+      var del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.setAttribute('aria-label', '刪除收據 ' + won(row.amount));
+      del.textContent = '×';
+      del.addEventListener('click', function () { trip.splice(idx, 1); renderTrip(); });
+      right.appendChild(del);
+      li.appendChild(left);
+      li.appendChild(right);
+      el.list.appendChild(li);
+    });
+
+    el.empty.hidden = trip.length > 0;
+    if (trip.length && used) instantTotal += used;
+
+    if (trip.length) {
+      var vatTotal = vatOf(totalPaid);
+      el.flow.hidden = false;
+      el.legend.hidden = false;
+      var backPct = totalPaid ? totalBack / totalPaid * 100 : 0;
+      el.flow.innerHTML =
+        '<div class="flow-row"><span class="lbl">退稅</span><span class="bar"><span style="width:' + Math.min(100, backPct).toFixed(1) + '%;background:#2d49c4"></span></span></div>' +
+        '<div class="flow-row"><span class="lbl">手續費</span><span class="bar"><span style="width:' + Math.min(100, (vatTotal - totalBack) / (totalPaid || 1) * 100).toFixed(1) + '%;background:#cdd6f2"></span></span></div>';
+      el.cap.textContent = '你付了 ' + won(totalPaid) + ' 韓元，約可退回 ' + won(totalBack) + ' (' +
+        backPct.toFixed(1) + '%），合 ' + money(totalBack) + '。目前即時退稅累計 ' + won(instantTotal) +
+        '／' + won(INSTANT_TRIP_CAP) + ' 的上限' + (overflow ? '。至少有一張必須到機場申請。' : '.');
+    } else {
+      el.flow.hidden = true;
+      el.legend.hidden = true;
+      el.cap.textContent = used ? '本次旅行已辦 ' + won(used) + ' 韓元的即時退稅，500 萬韓元額度還剩 ' +
+        won(Math.max(0, INSTANT_TRIP_CAP - used)) + ' 韓元。' : '';
+    }
+  }
+
+  function syncRate() {
+    var opt = el.cur.options[el.cur.selectedIndex];
+    el.curName.textContent = el.cur.value;
+    el.rate.value = opt.getAttribute('data-rate');
+    render(); renderTrip();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.quick-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      el.amount.value = btn.getAttribute('data-amt');
+      render();
+    });
+  });
+
+  el.amount.addEventListener('input', render);
+  el.used.addEventListener('input', function () { render(); renderTrip(); });
+  el.rate.addEventListener('input', function () { render(); renderTrip(); });
+  el.cur.addEventListener('change', syncRate);
+
+  document.getElementById('r-add').addEventListener('click', function () {
+    var amount = num(el.amount, 0);
+    if (!amount) { window.showToast('請先輸入收據總額'); return; }
+    trip.push({ amount: amount, refund: refundOf(amount) });
+    renderTrip();
+    window.showToast('已加入 ' + won(amount));
+  });
+
+  document.getElementById('r-copy').addEventListener('click', function () {
+    var amount = num(el.amount, 0);
+    var refund = refundOf(amount);
+    var lines = [
+      '韓國退稅估算',
+      '收據：' + won(amount) + '（含稅）',
+      '內含稅額：' + won(vatOf(amount)),
+      '預估退稅：' + won(refund) + ' (' + (amount ? (refund / amount * 100).toFixed(1) : '0') + '%)',
+      'In ' + el.cur.value + ': ' + money(refund),
+      ''
+    ];
+    if (trip.length) {
+      var paid = 0, back = 0;
+      trip.forEach(function (r) { paid += r.amount; back += r.refund; });
+      lines.push('本次旅行：' + trip.length + ' 張，' + won(paid) + ' 韓元支出，約退 ' + won(back) + '。');
+      lines.push('');
+    }
+    lines.push('上限：單張 15,000 韓元・單筆未滿 100 萬韓元・整趟 500 萬韓元（即時）');
+    lines.push('規定於 2026 年 12 月確認。僅供參考；請向海關或退稅業者確認。');
+    lines.push('lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines.join('\n')).then(function () {
+        window.showToast('已複製摘要');
+      }, function () { window.showToast('複製失敗，請手動選取數字'); });
+    } else {
+      window.showToast('此瀏覽器無法複製');
+    }
+  });
+
+  syncRate();
+})();
+</script>
+</body>
+</html>
