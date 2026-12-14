@@ -543,14 +543,22 @@
     var adult = refUTC >= adultDate;
 
     var laws = [];
+    var alcoholPast = alcoholYear <= ref.y;
+    var militaryPast = militaryYear <= ref.y;
+    var schoolDate = Date.UTC(b.y + 7, 2, 1);
+    var schoolPast = refUTC >= schoolDate;
     laws.push('<div class="law"><span class="ico" aria-hidden="true">🍶</span><span><b>Alcohol and cigarettes</b>' +
-      '<span class="ans">From 1 January ' + alcoholYear + ', anyone born in ' + b.y + ' or earlier can buy them — year age, so the birthday does not matter.</span>' +
+      '<span class="ans">' + (alcoholPast
+        ? 'Counted as 19 for this since 1 January ' + alcoholYear + ' — year age, so the birthday never mattered.'
+        : 'Counted as 19 for this from 1 January ' + alcoholYear + ' — year age, so the birthday does not matter.') + '</span>' +
       '<span class="tag">청소년 보호법 제2조</span></span></div>');
     laws.push('<div class="law"><span class="ico" aria-hidden="true">🎖️</span><span><b>Military register (men)</b>' +
-      '<span class="ans">On the register from 1 January ' + militaryYear + '; physical in ' + (b.y + 19) + '.</span>' +
+      '<span class="ans">' + (militaryPast
+        ? 'On the register since 1 January ' + militaryYear + '; physical in ' + (b.y + 19) + '.'
+        : 'On the register from 1 January ' + militaryYear + '; physical in ' + (b.y + 19) + '.') + '</span>' +
       '<span class="tag">병역법 제2·8조</span></span></div>');
     laws.push('<div class="law"><span class="ico" aria-hidden="true">🏫</span><span><b>Primary school entry</b>' +
-      '<span class="ans">Started in March ' + schoolYear + ' — birth year decides the class.</span>' +
+      '<span class="ans">' + (schoolPast ? 'Started in March ' : 'Starts in March ') + (b.y + 7) + ' — birth year decides the class.</span>' +
       '<span class="tag">초·중등교육법 제13조</span></span></div>');
     laws.push('<div class="law"><span class="ico" aria-hidden="true">🪪</span><span><b>Adult (19) for contracts</b>' +
       '<span class="ans">' + (adult ? 'Already 19 in full age since ' + bdayLabel0(adultDate) + '.' : 'Turns 19 on ' + bdayLabel0(adultDate) + ' — birthday-based.') + '</span>' +

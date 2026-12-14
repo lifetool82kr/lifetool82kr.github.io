@@ -633,11 +633,11 @@
     }
     el.flags.innerHTML = flags.join('');
 
-    var ridesFor5k = f.total > 0 ? Math.floor(5000 / f.total) : 0;
-    var sevenDay = Math.floor(20000 / f.total);
-    el.breakEven.innerHTML = 'A ₩5,000 1-day pass matches <b>' + ridesFor5k + '</b> ride' + (ridesFor5k === 1 ? '' : 's') +
-      ' at this fare, and the ₩20,000 7-day pass matches <b>' + sevenDay + '</b> rides in the week. ' +
-      (f.total > 0 ? 'That is ' + (5000 / f.total).toFixed(1) + ' and ' + (20000 / f.total).toFixed(1) + ' rides to break even.' : '');
+    var need1 = f.total > 0 ? Math.ceil(5000 / f.total) : 0;
+    var need7 = f.total > 0 ? Math.ceil(20000 / f.total) : 0;
+    el.breakEven.innerHTML = 'At this fare a ₩5,000 1-day pass only beats paying if you make <b>' + need1 + '</b> trips that day, ' +
+      'and the ₩20,000 7-day pass needs <b>' + need7 + '</b> trips across the week — those are ' +
+      (f.total > 0 ? (5000 / f.total).toFixed(1) + ' and ' + (20000 / f.total).toFixed(1) : '0') + ' trips\' worth of fares.';
 
     renderPass();
   }
