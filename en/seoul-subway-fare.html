@@ -662,7 +662,7 @@
       var total = price + (needCards ? CARD_COST : 0) + uncovered * trips * perTrip;
       options.push({
         label: p.days + '-day pass',
-        sub: p.days === 1 ? 'unlimited rides, one day' : (uncovered ? 'pass ' + p.days + ' days + ' + uncovered + ' days paid' : 'unlimited rides, whole trip'),
+        sub: p.days === 1 ? 'unlimited rides, one day' : (uncovered ? 'covers ' + p.days + ' days, ' + uncovered + ' paid separately' : 'unlimited rides, whole trip'),
         total: total,
         days: p.days,
         pass: true,
