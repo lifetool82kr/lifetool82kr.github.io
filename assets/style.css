@@ -350,3 +350,10 @@ table.data td { font-variant-numeric: tabular-nums; }
 .verified .src { color: var(--muted); }
 .verified a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
 .verified a:hover { color: var(--brand-dark); }
+
+/* 계산 결과 아래 안내 문구 (월세·의료비 세액공제 계산기) */
+.calc-note {
+  margin-top: 12px; padding: 11px 13px; border: 1px solid var(--line);
+  border-left: 3px solid var(--brand); border-radius: var(--radius-sm);
+  background: #f7f9ff; color: var(--ink-soft); font-size: .88rem; line-height: 1.55;
+}

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 의료비 세액공제 계산기 (총급여 3% 문턱·700만원 한도) — 연말정산 — LifeTool</title>
+<meta name="description" content="2026년 귀속 연말정산 의료비 세액공제 계산기. 총급여의 3%를 넘는 의료비부터 15%, 난임시술비 30%, 미숙아·선천성이상아 20%를 공제합니다. 부양가족 의료비는 연 700만원 한도, 본인·6세 이하·65세 이상·장애인은 한도 없음. 실손보험금 차감까지 반영합니다.">
+<meta name="keywords" content="의료비 세액공제 계산기, 2026 연말정산 의료비, 총급여 3%, 의료비 700만원 한도, 난임시술비 30%, 미숙아 20%, 안경 50만원, 산후조리원 200만원, 실손보험금 차감">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/medical-expense-credit.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="2026 의료비 세액공제 계산기 — LifeTool">
+<meta property="og:description" content="총급여 3%를 넘는 의료비부터 15%·20%·30% 공제. 부양가족 700만원 한도와 문턱을 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://lifetool82kr.github.io/medical-expense-credit.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 의료비 세액공제 계산기 — LifeTool">
+<meta name="twitter:description" content="총급여의 3%를 넘는 의료비만 공제됩니다. 부양가족 700만원 한도, 난임 30%, 미숙아 20%까지 계산.">
+<meta name="twitter:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<link rel="stylesheet" href="assets/style.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "의료비 세액공제는 총급여의 3%를 넘는 금액부터인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 1년 동안 낸 의료비 중 총급여의 3%를 넘는 금액에만 15%를 곱해 세금에서 빼 줍니다. 총급여 4,000만원이면 120만원까지는 공제가 없고, 의료비가 300만원이라면 넘는 180만원의 15%인 27만원이 공제됩니다. 이 3% 문턱은 일반 부양가족 의료비에서 먼저 빼고, 모자라면 본인·6세 이하·65세 이상·장애인 의료비에서 뺍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부양가족 의료비 700만원 한도는 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "본인, 과세기간 개시일 현재 6세 이하, 과세기간 종료일 현재 65세 이상, 장애인, 중증·희귀난치성질환자·결핵환자의 의료비는 한도가 없습니다. 그 밖의 기본공제대상자(배우자·성인 자녀·부모 등) 의료비는 3% 문턱을 뺀 금액이 연 700만원을 넘으면 700만원까지만 공제 대상이 됩니다. 700만원을 다 채우면 공제액은 105만원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실손보험금을 받은 의료비도 공제되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보험회사에서 받은 실손의료보험금과 국민건강보험공단의 본인부담금상한제 사후환급금은 이미 받은 돈이므로 의료비에서 먼저 빼고 계산합니다. 예를 들어 병원비 300만원 중 실손보험금 200만원을 받았다면 공제 대상 의료비는 100만원입니다. 간병인 비용, 미용·성형 수술비, 건강증진용 의약품 구입비, 외국 의료기관에 낸 비용은 공제 대상이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "안경·콘택트렌즈와 산후조리원도 의료비 공제가 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만원까지 의료비에 포함됩니다. 산후조리원 비용은 출산 1회당 200만원까지 포함되고, 보청기와 장애인 보장구, 의사 처방에 따른 의료기기 구입·임차비도 대상입니다. 다만 이 항목들은 일반 의료비로 합산되어 총급여 3% 문턱과 부양가족 700만원 한도가 함께 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의료비 공제를 놓쳤을 때 되돌려받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 연말정산에서 반영하지 못한 의료비는 5년 안에 홈택스에서 종합소득세 경정청구로 신청할 수 있습니다. 의료비는 국세청 간소화 자료로 대부분 자동 수집되지만, 실손보험금 차감이나 안경·산후조리원처럼 따로 챙겨야 하는 항목은 직접 확인해야 합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "의료비 세액공제 계산기 (2026년 귀속)",
+  "url": "https://lifetool82kr.github.io/medical-expense-credit.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (browser)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EN1TNE5H2H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EN1TNE5H2H');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="도구 목록">
+      <a class="tab" href="calculator.html">💰 3.3%</a>
+      <a class="tab" href="salary.html">💼 연봉</a>
+      <a class="tab" href="rent-tax-credit.html">🏠 월세 공제</a>
+      <a class="tab" href="medical-expense-credit.html" aria-current="page">🏥 의료비 공제</a>
+      <a class="tab" href="savings.html">🏦 적금·예금</a>
+      <a class="tab" href="severance.html">📄 퇴직금</a>
+      <a class="tab" href="unemployment.html">🧾 실업급여</a>
+      <a class="tab" href="qr.html">⚡ QR</a>
+      <a class="tab" href="text.html">🔤 글자수</a>
+      <a class="tab" href="en/">🌐 English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="verified">
+      <span><strong>확인일 2026-12-15</strong></span>
+      <span class="src">공식 출처: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7874" target="_blank" rel="noopener">국세청 특별세액공제 안내</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">소득세법 제59조의4 제2항</a></span>
+      <span class="src">표시된 숫자는 위 날짜에 공식 자료로 확인한 값입니다.</span>
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow">2026년 귀속 연말정산 · 근로자 특별세액공제</span>
+      <h1>2026 의료비 세액공제 계산기</h1>
+      <p class="lede">병원비를 아무리 많이 써도 <strong>총급여의 3%까지는 공제가 없습니다.</strong>
+        그 문턱을 넘는 금액에만 15%(난임시술비 30%, 미숙아·선천성이상아 20%)를 세금에서 빼 줍니다.
+        부모님·배우자·자녀 의료비는 <strong>연 700만원</strong>까지, 본인·6세 이하·65세 이상·장애인 의료비는 한도 없이 공제됩니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="calc-title">
+      <div class="card-head">
+        <h2 id="calc-title">내 의료비 공제 계산</h2>
+        <span class="hint">실손보험금을 받은 금액은 빼고 넣으세요</span>
+      </div>
+
+      <label class="field">
+        <span class="lbl">올해 총급여 (비과세 제외)</span>
+        <span class="input-wrap">
+          <input class="input input-amount" id="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 48,000,000">
+          <span class="unit">원</span>
+        </span>
+      </label>
+      <div class="chips" role="group" aria-label="빠른 총급여">
+        <button type="button" class="chip" data-quick="30000000">3,000만</button>
+        <button type="button" class="chip" data-quick="40000000">4,000만</button>
+        <button type="button" class="chip" data-quick="50000000">5,000만</button>
+        <button type="button" class="chip" data-quick="60000000">6,000만</button>
+        <button type="button" class="chip" data-quick="80000000">8,000만</button>
+      </div>
+
+      <label class="field">
+        <span class="lbl">배우자·자녀·부모 등 부양가족 의료비 (연 700만원 한도)</span>
+        <span class="input-wrap">
+          <input class="input" id="general" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="unit">원</span>
+        </span>
+        <span class="hint" style="display:block;margin-top:6px;font-size:.82rem;color:var(--muted)">
+          본인·6세 이하·65세 이상·장애인이 아닌 가족의 병원비·약값·안경(1명당 50만원)·산후조리원(200만원)을 합쳐 넣으세요.
+        </span>
+      </label>
+
+      <label class="field">
+        <span class="lbl">본인·6세 이하·65세 이상·장애인 의료비 (한도 없음)</span>
+        <span class="input-wrap">
+          <input class="input" id="member" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+          <span class="unit">원</span>
+        </span>
+      </label>
+
+      <div class="grid grid-2" style="margin:4px 0 16px">
+        <label class="field" style="margin:0">
+          <span class="lbl">난임시술비 (공제율 30%)</span>
+          <span class="input-wrap">
+            <input class="input" id="infertility" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <span class="unit">원</span>
+          </span>
+        </label>
+        <label class="field" style="margin:0">
+          <span class="lbl">미숙아·선천성이상아 의료비 (20%)</span>
+          <span class="input-wrap">
+            <input class="input" id="premature" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <span class="unit">원</span>
+          </span>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="lbl">올해 소득세(산출세액) — 알면 입력</span>
+        <span class="input-wrap">
+          <input class="input" id="taxpaid" type="text" inputmode="numeric" autocomplete="off" placeholder="모르면 비워 두세요">
+          <span class="unit">원</span>
+        </span>
+      </label>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="sub" id="result-label">예상 의료비 세액공제</div>
+        <div class="big" id="result-big">0<small>원</small></div>
+        <ul class="rows">
+          <li><span class="k">총급여의 3% (공제 문턱)</span><span class="v" id="r-threshold">0원</span></li>
+          <li><span class="k">일반 의료비 공제 대상 (700만원 한도)</span><span class="v" id="r-general">0원</span></li>
+          <li><span class="k">본인 등 의료비 공제 대상</span><span class="v" id="r-member">0원</span></li>
+          <li><span class="k">난임시술비 공제 대상</span><span class="v" id="r-infertility">0원</span></li>
+          <li><span class="k">미숙아·선천성이상아 공제 대상</span><span class="v" id="r-premature">0원</span></li>
+          <li class="total"><span class="k">세액공제액 합계</span><span class="v" id="r-credit">0원</span></li>
+          <li><span class="k">지방소득세 포함 절감 (약 1.1배)</span><span class="v" id="r-total">0원</span></li>
+        </ul>
+        <div class="calc-note" id="r-note" aria-live="polite"></div>
+        <div class="btn-row" style="margin-top:14px">
+          <button class="btn ghost" type="button" id="copy-result">결과 복사</button>
+          <button class="btn ghost" type="button" id="reset">초기화</button>
+        </div>
+      </div>
+
+      <div class="legal">
+        본 결과는 참고용이며, 정확한 세액·환급 여부는 국세청 홈택스 또는 세무 전문가 확인이 필요합니다. 기준일 2026-12-15.
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">광고 영역 (Google AdSense)</div>
+
+    <section class="card">
+      <div class="card-head"><h2>총급여별 3% 문턱</h2></div>
+      <p class="hint" style="margin-top:-6px;color:var(--muted);font-size:.85rem">
+        이 금액까지는 의료비를 써도 공제가 0원입니다. 문턱을 넘는 순간부터 넘는 금액의 15%가 세금에서 빠집니다.
+      </p>
+      <div class="table-scroll">
+        <table class="data">
+          <caption class="sr-only">총급여별 의료비 공제 문턱</caption>
+          <thead>
+            <tr><th scope="col">총급여</th><th scope="col">3% 문턱</th><th scope="col">의료비 300만원일 때 공제</th></tr>
+          </thead>
+          <tbody id="ref-body"></tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:10px;color:var(--muted);font-size:.82rem">
+        공제는 낼 세금에서 빼는 방식이라, 소득세보다 공제액이 크면 초과분은 쓰지 못합니다. 총급여가 낮아 소득세가 적으면 실제 환급액도 줄어듭니다.
+      </p>
+    </section>
+
+    <section class="card prose">
+      <h2>의료비 세액공제, 이렇게 계산합니다</h2>
+      <p>소득세법 제59조의4 제2항은 의료비를 네 갈래로 나눕니다. 공제율은 기본 15%이고, 미숙아·선천성이상아는 20%,
+        난임시술비는 30%입니다. <strong>연 700만원 한도는 일반 부양가족 의료비에만</strong> 붙습니다.</p>
+
+      <div class="table-scroll">
+        <table class="data">
+          <caption class="sr-only">의료비 종류별 공제율과 한도</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">공제율</th><th scope="col">한도</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" style="font-weight:600">배우자·자녀·부모 등 기본공제대상자 의료비</th><td>15%</td><td>연 700만원</td></tr>
+            <tr><th scope="row" style="font-weight:600">본인, 6세 이하, 65세 이상, 장애인, 중증·희귀난치성질환자·결핵환자</th><td>15%</td><td>없음</td></tr>
+            <tr><th scope="row" style="font-weight:600">미숙아·선천성이상아</th><td>20%</td><td>없음</td></tr>
+            <tr><th scope="row" style="font-weight:600">난임시술비 (처방 의약품 포함)</th><td>30%</td><td>없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3% 문턱은 어디서 빼나요</h3>
+      <p>문턱은 <strong>일반 의료비에서 먼저</strong> 뺍니다. 일반 의료비가 문턱보다 적으면 모자란 만큼을 본인·6세 이하·65세 이상·장애인
+        의료비에서, 그다음 미숙아, 마지막으로 난임시술비에서 차례로 뺍니다. 그래서 가족 전체 의료비가 문턱을 넘지 못하면 공제액은 0원입니다.</p>
+      <p>예를 들어 총급여 4,000만원(문턱 120만원)인 사람이 부모님 병원비로 200만원을 냈다면, 120만원을 뺀 80만원의 15%인
+        <strong>12만원</strong>이 공제됩니다. 같은 사람이 본인 병원비 200만원을 냈다면 본인 의료비는 한도가 없으므로 역시 80만원의 15%,
+        12만원입니다. 부모님 병원비 1,000만원이라면 700만원 한도에 걸려 105만원이 최대입니다.</p>
+
+      <h3>공제되는 것과 안 되는 것</h3>
+      <ul>
+        <li><strong>포함</strong> — 의료기관 진찰·치료·질병예방 비용, 약국 의약품(한약 포함), 보청기, 장애인 보장구, 처방에 따른 의료기기 구입·임차, 시력보정용 안경·콘택트렌즈(1명당 연 50만원), 산후조리원(출산 1회당 200만원), 노인장기요양보험·장애인활동지원 본인부담금.</li>
+        <li><strong>제외</strong> — 실손보험금 등으로 보전받은 금액, 국민건강보험 본인부담금상한제 사후환급금, 외국 의료기관에 낸 비용, 간병인 비용, 미용·성형 수술비, 건강증진용 의약품(비타민 등) 구입비.</li>
+      </ul>
+      <p class="note">의료비는 부양가족으로 올린 사람이 직접 내야 공제됩니다. 부모님을 형이 부양가족으로 올렸는데 동생이 병원비를 냈다면 두 사람 모두 공제받기 어렵습니다.
+        누가 부양가족으로 올렸는지 먼저 확인하세요.</p>
+
+      <h3>신청과 확인 방법</h3>
+      <ol>
+        <li><strong>간소화 자료</strong> — 병원·약국·보청기 지출은 국세청 간소화 자료로 대부분 자동 수집됩니다. 2026년 12월부터 2027년 1월 19일까지 홈택스에서 제공에 동의하면 회사에 자료가 넘어갑니다.</li>
+        <li><strong>직접 챙길 항목</strong> — 실손보험금을 받은 건, 안경·콘택트렌즈, 산후조리원, 장애인 보장구, 의료기기 구입비는 영수증을 모아 직접 입력해야 합니다.</li>
+        <li><strong>놓쳤다면 경정청구</strong> — 5년 안에 홈택스 &gt; 종합소득세 경정청구로 신청합니다. 2021년 귀속분은 2026년 5월 31일이 기한입니다.</li>
+      </ol>
+    </section>
+
+    <section class="card faq">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>부모님 병원비를 내가 냈는데 공제받을 수 있나요?</summary>
+        <p>부모님이 내 기본공제대상자(연간 소득금액 100만원 이하 등 요건 충족)라면 가능합니다. 다만 일반 부양가족 의료비는 연 700만원 한도가 적용되고,
+          그 부모님을 다른 형제가 부양가족으로 올렸다면 공제가 겹치지 않도록 한 사람만 신청해야 합니다.</p>
+      </details>
+      <details>
+        <summary>실손보험금을 나중에 받았습니다.</summary>
+        <p>연말정산 시점에 이미 받은 실손보험금은 의료비에서 빼야 합니다. 2026년에 낸 병원비를 2027년에 청구해 받는다면, 실제 정산에서 조정될 수 있으니
+          보험금 청구 내역을 함께 보관하세요.</p>
+      </details>
+      <details>
+        <summary>다른 사람 명의 카드로 결제한 의료비도 되나요?</summary>
+        <p>공제 대상은 기본공제대상자를 위해 실제로 지출한 의료비입니다. 결제 명의보다 누가 부담했는지가 중요하지만, 증빙 확인 과정에서 명의가 다르면
+          소명을 요구받을 수 있습니다. 가족 카드·계좌이체 내역을 함께 남겨 두세요.</p>
+      </details>
+      <details>
+        <summary>의료비 공제와 월세 공제를 같이 받을 수 있나요?</summary>
+        <p>네. 둘 다 세액공제지만 서로 다른 항목이라 함께 받을 수 있습니다. 다만 합친 공제액이 그해 산출세액보다 크면 초과분은 쓰지 못합니다.
+          월세 공제는 <a href="rent-tax-credit.html">월세 세액공제 계산기</a>에서 따로 확인하세요.</p>
+      </details>
+      <details>
+        <summary>표준세액공제를 받으면 의료비 공제는 못 받나요?</summary>
+        <p>표준세액공제(연 13만원)는 보험료·의료비·교육비·기부금 등 특별세액공제를 신청하지 않을 때 대신 받는 것입니다. 의료비 공제액이 13만원보다 크면
+          특별세액공제를 신청하는 편이 유리하고, 작으면 표준세액공제가 나을 수 있습니다. 두 가지를 동시에 받을 수는 없습니다.</p>
+      </details>
+    </section>
+
+    <section class="card" aria-label="관련 계산기">
+      <div class="card-head">
+        <h2>이어서 계산해 보세요</h2>
+        <span class="hint">연말정산 묶음</span>
+      </div>
+      <div class="grid grid-2">
+        <a class="tool-card" href="rent-tax-credit.html">
+          <span class="icon" aria-hidden="true">🏠</span>
+          <strong>2026 월세 세액공제 계산기</strong>
+          <span class="desc">월세 60만원이면 122만 4,000원. 총급여 5,500만원 이하 17%, 8,000만원 이하 15%, 연 1,000만원 한도.</span>
+          <span class="go">월세 공제 계산하기 →</span>
+        </a>
+        <a class="tool-card" href="salary.html">
+          <span class="icon" aria-hidden="true">💼</span>
+          <strong>2026 연봉·월급 실수령액 계산기</strong>
+          <span class="desc">비과세를 뺀 총급여가 얼마인지, 월 실수령액이 얼마인지 먼저 확인할 수 있습니다.</span>
+          <span class="go">실수령액 계산하기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" aria-label="유튜브 채널 안내" id="youtube">
+      <div class="card-head">
+        <h2>유튜브에서 이어 보기</h2>
+        <span class="hint">매일 1분, 생활비 아끼는 법</span>
+      </div>
+      <p style="margin-top:0">연말정산 항목은 1분 쇼츠로도 정리합니다. 큰 자막으로 한 항목씩, 근거 자료와 함께 확인할 수 있습니다.</p>
+      <div class="grid grid-2">
+        <a class="tool-card" href="https://www.youtube.com/@dailylifetip365" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">▶</span>
+          <strong>매일건강생활꿀팁</strong>
+          <span class="desc">월세 세액공제·연말정산·정부지원금처럼 신청 시기를 놓치면 손해인 제도를 1분 쇼츠로 정리합니다.</span>
+          <span class="go">구독하고 보기 →</span>
+        </a>
+        <a class="tool-card" href="https://www.youtube.com/@KVibeDaily365" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">🌏</span>
+          <strong>K-Vibe Daily</strong>
+          <span class="desc">한국의 생활 문화를 영어로 소개하는 쇼츠. 외국인 친구나 해외 고객에게 한국을 알릴 때 쓰기 좋습니다.</span>
+          <span class="go">영어 채널 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">광고 영역 (Google AdSense)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">돈 계산, QR, 글자수, 이름 짓기까지 — 매일 쓰는 작은 도구를 한곳에 모았습니다. 모든 도구는 무료이고, 입력값은 브라우저 밖으로 나가지 않습니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <ul>
+          <li><a href="medical-expense-credit.html">의료비 세액공제 계산기</a></li>
+          <li><a href="rent-tax-credit.html">월세 세액공제 계산기</a></li>
+          <li><a href="salary.html">연봉·월급 실수령액 계산기</a></li>
+          <li><a href="calculator.html">3.3% 실수령액 계산기</a></li>
+          <li><a href="savings.html">적금·예금 만기 이자 계산기</a></li>
+          <li><a href="severance.html">퇴직금 간편 계산기</a></li>
+          <li><a href="unemployment.html">실업급여 모의 계산기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="links.html">링크 모음 (유튜브·틱톡·웹툴)</a></li>
+          <li><a href="about.html">사이트 소개·문의</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="en/">🌐 English tools</a></li>
+        </ul>
+        <h4 style="margin-top:18px">유튜브 채널</h4>
+        <ul>
+          <li><a class="yt" href="https://www.youtube.com/@dailylifetip365" target="_blank" rel="noopener"><span class="tube">▶</span>매일건강생활꿀팁</a></li>
+          <li><a class="yt" href="https://www.youtube.com/@KVibeDaily365" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — 본 사이트의 계산 결과는 참고용이며, 정확한 세액 및 환급 여부는 국세청 홈택스 또는 세무 전문가 확인이 필요합니다.</div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---- 2026년 귀속 의료비 세액공제 (소득세법 제59조의4 제2항) ---- */
+  var RATE = 0.15;
+  var RATE_PREMATURE = 0.20;
+  var RATE_INFERTILITY = 0.30;
+  var GENERAL_CAP = 7000000;   // 일반 부양가족 의료비 연 700만원 한도
+  var LOCAL_TAX = 1.1;         // 지방소득세 = 소득세의 10%
+
+  var $ = function (id) { return document.getElementById(id); };
+  var salaryEl = $('salary'), generalEl = $('general'), memberEl = $('member');
+  var infertEl = $('infertility'), premEl = $('premature'), taxEl = $('taxpaid');
+  var last = null;
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function floorWon(x) { return Math.floor(x + 1e-6); }
+  function num(el) {
+    var raw = window.digitsOnly(el.value);
+    return raw ? parseInt(raw, 10) : 0;
+  }
+  function format(el) {
+    var raw = window.digitsOnly(el.value);
+    if (raw === '') { el.value = ''; return; }
+    raw = raw.replace(/^0+(?=\d)/, '');
+    el.value = parseInt(raw, 10).toLocaleString('ko-KR');
+  }
+
+  function calc() {
+    var salary = num(salaryEl);
+    var g = num(generalEl), m = num(memberEl), p = num(premEl), inf = num(infertEl);
+    var threshold = salary * 0.03;
+
+    // 1호: 일반 의료비 - 문턱, 연 700만원 한도
+    var gBase = Math.max(0, g - threshold);
+    if (gBase > GENERAL_CAP) gBase = GENERAL_CAP;
+
+    // 2호: 본인 등 - (일반 의료비가 문턱에 미달하는 만큼)
+    var deficit2 = Math.max(0, threshold - g);
+    var mBase = Math.max(0, m - deficit2);
+
+    // 3호: 미숙아 - (1~2호 합계가 문턱에 미달하는 만큼)
+    var deficit3 = Math.max(0, threshold - (g + m));
+    var pBase = Math.max(0, p - deficit3);
+
+    // 4호: 난임시술비 - (1~3호 합계가 문턱에 미달하는 만큼)
+    var deficit4 = Math.max(0, threshold - (g + m + p));
+    var iBase = Math.max(0, inf - deficit4);
+
+    var credit = floorWon(gBase * RATE) + floorWon(mBase * RATE) +
+                 floorWon(pBase * RATE_PREMATURE) + floorWon(iBase * RATE_INFERTILITY);
+
+    var taxAmount = num(taxEl);
+    var applied = credit;
+    var capped = false;
+    if (taxAmount > 0 && credit > taxAmount) { applied = taxAmount; capped = true; }
+
+    return {
+      salary: salary, threshold: threshold,
+      g: g, m: m, p: p, inf: inf,
+      gBase: gBase, mBase: mBase, pBase: pBase, iBase: iBase,
+      total: g + m + p + inf,
+      credit: credit, applied: applied, capped: capped, taxAmount: taxAmount,
+      saving: floorWon(applied * LOCAL_TAX)
+    };
+  }
+
+  function noteFor(c) {
+    if (!c.salary) return '총급여를 입력하면 3% 문턱이 정해집니다.';
+    if (!c.total) return '의료비를 입력하면 공제액이 계산됩니다. 실손보험금을 받은 금액은 빼고 넣으세요.';
+    if (!c.credit) return '의료비 합계가 총급여의 3%(' + won(c.threshold) + ')를 넘지 않아 공제액이 없습니다. 문턱을 넘는 부분부터 공제됩니다.';
+    if (c.capped) return '낼 소득세가 공제액보다 적어 ' + won(c.applied) + '까지만 반영됩니다. 남은 ' + won(c.credit - c.applied) + '은 쓰지 못합니다.';
+    if (c.g > 0 && Math.max(0, c.g - c.threshold) > GENERAL_CAP) return '일반 부양가족 의료비는 연 700만원 한도에 걸렸습니다. 본인·6세 이하·65세 이상·장애인 의료비는 한도가 없으니 구분해 입력해 보세요.';
+    return '공제 대상 의료비에 공제율을 적용한 결과입니다. 지방소득세(소득세의 10%)까지 줄어 실제 부담 감소는 약 1.1배입니다.';
+  }
+
+  function render() {
+    var c = calc();
+    last = c;
+    $('r-threshold').textContent = won(c.threshold);
+    $('r-general').textContent = won(c.gBase);
+    $('r-member').textContent = won(c.mBase);
+    $('r-infertility').textContent = won(c.iBase);
+    $('r-premature').textContent = won(c.pBase);
+    $('r-credit').textContent = won(c.credit);
+    $('r-total').textContent = won(c.saving);
+    $('result-big').innerHTML = won(c.applied).replace('원', '') + '<small>원</small>';
+    $('result-label').textContent = c.credit ? '예상 의료비 세액공제' : '예상 의료비 세액공제 (문턱을 확인하세요)';
+    $('r-note').textContent = noteFor(c);
+  }
+
+  [salaryEl, generalEl, memberEl, infertEl, premEl, taxEl].forEach(function (el) {
+    el.addEventListener('input', function () { format(el); render(); });
+  });
+
+  document.querySelectorAll('[data-quick]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      salaryEl.value = parseInt(chip.getAttribute('data-quick'), 10).toLocaleString('ko-KR');
+      document.querySelectorAll('[data-quick]').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      render();
+    });
+  });
+
+  $('reset').addEventListener('click', function () {
+    [salaryEl, generalEl, memberEl, infertEl, premEl, taxEl].forEach(function (el) { el.value = ''; });
+    document.querySelectorAll('[data-quick]').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    render();
+    salaryEl.focus();
+  });
+
+  $('copy-result').addEventListener('click', function () {
+    var c = last;
+    if (!c || !c.total) { window.showToast('의료비를 먼저 입력해 주세요'); return; }
+    var lines = [
+      '2026년 귀속 의료비 세액공제',
+      '총급여: ' + won(c.salary) + ' (3% 문턱 ' + won(c.threshold) + ')',
+      '일반 의료비 공제 대상: ' + won(c.gBase),
+      '본인 등 의료비 공제 대상: ' + won(c.mBase),
+      '난임시술비 공제 대상: ' + won(c.iBase),
+      '미숙아·선천성이상아 공제 대상: ' + won(c.pBase),
+      '세액공제액: ' + won(c.credit),
+      '지방소득세 포함 절감: ' + won(c.saving)
+    ];
+    window.copyText(lines.join('\n'));
+  });
+
+  // 총급여별 문턱 표
+  var levels = [30000000, 40000000, 50000000, 60000000, 80000000, 100000000];
+  var body = $('ref-body');
+  levels.forEach(function (s) {
+    var th = s * 0.03;
+    var credit = Math.min(Math.max(0, 3000000 - th), GENERAL_CAP) * RATE;
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<th scope="row" style="font-weight:600">' + won(s) + '</th>' +
+      '<td>' + won(th) + '</td>' +
+      '<td style="font-weight:700">' + won(floorWon(credit)) + '</td>';
+    body.appendChild(tr);
+  });
+
+  // 딥링크: ?salary=&general=&member=
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('salary')) salaryEl.value = parseInt(window.digitsOnly(q.get('salary')), 10).toLocaleString('ko-KR');
+    if (q.get('general')) generalEl.value = parseInt(window.digitsOnly(q.get('general')), 10).toLocaleString('ko-KR');
+    if (q.get('member')) memberEl.value = parseInt(window.digitsOnly(q.get('member')), 10).toLocaleString('ko-KR');
+  } catch (e) {}
+
+  render();
+})();
+</script>
+</body>
+</html>
