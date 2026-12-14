@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul Subway Fare Calculator 2026 — Fare by Distance &amp; Climate Card Break-Even | LifeTool</title>
+<meta name="description" content="₩1,550 is only the first 10 km. Work out a Seoul subway fare by distance, cash or T-money, adult, teen or child — then see whether the Climate Card 1, 2, 3, 5 or 7-day pass is cheaper for your trip. Fares checked December 2026.">
+<meta name="keywords" content="seoul subway fare, how much is subway in seoul, korea subway fare 2026, climate card worth it, climate card short term pass price, seoul transit fare calculator, tmoney vs climate card, seoul subway price distance, korea travel transit budget">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/en/seoul-subway-fare.html">
+<link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/seoul-subway-fare.html">
+<link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/seoul-subway-fare.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="Seoul Subway Fare Calculator — and is the Climate Card worth it?">
+<meta property="og:description" content="Fares by distance for 2026, plus a pass break-even: 1-day ₩5,000, 7-day ₩20,000 against ₩1,550 a ride.">
+<meta property="og:url" content="https://lifetool82kr.github.io/en/seoul-subway-fare.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>
+  .fare-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .fare-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: start; } }
+  .money-grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 480px) { .money-grid { grid-template-columns: 1fr; } }
+  .big-fare {
+    padding: 18px 18px 16px; border-radius: var(--radius); border: 1px solid #dfe6ff;
+    background: linear-gradient(180deg, #f7f9ff 0%, #eef2ff 100%);
+  }
+  .big-fare .cap { font-size: .76rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .big-fare .won { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(2rem, 8vw, 2.7rem); font-weight: 700; color: var(--brand-dark); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .big-fare .usd { font-size: .92rem; color: var(--ink-soft); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .big-fare .badge { display: inline-block; margin-top: 8px; font-size: .76rem; font-weight: 700; background: #eaf0ff; color: #2d49c4; border-radius: 999px; padding: 3px 10px; }
+  .fare-lines { list-style: none; margin: 14px 0 0; padding: 0; }
+  .fare-lines li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: .88rem; padding: 8px 0; border-bottom: 1px dotted #dde3f2; }
+  .fare-lines li:last-child { border-bottom: 0; font-weight: 800; }
+  .fare-lines .k small { display: block; color: var(--muted); font-weight: 400; font-size: .76rem; }
+  .fare-lines .v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fare-lines .v.minus { color: #b3405c; }
+  .flag { margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: .84rem; display: flex; gap: 8px; align-items: flex-start; }
+  .flag.ok { background: #f1fbf4; border: 1px solid #c9eed6; color: #1e6b3e; }
+  .flag.warn { background: #fff8ec; border: 1px solid #ffe3b8; color: #6a5325; }
+  .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .quick-btn { border: 1px solid var(--line); background: #fff; color: var(--ink-soft); font: inherit; font-size: .8rem; font-weight: 700; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+  .quick-btn:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .quick-btn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .range-row { display: flex; align-items: center; gap: 12px; }
+  .range-row input[type="range"] { flex: 1 1 auto; min-width: 0; accent-color: var(--brand); }
+  .range-row output { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .check-row { display: flex; gap: 9px; align-items: flex-start; margin-top: 12px; font-size: .87rem; color: var(--ink-soft); }
+  .check-row input { margin-top: 3px; accent-color: var(--brand); }
+  .pass-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  .pass-table th, .pass-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+  .pass-table th:first-child, .pass-table td:first-child { text-align: left; }
+  .pass-table thead th { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .pass-table tr.best { background: #f1fbf4; }
+  .pass-table tr.best td:first-child { font-weight: 800; color: #1e6b3e; }
+  .pass-table .won { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pass-table .small { display: block; font-size: .74rem; color: var(--muted); font-weight: 400; }
+  .verdict { display: block; font-size: .76rem; font-weight: 700; color: var(--muted); }
+  .verdict.save { color: #1e6b3e; }
+  .verdict.lose { color: #9c2f47; }
+  .price-table td:first-child { white-space: normal; }
+  .no-break { white-space: nowrap; }
+  .link-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .link-list a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); font-size: .9rem; }
+  .link-list a:hover { border-color: var(--brand); }
+  .link-list small { display: block; color: var(--muted); font-weight: 400; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Seoul subway fare calculator 2026",
+  "url": "https://lifetool82kr.github.io/en/seoul-subway-fare.html",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any (browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "description": "Calculates a Seoul metropolitan subway fare from distance, passenger type and payment method, and compares the Climate Card short-term passes (1, 2, 3, 5 and 7 days) against pay-as-you-go fares.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is the subway in Seoul in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An adult pays ₩1,550 with a transit card such as T-money for any trip up to 10 km. A single-journey ticket from the machine costs ₩1,650 plus a ₩500 deposit you get back at the station where you get off. Past 10 km the fare rises by ₩100 for every 5 km up to 50 km, then ₩100 for every 8 km. Teens (13–18) pay ₩900 and children (6–12) ₩550 with a card. The base fare went from ₩1,400 to ₩1,550 on 28 June 2025 and has not changed since."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Seoul subway fare based on the number of stops?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The card reader charges by the distance you actually travelled, not by stops. Two rides of eight stops can cost different amounts if one covers 4 km and the other 14 km. Up to 10 km the fare is a flat ₩1,550, which covers most trips inside central Seoul; cross-city rides such as Hongdae to Jamsil are where the extra ₩100 steps start."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Climate Card worth it for a short trip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It pays off at about four subway trips a day. The 1-day pass is ₩5,000, which is 3.2 rides at ₩1,550, so from the fourth trip of the day it is cheaper than paying. The 7-day pass is ₩20,000, which needs 13 rides in the week — about two a day — before it beats pay-as-you-go. If you walk a lot, take taxis at night, or plan a day trip to another city, a shorter pass or a plain T-money card is usually cheaper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Climate Card cover the airport and the Airport Railroad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Partly. Since 1 October 2026 you can board inside the coverage area and get out at Incheon Airport Terminal 1 or Terminal 2 on the Airport Railroad with the pass, but you cannot start a journey at those two stations, so it will not take you from the airport into Seoul. The Airport Railroad Express train, the Shinbundang Line, GTX, subway stations outside Seoul, and express or airport limousine buses are not covered at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can two people share one Climate Card or one T-money card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A transit card carries one fare at a time, and a Climate Card pass is tied to one person for its period. Each traveller needs their own card and, for the pass, their own ₩3,000 physical card or a mobile card in their own phone. Children under 6 ride free with an accompanying adult, up to three of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to tap out when I leave a Seoul subway station?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you want the right fare and your transfers. Seoul charges by distance, so the gate needs to know where you got off: tap out on the way out. Tap out of a bus too, even when you are not transferring — a missed tap ends the journey and can charge you the maximum distance for that line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many times can I transfer on one fare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to four times, five rides in a row, as long as you board the next one within 30 minutes of tapping off (60 minutes between 21:00 and 07:00) and tap your card on every vehicle and gate. You pay the highest base fare of the rides once, plus ₩100 for every 5 km beyond 10 km measured over the whole chain. Cash pays every leg separately and gets no transfer discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a cheaper fare early in the morning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — 20% off the base fare when you board with a transit card before 06:30, which is ₩1,240 for an adult instead of ₩1,550. The discount applies to the first ride of a journey only; if you are transferring from another bus or train it does not apply. Single-journey tickets and cash get no early-morning discount."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EN1TNE5H2H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EN1TNE5H2H');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="image-compressor.html">🖼️ Compress</a>
+      <a class="tab" href="image-to-pdf.html">📄 Img→PDF</a>
+      <a class="tab" href="invoice-generator.html">🧾 Invoice</a>
+      <a class="tab" href="compound-interest.html">📈 Compound</a>
+      <a class="tab" href="hourly-to-salary.html">💵 Salary</a>
+      <a class="tab" href="korea-travel-budget.html">🇰🇷 Budget</a>
+      <a class="tab" href="korea-tax-refund-calculator.html">🧾 Tax refund</a>
+      <a class="tab" href="seoul-subway-fare.html" aria-current="page">🚇 Subway fare</a>
+      <a class="tab" href="korean-age-calculator.html">🎂 Korean age</a>
+      <a class="tab" href="../index.html">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="verified">
+      <span><strong>Fares and pass prices checked 2026-12-15</strong></span>
+      <span class="src">Official sources: <a href="https://english.seoul.go.kr/policy/transportation/modes-of-transport/subway/" target="_blank" rel="noopener">Seoul Metropolitan Government — subway fares</a> · <a href="https://english.seoul.go.kr/policy/transportation/climate-card/" target="_blank" rel="noopener">Climate Card</a> · <a href="https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200021" target="_blank" rel="noopener">Seoul price information (거리비례제)</a></span>
+      <span class="src">Every figure on this page was checked against the sources above on that date.</span>
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow">SEOUL · 2026 FARES · FREE</span>
+      <h1>Seoul Subway Fare Calculator</h1>
+      <p class="lede">₩1,550 is not the price of a ride — it is the price of the first 10 km. Put in how far you are
+        going and the calculator charges the same steps the gate does, including the ₩100 jumps, the cash surcharge
+        and the 20% early-morning discount. Then check the second half: at four rides a day the Climate Card is
+        cheaper, at two it is not, and the answer changes with the length of your trip.</p>
+    </section>
+
+    <div class="fare-grid">
+      <section class="card" aria-labelledby="s-form">
+        <div class="card-head">
+          <h2 id="s-form">One ride</h2>
+          <span class="hint">Distance, not stops</span>
+        </div>
+
+        <div class="money-grid">
+          <label class="field">
+            <span class="lbl">Who is riding</span>
+            <select class="input" id="s-type">
+              <option value="adult" selected>Adult (19 and over)</option>
+              <option value="teen">Teen (13–18)</option>
+              <option value="child">Child (6–12)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="lbl">Paying with</span>
+            <select class="input" id="s-pay">
+              <option value="card" selected>T-money or credit card</option>
+              <option value="cash">Single-journey ticket</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field" for="s-km" style="margin-top:14px;display:block">
+          <span class="lbl">Distance travelled <span style="font-weight:400;color:var(--muted)">(gate to gate, km)</span></span>
+        </label>
+        <div class="range-row">
+          <input type="range" id="s-km" min="1" max="80" step="1" value="6" aria-describedby="s-km-out">
+          <output id="s-km-out" for="s-km">6 km</output>
+        </div>
+        <div class="quick-row" role="group" aria-label="Typical distances">
+          <button class="quick-btn" type="button" data-km="4">4 km</button>
+          <button class="quick-btn" type="button" data-km="8">8 km</button>
+          <button class="quick-btn" type="button" data-km="12">12 km</button>
+          <button class="quick-btn" type="button" data-km="18">18 km</button>
+          <button class="quick-btn" type="button" data-km="25">25 km</button>
+          <button class="quick-btn" type="button" data-km="45">45 km</button>
+          <button class="quick-btn" type="button" data-km="60">60 km</button>
+        </div>
+
+        <label class="check-row" for="s-early">
+          <input type="checkbox" id="s-early">
+          <span>Boarding before 06:30 with a card (20% off the base fare — first ride only)</span>
+        </label>
+
+        <label class="field" style="margin-top:14px">
+          <span class="lbl">₩ per 1 US dollar <span style="font-weight:400;color:var(--muted)">(type today's rate)</span></span>
+          <input class="input" id="s-rate" type="number" inputmode="decimal" min="1" step="1" value="1320">
+        </label>
+
+        <p class="calc-note" style="margin-top:12px">Not sure of the distance? A trip inside central Seoul —
+          Myeongdong to Gyeongbokgung, Hongdae to City Hall — is usually under 10 km and stays at the base fare.
+          Naver Map or Kakao Map show the fare when you plan a route; this page explains and checks the number.</p>
+      </section>
+
+      <section aria-labelledby="s-out">
+        <div class="big-fare" role="status" aria-live="polite">
+          <div class="cap">Fare for this ride</div>
+          <div class="won" id="s-fare">₩1,550</div>
+          <div class="usd" id="s-usd">≈ $1.17</div>
+          <span class="badge" id="s-badge">Base fare · 10 km included</span>
+          <ul class="fare-lines" id="s-lines"></ul>
+        </div>
+        <div id="s-flags"></div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-head">
+            <h2>How many rides a ₩5,000 day pass buys</h2>
+            <span class="hint">At this fare</span>
+          </div>
+          <p style="margin:0;font-size:.9rem;color:var(--ink-soft)" id="s-breakeven"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:18px" aria-labelledby="p-form">
+      <div class="card-head">
+        <h2 id="p-form">Climate Card or pay as you go?</h2>
+        <span class="hint">Short-term passes, 2026</span>
+      </div>
+      <p style="margin:0 0 12px;font-size:.9rem;color:var(--ink-soft)">One pass covers unlimited rides on Seoul
+        subway lines and Seoul-licensed buses for its period. A "trip" below means one fare-paying journey, however
+        many transfers it includes.</p>
+
+      <div class="money-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <label class="field">
+          <span class="lbl">Trips per day</span>
+          <input class="input" id="p-trips" type="number" inputmode="numeric" min="1" max="30" step="1" value="4">
+        </label>
+        <label class="field">
+          <span class="lbl">Days in Seoul</span>
+          <input class="input" id="p-days" type="number" inputmode="numeric" min="1" max="30" step="1" value="5">
+        </label>
+        <label class="field">
+          <span class="lbl">Typical ride</span>
+          <input class="input" id="p-km" type="number" inputmode="numeric" min="1" max="80" step="1" value="8">
+        </label>
+        <label class="field">
+          <span class="lbl">Riding as</span>
+          <select class="input" id="p-type">
+            <option value="adult" selected>Adult</option>
+            <option value="teen">Teen (13–18)</option>
+            <option value="child">Child (6–12)</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="check-row" for="p-card">
+        <input type="checkbox" id="p-card" checked>
+        <span>I still have to buy the physical cards (Climate Card ₩3,000, T-money about ₩3,000 — one-off)</span>
+      </label>
+
+      <div class="table-scroll" style="margin-top:16px">
+        <table class="pass-table" id="p-table">
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Cost for the trip</th>
+              <th scope="col">Per day</th>
+              <th scope="col">Needs</th>
+            </tr>
+          </thead>
+          <tbody id="p-rows"></tbody>
+        </table>
+      </div>
+      <p class="calc-note" id="p-note"></p>
+      <p class="calc-note">The 30-day Climate Card stopped on 1 October 2026 and was replaced by the Climate Pass,
+        which is limited to Seoul residents — visitors pick from the 1, 2, 3, 5 and 7-day passes above. The 7-day
+        youth pass is ₩13,000 for ages 13–18 with age verification in the T-money app, and that price is guaranteed
+        only until 1 January 2027.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+
+    <section class="card prose">
+      <h2>Why stops do not set the fare</h2>
+      <p>Seoul's subway fare is a distance tariff with a flat opening band. Any journey up to 10 km costs one base
+        fare — ₩1,550 for an adult with a transit card — whether that is two stops or twelve. Past 10 km the meter
+        adds ₩100 for every 5 km, up to 50 km, and then ₩100 for every 8 km, because on a long regional run the
+        distance per additional won grows. The gate does not round down: at 10.1 km you have started the second band.</p>
+
+      <div class="table-scroll">
+        <table class="data price-table">
+          <thead>
+            <tr><th>Trip distance</th><th>Adult, card</th><th>Teen, card</th><th>Child, card</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Up to 10 km</td><td>₩1,550</td><td>₩900</td><td>₩550</td></tr>
+            <tr><td>10–15 km</td><td>₩1,650</td><td>₩980</td><td>₩600</td></tr>
+            <tr><td>15–20 km</td><td>₩1,750</td><td>₩1,060</td><td>₩650</td></tr>
+            <tr><td>20–25 km</td><td>₩1,850</td><td>₩1,140</td><td>₩700</td></tr>
+            <tr><td>25–30 km</td><td>₩1,950</td><td>₩1,220</td><td>₩750</td></tr>
+            <tr><td>30–35 km</td><td>₩2,050</td><td>₩1,300</td><td>₩800</td></tr>
+            <tr><td>35–40 km</td><td>₩2,150</td><td>₩1,380</td><td>₩850</td></tr>
+            <tr><td>40–45 km</td><td>₩2,250</td><td>₩1,460</td><td>₩900</td></tr>
+            <tr><td>45–50 km</td><td>₩2,350</td><td>₩1,540</td><td>₩950</td></tr>
+            <tr><td>50–58 km</td><td>₩2,450</td><td>₩1,620</td><td>₩1,000</td></tr>
+            <tr><td>58–66 km</td><td>₩2,550</td><td>₩1,700</td><td>₩1,050</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Travelling past 66 km continues at ₩100 per 8 km for adults (₩80 per band for teens, ₩50 for
+        children). Rides that cross out of the metropolitan area — Pyeongtaek to Sinchang, Gapyeong to Chuncheon —
+        add ₩100 per 4 km on that stretch.</p>
+
+      <h3>Cash costs more than the sign says</h3>
+      <p>A single-journey ticket from the machine is ₩1,650 for adults and teens, ₩100 more than the card, and the
+        machine also takes a ₩500 deposit that comes back when you return the card at your destination station. For
+        a teen the gap is bigger than ₩100: single tickets have no youth discount at all, so a 13-year-old pays the
+        adult ₩1,650 instead of ₩900. And because the fare is settled at the gate, cash never gets a transfer
+        discount — change from the subway to a bus and you buy a second ticket.</p>
+
+      <h3>Transfers: five rides, one fare</h3>
+      <p>Tap on and off every vehicle and gate, and a chain of rides counts as one journey: you pay the highest base
+        fare in the chain once, plus the distance charge on the total distance. Up to four transfers (five rides) are
+        allowed, each within 30 minutes of tapping off — 60 minutes between 21:00 and 07:00. The distance is summed
+        over the whole chain, which is why an 8 km subway ride plus a 4 km bus ride costs ₩1,650: base fare at the
+        gate, then ₩100 when you tap off the bus, because the trip ends past 10 km.</p>
+
+      <h3>What the Climate Card does and does not cover</h3>
+      <p>The short-term pass is unlimited rides on Seoul subway lines and on Seoul-licensed city and village buses,
+        late-night and circular buses included. It is not a Seoul-area pass in the broad sense: the Shinbundang Line,
+        GTX, subway stations outside Seoul, express and airport limousine buses, and buses licensed by other cities
+        are excluded. If you board inside the coverage area and ride out of it, the pass fails at the exit gate and a
+        staff member charges the full fare from where you started.</p>
+      <p>Incheon Airport is the one odd exception, and it runs in one direction. Since 1 October 2026 you can board in
+        Seoul and get out at Terminal 1 or Terminal 2 on the Airport Railroad with the pass. You cannot start a
+        journey at either airport station, so the pass will not carry you from the airport into the city, and the
+        Airport Railroad Express train needs its own ticket anyway.</p>
+
+      <h3>When the pass loses</h3>
+      <p>A 1-day pass is ₩5,000, which is 3.2 adult base fares. Four trips a day makes it worthwhile; three does not.
+        Longer passes look better per day — the 7-day pass is ₩20,000, about ₩2,857 a day — but they only pay off if
+        you actually ride on most of those days. A trip with one day at a hanok village in Jeonju, one day on a DMZ
+        tour and one slow day in a café is a T-money trip, not a pass trip. The calculator above charges the days you
+        are not covered at the single-fare price, so you can see the mixed case instead of guessing.</p>
+      <p>The pass also does not include Ttareungi (the public bike) or the Hangang Bus, and it starts on the day you
+        charge it — a 1-day pass charged at 22:00 is worth two hours, not a day.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Common questions</h2>
+      <details>
+        <summary>How much is the subway in Seoul in 2026?</summary>
+        <p>₩1,550 for an adult with a transit card, up to 10 km. ₩1,650 for a single-journey ticket plus a refundable
+          ₩500 deposit. ₩900 for a teen and ₩550 for a child with a card. Beyond 10 km, ₩100 per 5 km up to 50 km, then
+          ₩100 per 8 km. The base fare rose from ₩1,400 to ₩1,550 on 28 June 2025 and is unchanged as of December 2026.</p>
+      </details>
+      <details>
+        <summary>Is the fare based on the number of stops?</summary>
+        <p>No — on the distance you travelled. Two eight-stop rides can cost different amounts. Almost everything
+          inside central Seoul stays inside the 10 km band and costs the base fare.</p>
+      </details>
+      <details>
+        <summary>Is the Climate Card worth it?</summary>
+        <p>From about four subway trips a day. The 1-day pass is ₩5,000 (3.2 rides), the 7-day pass ₩20,000 (13 rides
+          over the week). Fewer rides, or days when you take a taxi or leave the city, and pay-as-you-go wins.</p>
+      </details>
+      <details>
+        <summary>Does it cover the airport?</summary>
+        <p>Only on the way out: you may alight at Incheon Airport T1 or T2 on the Airport Railroad, but not board
+          there. The AREX Express, Shinbundang Line and GTX are not covered.</p>
+      </details>
+      <details>
+        <summary>Can two people share one card?</summary>
+        <p>No. One card, one passenger. Children under 6 ride free with an adult, up to three of them.</p>
+      </details>
+      <details>
+        <summary>Do I need to tap out?</summary>
+        <p>Yes. Seoul charges by distance, so the exit gate needs your destination. Tap out of buses too, even when
+          you are not changing.</p>
+      </details>
+      <details>
+        <summary>How many transfers are allowed?</summary>
+        <p>Four transfers, five rides, each within 30 minutes of tapping off (60 minutes from 21:00 to 07:00). Pay the
+          highest base fare once, plus the distance charge over the whole chain.</p>
+      </details>
+      <details>
+        <summary>Is there an early-morning discount?</summary>
+        <p>Yes: 20% off the base fare when you board with a card before 06:30 — ₩1,240 for an adult. First ride only;
+          it does not apply when you are transferring, and cash gets nothing.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Next: put transport into the whole trip</h2>
+        <span class="hint">Free tools and a checklist</span>
+      </div>
+      <ul class="link-list">
+        <li><a href="korea-travel-budget.html">Korea travel budget calculator
+          <small>Stay, food, transit, sights and shopping — per person, in won and dollars</small></a></li>
+        <li><a href="korea-tax-refund-calculator.html">Korea tax refund calculator
+          <small>What a receipt actually gives back under the 2026 rules</small></a></li>
+        <li><a href="half-day-seoul-jongno.html">Half a day in Jongno, Seoul
+          <small>Gyeongbokgung, Bukchon, Insadong and Gwangjang in five hours, exit by exit</small></a></li>
+        <li><a href="korean-age-calculator.html">Korean age calculator
+          <small>Why the same person is two ages in Korea, and which law uses which</small></a></li>
+        <li><a href="https://hoonnam.gumroad.com/l/korea-starter-checklist" target="_blank" rel="noopener">Free Korea trip checklist (PDF)
+          <small>The pass break-even, the tax-refund floor, and what a parcel costs now — $0</small></a></li>
+      </ul>
+      <p style="margin:14px 0 0;font-size:.9rem;color:var(--muted)">Planning a longer stay? The
+        <a href="https://hoonnam.gumroad.com/" target="_blank" rel="noopener">Seoul &amp; Beyond trip planner</a> and the
+        <a href="https://hoonnam.gumroad.com/" target="_blank" rel="noopener">Korea convenience store guide</a> cover
+        the rest of the week. Code <strong>WELCOME20</strong> takes 20% off.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">Free browser tools for everyday admin, travel sums and the odd Korean rule. Your
+          files stay on your device.</p>
+      </div>
+      <div>
+        <h4>English tools</h4>
+        <ul>
+          <li><a href="image-compressor.html">Image compressor</a></li>
+          <li><a href="image-to-pdf.html">Image to PDF</a></li>
+          <li><a href="invoice-generator.html">Invoice generator</a></li>
+          <li><a href="youtube-thumbnail.html">YouTube thumbnail downloader</a></li>
+          <li><a href="compound-interest.html">Compound interest calculator</a></li>
+          <li><a href="hourly-to-salary.html">Hourly to salary calculator</a></li>
+          <li><a href="korea-travel-budget.html">Korea travel budget</a></li>
+          <li><a href="korea-tax-refund-calculator.html">Korea tax refund calculator</a></li>
+          <li><a href="seoul-subway-fare.html">Seoul subway fare calculator</a></li>
+          <li><a href="korean-age-calculator.html">Korean age calculator</a></li>
+          <li><a href="../kname.html">Korean name generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../index.html">한국어 도구 모음</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a class="yt" href="https://www.youtube.com/@KVibeDaily365" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — Fares and pass prices are
+      for planning; the gate, the driver and Seoul Metro set the amount you actually pay.</div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var P = {
+    adult: { base: 1550, cash: 1650, step: 100, early: 1240, name: 'adult' },
+    teen:  { base: 900,  cash: null, step: 80,  early: 720,  name: 'teen' },
+    child: { base: 550,  cash: 550,  step: 50,  early: 440,  name: 'child' }
+  };
+  var PASSES = [
+    { days: 1, price: 5000 },
+    { days: 2, price: 8000 },
+    { days: 3, price: 10000 },
+    { days: 5, price: 15000 },
+    { days: 7, price: 20000 }
+  ];
+  var CARD_COST = 3000;
+
+  var el = {
+    type: document.getElementById('s-type'),
+    pay: document.getElementById('s-pay'),
+    km: document.getElementById('s-km'),
+    kmOut: document.getElementById('s-km-out'),
+    early: document.getElementById('s-early'),
+    rate: document.getElementById('s-rate'),
+    fare: document.getElementById('s-fare'),
+    usd: document.getElementById('s-usd'),
+    badge: document.getElementById('s-badge'),
+    lines: document.getElementById('s-lines'),
+    flags: document.getElementById('s-flags'),
+    breakEven: document.getElementById('s-breakeven'),
+    pTrips: document.getElementById('p-trips'),
+    pDays: document.getElementById('p-days'),
+    pKm: document.getElementById('p-km'),
+    pType: document.getElementById('p-type'),
+    pCard: document.getElementById('p-card'),
+    pRows: document.getElementById('p-rows'),
+    pNote: document.getElementById('p-note')
+  };
+
+  function won(n) { return '₩' + Math.round(n).toLocaleString('en-US'); }
+  function usd(n, rate) {
+    var v = n / (rate > 0 ? rate : 1320);
+    return '≈ $' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(input, fallback) {
+    var v = parseFloat(input.value);
+    if (!isFinite(v) || v < 0) return fallback;
+    return v;
+  }
+  function steps(km) {
+    if (km <= 10) return 0;
+    if (km <= 50) return Math.ceil((km - 10) / 5);
+    return 8 + Math.ceil((km - 50) / 8);
+  }
+  // Fare for one ride. Returns the pieces so the page can show the working.
+  function fareFor(type, km, isCash, early) {
+    var p = P[type];
+    var s = steps(km);
+    if (isCash) {
+      if (type === 'teen') {
+        return { base: P.adult.base + 100, step: P.adult.step, steps: s, disc: 0, total: P.adult.base + 100 + s * P.adult.step, youthNote: true };
+      }
+      return { base: p.cash, step: p.step, steps: s, disc: 0, total: p.cash + s * p.step, youthNote: false };
+    }
+    var base = early ? p.early : p.base;
+    return { base: base, step: p.step, steps: s, disc: early ? p.base - p.early : 0, total: base + s * p.step, youthNote: false };
+  }
+
+  function renderRide() {
+    var type = el.type.value;
+    var isCash = el.pay.value === 'cash';
+    var km = Math.max(1, Math.round(num(el.km, 6)));
+    var early = el.early.checked && !isCash;
+    var rate = num(el.rate, 1320);
+    var f = fareFor(type, km, isCash, early);
+
+    el.kmOut.textContent = km + ' km';
+    el.fare.textContent = won(f.total);
+    el.usd.textContent = usd(f.total, rate);
+    el.badge.textContent = f.steps === 0
+      ? (early ? 'Base fare + 20% early discount' : 'Base fare · 10 km included')
+      : f.steps + (f.steps === 1 ? ' distance step' : ' distance steps') + ' · ' + km + ' km';
+
+    var rows = [];
+    var baseLabel = isCash
+      ? (f.youthNote ? 'Adult single-ride base <small>no youth discount on cash tickets</small>' : 'Single-ride base <small>includes the ₩100 cash surcharge</small>')
+      : 'Base fare <small>' + (early ? 'before 06:30, 20% off' : 'first 10 km') + '</small>';
+    rows.push('<li><span class="k">' + baseLabel + '</span><span class="v">' + won(f.base) + '</span></li>');
+    if (f.steps > 0) {
+      rows.push('<li><span class="k">Distance charge <small>' + f.steps + ' × ' + won(f.step) + ' for ' + km + ' km</small></span><span class="v">' + won(f.steps * f.step) + '</span></li>');
+    }
+    if (f.disc > 0) {
+      rows.push('<li><span class="k">Early-morning discount <small>20% of the base fare, before 06:30</small></span><span class="v minus">−' + won(f.disc) + '</span></li>');
+    }
+    rows.push('<li><span class="k">You pay</span><span class="v">' + won(f.total) + '</span></li>');
+    el.lines.innerHTML = rows.join('');
+
+    var flags = [];
+    if (isCash && type === 'teen') {
+      flags.push('<div class="flag warn"><span>🎫</span><span><b>Teens get no youth fare on single tickets.</b> A T-money card (about ₩3,000, once) turns every ₩1,650 ride into ₩900 — four rides pay for the card.</span></div>');
+    }
+    if (isCash) {
+      flags.push('<div class="flag warn"><span>💵</span><span><b>Cash loses the transfers too.</b> A change of train line inside one gate is fine, but a bus is a second ticket, and the machine also holds a ₩500 deposit until you return the card at your destination.</span></div>');
+    }
+    if (early && !isCash) {
+      flags.push('<div class="flag ok"><span>🌅</span><span><b>Early-morning discount applied.</b> It covers the first ride only, and only when you are not transferring in from another bus or train.</span></div>');
+    }
+    if (km > 50) {
+      flags.push('<div class="flag ok"><span>📏</span><span><b>Past 50 km the steps get cheaper.</b> ₩100 per 8 km instead of per 5 km, so the fare rises more slowly on long regional runs.</span></div>');
+    }
+    el.flags.innerHTML = flags.join('');
+
+    var ridesFor5k = f.total > 0 ? Math.floor(5000 / f.total) : 0;
+    var sevenDay = Math.floor(20000 / f.total);
+    el.breakEven.innerHTML = 'A ₩5,000 1-day pass matches <b>' + ridesFor5k + '</b> ride' + (ridesFor5k === 1 ? '' : 's') +
+      ' at this fare, and the ₩20,000 7-day pass matches <b>' + sevenDay + '</b> rides in the week. ' +
+      (f.total > 0 ? 'That is ' + (5000 / f.total).toFixed(1) + ' and ' + (20000 / f.total).toFixed(1) + ' rides to break even.' : '');
+
+    renderPass();
+  }
+
+  function renderPass() {
+    var trips = Math.max(1, Math.round(num(el.pTrips, 4)));
+    var days = Math.max(1, Math.round(num(el.pDays, 5)));
+    var km = Math.max(1, Math.round(num(el.pKm, 8)));
+    var type = el.pType.value;
+    var needCards = el.pCard.checked;
+    var perTrip = fareFor(type, km, false, false).total;
+    var payg = trips * days * perTrip + (needCards ? CARD_COST : 0);
+
+    var options = [
+      { label: 'Pay as you go', sub: 'T-money, ' + trips + ' trips a day', total: payg, days: days, pass: false }
+    ];
+    PASSES.forEach(function (p) {
+      if (p.days > days) return;
+      var price = p.price;
+      if (type === 'teen' && p.days === 7) price = 13000;
+      var uncovered = days - p.days;
+      var total = price + (needCards ? CARD_COST : 0) + uncovered * trips * perTrip;
+      options.push({
+        label: p.days + '-day pass',
+        sub: p.days === 1 ? 'unlimited rides, one day' : (uncovered ? 'pass ' + p.days + ' days + ' + uncovered + ' days paid' : 'unlimited rides, whole trip'),
+        total: total,
+        days: p.days,
+        pass: true,
+        price: price
+      });
+    });
+
+    var best = options[0];
+    options.forEach(function (o) { if (o.total < best.total) best = o; });
+
+    el.pRows.innerHTML = options.map(function (o) {
+      var diff = o.total - best.total;
+      var verdict = o === best
+        ? '<span class="verdict save">cheapest</span>'
+        : '<span class="verdict lose">+' + won(diff) + ' more</span>';
+      var perDay = o.total / days;
+      var needs;
+      if (o.pass) {
+        var ridesNeeded = Math.ceil(o.price / (o.days * perTrip));
+        needs = '<span class="small">' + ridesNeeded + ' rides/day to break even</span>';
+      } else {
+        needs = '<span class="small">' + won(perTrip) + ' a trip</span>';
+      }
+      return '<tr' + (o === best ? ' class="best"' : '') + '>' +
+        '<td>' + o.label + '<span class="small">' + o.sub + '</span></td>' +
+        '<td class="won">' + won(o.total) + verdict + '</td>' +
+        '<td class="won">' + won(perDay) + '</td>' +
+        '<td>' + needs + '</td>' +
+        '</tr>';
+    }).join('');
+
+    var cheapPass = null;
+    options.forEach(function (o) { if (o.pass && o.total === best.total) cheapPass = o; });
+    var rate = num(el.rate, 1320);
+    var msg;
+    if (cheapPass) {
+      msg = trips + ' trips a day for ' + days + ' days at ' + won(perTrip) + ' a trip: the ' + cheapPass.label +
+        ' costs ' + won(cheapPass.total) + ', ' + won(payg - cheapPass.total) + ' less than paying each time' +
+        (needCards ? ' (both include one card)' : '') + '. In dollars that is ' + usd(cheapPass.total, rate) + '.';
+    } else {
+      var cheapestPass = null;
+      options.forEach(function (o) { if (o.pass && (!cheapestPass || o.total < cheapestPass.total)) cheapestPass = o; });
+      msg = trips + ' trips a day for ' + days + ' days at ' + won(perTrip) + ' a trip: pay as you go costs ' +
+        won(payg) + '. The nearest pass is the ' + (cheapestPass ? cheapestPass.label : '7-day') + ' at ' +
+        won(cheapestPass ? cheapestPass.total : 0) + ', so ' + (cheapestPass ? won(cheapestPass.total - payg) + ' more' : 'not for this trip') +
+        '. Fewer than ' + (cheapestPass ? Math.ceil(cheapestPass.price / (cheapestPass.days * perTrip)) : 4) + ' trips a day and the pass cannot win.';
+    }
+    el.pNote.textContent = msg;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.quick-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      el.km.value = btn.getAttribute('data-km');
+      Array.prototype.forEach.call(document.querySelectorAll('.quick-btn'), function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      renderRide();
+    });
+  });
+
+  el.km.addEventListener('input', renderRide);
+  el.type.addEventListener('change', function () { el.pType.value = el.type.value; renderRide(); });
+  el.pay.addEventListener('change', function () {
+    if (el.pay.value === 'cash') el.early.checked = false;
+    renderRide();
+  });
+  el.early.addEventListener('change', renderRide);
+  el.rate.addEventListener('input', renderRide);
+  el.pTrips.addEventListener('input', renderPass);
+  el.pDays.addEventListener('input', renderPass);
+  el.pKm.addEventListener('input', renderPass);
+  el.pType.addEventListener('change', renderPass);
+  el.pCard.addEventListener('change', renderPass);
+
+  renderRide();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Age Calculator 2026 — Korean Age, Year Age and Full Age | LifeTool</title>
+<meta name="description" content="Enter a birthday to get all three Korean ages at once: full age (만 나이), year age and Korean age, plus the days to your next birthday and the ages Korean law uses for alcohol, the army and school. Rules checked December 2026.">
+<meta name="keywords" content="korean age calculator, korean age 2026, how old am i in korean age, 만 나이 계산기, korean age vs international age, korean age system 2023 law, year age korea, korean birthday age">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#3b5bfd">
+<link rel="canonical" href="https://lifetool82kr.github.io/en/korean-age-calculator.html">
+<link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/korean-age-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/korean-age-calculator.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LifeTool">
+<meta property="og:title" content="Korean Age Calculator — all three ages, one birthday">
+<meta property="og:description" content="Korean age, year age and full age side by side, with the 2023 law change and the rules that still count by year.">
+<meta property="og:url" content="https://lifetool82kr.github.io/en/korean-age-calculator.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lifetool82kr.github.io/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<style>
+  .age-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .age-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; } }
+  .age-cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .age-card {
+    padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: #fff;
+  }
+  .age-card.primary { border-color: #dfe6ff; background: linear-gradient(180deg, #f7f9ff 0%, #eef2ff 100%); }
+  .age-card .cap { font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .age-card .n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(1.7rem, 6vw, 2.2rem); font-weight: 700; color: var(--brand-dark); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .age-card .ko { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+  .age-card .sub { font-size: .8rem; color: var(--ink-soft); margin-top: 6px; }
+  .lines { list-style: none; margin: 14px 0 0; padding: 0; }
+  .lines li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: .88rem; padding: 8px 0; border-bottom: 1px dotted #dde3f2; }
+  .lines li:last-child { border-bottom: 0; }
+  .lines .k small { display: block; color: var(--muted); font-weight: 400; font-size: .76rem; }
+  .lines .v { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+  .flag { margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: .84rem; display: flex; gap: 8px; align-items: flex-start; }
+  .flag.ok { background: #f1fbf4; border: 1px solid #c9eed6; color: #1e6b3e; }
+  .flag.warn { background: #fff8ec; border: 1px solid #ffe3b8; color: #6a5325; }
+  .law-grid { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 12px; }
+  @media (min-width: 700px) { .law-grid { grid-template-columns: 1fr 1fr; } }
+  .law {
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; background: #fff;
+    display: flex; gap: 10px; align-items: flex-start; font-size: .86rem;
+  }
+  .law .ico { font-size: 1.1rem; line-height: 1.3; }
+  .law b { display: block; }
+  .law span.ans { color: var(--ink-soft); }
+  .law .tag { font-size: .72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .price-table td:first-child { white-space: normal; }
+  .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .quick-btn { border: 1px solid var(--line); background: #fff; color: var(--ink-soft); font: inherit; font-size: .78rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+  .quick-btn:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .link-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .link-list a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); font-size: .9rem; }
+  .link-list a:hover { border-color: var(--brand); }
+  .link-list small { display: block; color: var(--muted); font-weight: 400; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Korean age calculator 2026",
+  "url": "https://lifetool82kr.github.io/en/korean-age-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (browser)",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "description": "Calculates Korean age, year age and full (international) age from a birth date, with the Korean legal ages for alcohol, military service and school entry.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is my Korean age in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Korean age is the current year minus your birth year, plus one: someone born in 2000 is 27 in Korean age during 2026. It does not look at your birthday at all, so it changes on 1 January with everyone else's. That is why a baby born on 31 December is two years old two days later, and why the same person can be two years older in Korean age than in full age for most of the year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Korean age still used in Korea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in law or on documents. Since 28 June 2023 the Framework Act on Administration (Article 7-2) and the Civil Act (Article 158) say that an age in a law, contract or official document means full age unless a rule says otherwise, so paperwork shows the same age as anywhere else in the world. Korean age survives as a social habit — someone may still tell you they are 스물일곱 when they are 25 — and it is fading among younger people, especially in Seoul."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between full age, year age and Korean age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Full age (만 나이) counts from 0 at birth and adds a year on each birthday, the standard everywhere. Year age (연 나이) is the current year minus the birth year, so everyone born in the same year has the same age and all of them add a year on 1 January. Korean age (세는나이) is year age plus one, because a newborn is counted as one. On 15 December 2026, someone born on 26 November 2000 is 26 in full age, 26 in year age and 27 in Korean age."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which laws in Korea still count age by year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three matter to most people. The Youth Protection Act sets who may buy alcohol and cigarettes by year: from 1 January of the year you turn 19, which in 2026 means anyone born in 2007 or earlier. The Military Service Act puts Korean men on the service register from 1 January of the year they turn 18 and sends them for the physical in the year they turn 19. The Elementary and Secondary Education Act starts primary school on 1 March of the year after a child turns 6, so children born in 2019 started in March 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Korean age two years higher than my real age?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because it counts the year of birth as a whole year and then adds the new year. If your birthday has not come yet this year, full age is current year minus birth year minus one, while Korean age is current year minus birth year plus one — a gap of two. After your birthday the gap is one year, and it grows back to two on 1 January."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Am I 19 in Korea on my birthday or on 1 January?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For alcohol, cigarettes and clubs it is 1 January of the year you turn 19 — a year age rule, so in 2026 everyone born in 2007 can buy alcohol from 1 January, even someone born on 31 December 2007. For a contract, a bank account, a phone plan or marriage, the age is full age, so it moves on the birthday itself. If a bouncer or a shop asks, they are almost certainly applying the 1 January rule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I ask someone's age politely in Korea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Age still sets the verb endings and the words for older and younger friends (형/오빠, 누나/언니, 동생), so Koreans ask early: 나이가 어떻게 되세요? is polite for an adult, 연세가 어떻게 되세요? for someone clearly older. Answering with a birth year is common and avoids the whole question — 2000년생 means born in 2000, and people work out the rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about someone born on 29 February?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a common year there is no 29 February, so full age goes up on 1 March, which is how this calculator treats it. Korean age and year age do not care about the date at all. If a birthday matters to an exam, a licence or a contract, ask the office that sets the rule."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EN1TNE5H2H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EN1TNE5H2H');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+    <nav class="tabs" aria-label="Tools">
+      <a class="tab" href="image-compressor.html">🖼️ Compress</a>
+      <a class="tab" href="image-to-pdf.html">📄 Img→PDF</a>
+      <a class="tab" href="invoice-generator.html">🧾 Invoice</a>
+      <a class="tab" href="compound-interest.html">📈 Compound</a>
+      <a class="tab" href="hourly-to-salary.html">💵 Salary</a>
+      <a class="tab" href="korea-travel-budget.html">🇰🇷 Budget</a>
+      <a class="tab" href="korea-tax-refund-calculator.html">🧾 Tax refund</a>
+      <a class="tab" href="seoul-subway-fare.html">🚇 Subway fare</a>
+      <a class="tab" href="korean-age-calculator.html" aria-current="page">🎂 Korean age</a>
+      <a class="tab" href="../index.html">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="verified">
+      <span><strong>Age rules checked 2026-12-15</strong></span>
+      <span class="src">Official sources: <a href="https://www.law.go.kr/" target="_blank" rel="noopener">National Law Information Center</a> (민법 제158조, 행정기본법 제7조의2, 청소년 보호법 제2조, 병역법 제2·8조, 초·중등교육법 제13조) · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148916955" target="_blank" rel="noopener">Ministry of Government Legislation briefing, 28 June 2023</a></span>
+      <span class="src">The formulas on this page were checked against those statute texts on that date.</span>
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow">KOREA · 2026 RULES · FREE</span>
+      <h1>Korean Age Calculator</h1>
+      <p class="lede">The same person has three ages in Korea: the age on their birthday, the age that changes on
+        1 January, and the old Korean age that counts a newborn as one. Since June 2023 the law uses the one on your
+        birthday — but alcohol, the army and school entry still go by the year you were born. Put in a birthday and
+        see all three, plus the two places where the difference actually matters.</p>
+    </section>
+
+    <div class="age-grid">
+      <section class="card" aria-labelledby="a-form">
+        <div class="card-head">
+          <h2 id="a-form">Your dates</h2>
+          <span class="hint">Nothing leaves your browser</span>
+        </div>
+
+        <label class="field">
+          <span class="lbl">Date of birth</span>
+          <input class="input" id="a-birth" type="date" min="1900-01-01" max="2030-12-31" value="2000-11-26">
+        </label>
+        <div class="quick-row" role="group" aria-label="Example birthdays">
+          <button class="quick-btn" type="button" data-date="1996-03-15">1996</button>
+          <button class="quick-btn" type="button" data-date="2000-11-26">2000</button>
+          <button class="quick-btn" type="button" data-date="2007-12-31">2007-12-31</button>
+          <button class="quick-btn" type="button" data-date="2019-06-01">2019</button>
+          <button class="quick-btn" type="button" data-date="2026-03-15">2026 baby</button>
+        </div>
+
+        <label class="field" style="margin-top:14px">
+          <span class="lbl">Count as of <span style="font-weight:400;color:var(--muted)">(a future or past date is fine)</span></span>
+          <input class="input" id="a-ref" type="date" min="1900-01-01" max="2100-12-31">
+        </label>
+        <div class="quick-row" role="group" aria-label="Reference dates">
+          <button class="quick-btn" type="button" data-ref="today">Today</button>
+          <button class="quick-btn" type="button" data-ref="2027-01-01">1 Jan 2027</button>
+          <button class="quick-btn" type="button" data-ref="2026-01-01">1 Jan 2026</button>
+        </div>
+
+        <p class="calc-note" style="margin-top:12px">Korea counted ages three ways for decades. The 2023 change did
+          not invent a new age; it told offices to use the one everybody else in the world uses.</p>
+      </section>
+
+      <section aria-labelledby="a-out">
+        <div class="age-cards">
+          <div class="age-card primary">
+            <div class="cap">Korean age</div>
+            <div class="n" id="a-korean">27</div>
+            <div class="ko">세는나이 · counts a newborn as 1</div>
+            <div class="sub" id="a-korean-sub">Changes on 1 January</div>
+          </div>
+          <div class="age-card">
+            <div class="cap">Full age</div>
+            <div class="n" id="a-full">26</div>
+            <div class="ko">만 나이 · the law's default since 2023</div>
+            <div class="sub" id="a-full-sub">Birthday-based</div>
+          </div>
+          <div class="age-card">
+            <div class="cap">Year age</div>
+            <div class="n" id="a-year">26</div>
+            <div class="ko">연 나이 · used by a few laws</div>
+            <div class="sub" id="a-year-sub">Year minus year</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <ul class="lines" id="a-lines"></ul>
+        </div>
+
+        <div class="law-grid" id="a-laws"></div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+
+    <section class="card prose">
+      <h2>Three ages, one birthday</h2>
+      <p>Korea ran on a mix of ages for so long that people stopped noticing the seams. A child was one on the day
+        they were born, everyone added a year on 1 January, and the paperwork said something else again. Since
+        28 June 2023 the law has picked one: <strong>full age</strong> (만 나이), counted from zero at birth and up by
+        one on each birthday. An age written in a contract or an official document now means that, whether or not the
+        word 만 is in front of it.</p>
+
+      <h3>How each one is counted</h3>
+      <div class="table-scroll">
+        <table class="data price-table">
+          <thead>
+            <tr><th>Age</th><th>Formula</th><th>When it goes up</th><th>Used for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Full age (만 나이)</td><td>Year − birth year, minus 1 if the birthday has not come yet</td><td>Your birthday</td><td>Law, contracts, documents, adult age 19, voting, marriage</td></tr>
+            <tr><td>Year age (연 나이)</td><td>Year − birth year</td><td>1 January</td><td>Alcohol and cigarettes (19), military register (18), conscription physical (19)</td></tr>
+            <tr><td>Korean age (세는나이)</td><td>Year − birth year + 1</td><td>1 January</td><td>Everyday talk, mostly among older people — no law uses it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2026 at a glance</h3>
+      <div class="table-scroll">
+        <table class="data price-table">
+          <thead>
+            <tr><th>Born in</th><th>Full age before the birthday</th><th>Full age from the birthday</th><th>Year age</th><th>Korean age</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2020</td><td>5</td><td>6</td><td>6</td><td>7</td></tr>
+            <tr><td>2019</td><td>6</td><td>7</td><td>7</td><td>8</td></tr>
+            <tr><td>2013</td><td>12</td><td>13</td><td>13</td><td>14</td></tr>
+            <tr><td>2010</td><td>15</td><td>16</td><td>16</td><td>17</td></tr>
+            <tr><td>2008</td><td>17</td><td>18</td><td>18</td><td>19</td></tr>
+            <tr><td>2007</td><td>18</td><td>19</td><td>19</td><td>20</td></tr>
+            <tr><td>2006</td><td>19</td><td>20</td><td>20</td><td>21</td></tr>
+            <tr><td>2000</td><td>25</td><td>26</td><td>26</td><td>27</td></tr>
+            <tr><td>1996</td><td>29</td><td>30</td><td>30</td><td>31</td></tr>
+            <tr><td>1990</td><td>35</td><td>36</td><td>36</td><td>37</td></tr>
+            <tr><td>1985</td><td>40</td><td>41</td><td>41</td><td>42</td></tr>
+            <tr><td>1982</td><td>43</td><td>44</td><td>44</td><td>45</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">These are 2026 ages. Korean age and year age are one higher for everyone from 1 January
+        2027, and full age goes up on each birthday.</p>
+
+      <h3>The gap of two years</h3>
+      <p>For most of the year Korean age sits exactly two above full age: a person born on 26 November 2000 is 25
+        until their birthday in 2026, while their Korean age is 27. After the birthday the gap closes to one, and on
+        1 January it opens to two again. This is the arithmetic people mean when they say a Korean is "two years
+        older than they look".</p>
+
+      <h3>The 31 December trap</h3>
+      <p>Korean age ignores the birthday, which makes the end of December strange: a baby born on 31 December 2026 is
+        one in Korean age at birth and two the next morning. Year age has the same effect on paper — it is why a
+        Korean man born in late December can be called up for his physical a full year before a friend born in
+        January of the same year is.</p>
+
+      <h3>Where it still matters</h3>
+      <p>For a visitor, three rules are worth knowing before you order. Alcohol and cigarettes go by year age: from
+        1 January of the year you turn 19, so in 2026 anyone born in 2007 or earlier can buy them. That is why a
+        shopkeeper may ask for a birth year rather than an ID age. Korean men must register for military service on
+        1 January of the year they turn 18. And school entry is settled by birth year: children born in 2019 started
+        primary school in March 2026, whichever month they were born in.</p>
+      <p>Everything else — a phone contract, a bank account, marriage, being an adult at 19, a pension — runs on the
+        age on your birthday, exactly as it does at home.</p>
+    </section>
+
+    <section class="card faq">
+      <h2>Common questions</h2>
+      <details>
+        <summary>What is my Korean age in 2026?</summary>
+        <p>The current year minus your birth year, plus one: born in 2000, you are 27 during 2026. Your birthday is
+          irrelevant; the number changes on 1 January.</p>
+      </details>
+      <details>
+        <summary>Is Korean age still used?</summary>
+        <p>Not in law or on documents — that changed on 28 June 2023. It survives in conversation, less among younger
+          people, and almost never in Seoul offices.</p>
+      </details>
+      <details>
+        <summary>Which age do drinks and cigarettes go by?</summary>
+        <p>Year age, 19: from 1 January of the year you turn 19. In 2026 that is anyone born in 2007 or earlier, even
+          a birthday on 31 December.</p>
+      </details>
+      <details>
+        <summary>Why am I two years older in Korean age?</summary>
+        <p>Korean age counts the birth year as one and then the new year as another, while full age has not yet
+          caught up if your birthday has not passed. After the birthday the gap is one year.</p>
+      </details>
+      <details>
+        <summary>What age for school and the army?</summary>
+        <p>School: 1 March of the year after a child turns 6, so birth year decides the class. Army: on the register
+          on 1 January of the year they turn 18, physical in the year they turn 19.</p>
+      </details>
+      <details>
+        <summary>Born on 29 February?</summary>
+        <p>Full age goes up on 1 March in a common year, which is how this calculator counts it. If a date matters to
+          an exam or a contract, confirm with the office in charge.</p>
+      </details>
+      <details>
+        <summary>Does anything change on 1 January 2027?</summary>
+        <p>Korean age and year age go up by one for everyone. Full age stays where it is until your birthday.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>More Korea tools</h2>
+        <span class="hint">Free, in your browser</span>
+      </div>
+      <ul class="link-list">
+        <li><a href="../kname.html">Korean name generator
+          <small>Pick a gender, mood and birth month for a real Korean name in Hangul and English</small></a></li>
+        <li><a href="seoul-subway-fare.html">Seoul subway fare calculator
+          <small>Fare by distance, and whether the Climate Card pass beats T-money for your trip</small></a></li>
+        <li><a href="korea-travel-budget.html">Korea travel budget calculator
+          <small>Stay, food, transit, sights and shopping — per person, in won and dollars</small></a></li>
+        <li><a href="korea-tax-refund-calculator.html">Korea tax refund calculator
+          <small>What a receipt actually gives back under the 2026 rules</small></a></li>
+        <li><a href="https://hoonnam.gumroad.com/l/korea-starter-checklist" target="_blank" rel="noopener">Free Korea trip checklist (PDF)
+          <small>45 checks for a first trip, with the numbers and the official sources — $0</small></a></li>
+      </ul>
+      <p style="margin:14px 0 0;font-size:.9rem;color:var(--muted)">One-minute Korea explainers, in English, on
+        <a href="https://www.youtube.com/@KVibeDaily365" target="_blank" rel="noopener">K-Vibe Daily</a> — food, beauty,
+        manners and the small rules that catch visitors out.</p>
+    </section>
+
+    <div class="ad-slot" aria-hidden="true">Ad space (Google AdSense)</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark">L</span>LifeTool</a>
+        <p style="margin-top:12px">Free browser tools for everyday admin, travel sums and the odd Korean rule. Your
+          files stay on your device.</p>
+      </div>
+      <div>
+        <h4>English tools</h4>
+        <ul>
+          <li><a href="image-compressor.html">Image compressor</a></li>
+          <li><a href="image-to-pdf.html">Image to PDF</a></li>
+          <li><a href="invoice-generator.html">Invoice generator</a></li>
+          <li><a href="youtube-thumbnail.html">YouTube thumbnail downloader</a></li>
+          <li><a href="compound-interest.html">Compound interest calculator</a></li>
+          <li><a href="hourly-to-salary.html">Hourly to salary calculator</a></li>
+          <li><a href="korea-travel-budget.html">Korea travel budget</a></li>
+          <li><a href="korea-tax-refund-calculator.html">Korea tax refund calculator</a></li>
+          <li><a href="seoul-subway-fare.html">Seoul subway fare calculator</a></li>
+          <li><a href="korean-age-calculator.html">Korean age calculator</a></li>
+          <li><a href="../kname.html">Korean name generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../index.html">한국어 도구 모음</a></li>
+          <li><a href="../privacy.html">Privacy policy</a></li>
+          <li><a class="yt" href="https://www.youtube.com/@KVibeDaily365" target="_blank" rel="noopener"><span class="tube">▶</span>K-Vibe Daily</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© <span data-year>2026</span> LifeTool · lifetool82kr.github.io — Ages are calculated from
+      the rules published by the Ministry of Government Legislation; for anything official, the office that receives
+      the form decides.</div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var el = {
+    birth: document.getElementById('a-birth'),
+    ref: document.getElementById('a-ref'),
+    korean: document.getElementById('a-korean'),
+    koreanSub: document.getElementById('a-korean-sub'),
+    full: document.getElementById('a-full'),
+    fullSub: document.getElementById('a-full-sub'),
+    year: document.getElementById('a-year'),
+    yearSub: document.getElementById('a-year-sub'),
+    lines: document.getElementById('a-lines'),
+    laws: document.getElementById('a-laws')
+  };
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function iso(d) { return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function parse(str) {
+    if (!str) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d.getTime())) return null;
+    return { y: +m[1], m: +m[2], d: +m[3], date: d };
+  }
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function todayUTC() {
+    var now = new Date();
+    return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+
+  // 29 February in a common year: the birthday moves to 1 March.
+  function birthdayIn(y, b) {
+    if (b.m === 2 && b.d === 29 && !isLeap(y)) return Date.UTC(y, 2, 1);
+    return Date.UTC(y, b.m - 1, b.d);
+  }
+
+  function render() {
+    var b = parse(el.birth.value);
+    var ref = parse(el.ref.value) || { y: todayUTC().getUTCFullYear(), m: todayUTC().getUTCMonth() + 1, d: todayUTC().getUTCDate(), date: todayUTC() };
+    if (!b) {
+      el.lines.innerHTML = '<li><span class="k">Enter a date of birth</span><span class="v">—</span></li>';
+      return;
+    }
+
+    var refUTC = Date.UTC(ref.y, ref.m - 1, ref.d);
+
+    var yearAge = ref.y - b.y;
+    var koreanAge = yearAge + 1;
+
+    // Full age: complete years, with the birthday test.
+    var thisYearBday = birthdayIn(ref.y, b);
+    var fullAge = refUTC >= thisYearBday ? ref.y - b.y : ref.y - b.y - 1;
+    var months = (ref.y - b.y) * 12 + (ref.m - b.m);
+    if (ref.d < b.d) months -= 1;
+    if (months < 0) months = 0;
+    var remMonths = months % 12;
+    if (fullAge < 0) { fullAge = 0; }
+
+    // Next birthday
+    var nextBday = refUTC <= thisYearBday ? thisYearBday : birthdayIn(ref.y + 1, b);
+    var daysToBirthday = daysBetween(refUTC, nextBday);
+    var bdayDate = new Date(nextBday);
+    var months3 = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var bdayLabel = bdayDate.getUTCDate() + ' ' + months3[bdayDate.getUTCMonth()] + ' ' + bdayDate.getUTCFullYear();
+    if (daysToBirthday === 0) bdayLabel += ' — today';
+    else if (daysToBirthday === 1) bdayLabel += ' — tomorrow';
+
+    var koreanNext = (ref.y + 1) - b.y + 1;
+    var yearNext = (ref.y + 1) - b.y;
+
+    el.korean.textContent = koreanAge >= 0 ? koreanAge : 0;
+    el.year.textContent = yearAge >= 0 ? yearAge : 0;
+    el.full.textContent = fullAge;
+
+    el.koreanSub.textContent = koreanNext !== koreanAge
+      ? 'Becomes ' + koreanNext + ' on 1 January ' + (ref.y + 1)
+      : 'Year − birth year + 1';
+    el.yearSub.textContent = 'Becomes ' + yearNext + ' on 1 January ' + (ref.y + 1);
+    el.fullSub.textContent = daysToBirthday === 0 ? 'Birthday today' : 'Turns ' + (fullAge + 1) + ' in ' + daysToBirthday + ' days';
+    if (fullAge < 1) {
+      el.full.textContent = remMonths + (remMonths === 1 ? ' mo' : ' mo');
+      el.fullSub.textContent = 'Under one — shown in months (민법 제158조)';
+    }
+
+    var gap = koreanAge - fullAge;
+    var rows = [];
+    rows.push('<li><span class="k">Full age today <small>만 나이 · ' + ref.y + '-' + pad(ref.m) + '-' + pad(ref.d) + '</small></span><span class="v">' +
+      (fullAge < 1 ? remMonths + ' months' : fullAge + ' years' + (remMonths ? ' ' + remMonths + ' months' : '')) + '</span></li>');
+    rows.push('<li><span class="k">Korean age <small>세는나이 · year − birth year + 1</small></span><span class="v">' + koreanAge + '</span></li>');
+    rows.push('<li><span class="k">Year age <small>연 나이 · year − birth year</small></span><span class="v">' + yearAge + '</span></li>');
+    rows.push('<li><span class="k">Gap between Korean and full age</span><span class="v">' + gap + (gap === 1 ? ' year' : ' years') + '</span></li>');
+    rows.push('<li><span class="k">Next birthday <small>' + bdayLabel + '</small></span><span class="v">' + daysToBirthday + ' days</span></li>');
+    rows.push('<li><span class="k">On 1 January ' + (ref.y + 1) + ' <small>Korean age and year age both go up</small></span><span class="v">' + koreanNext + ' / ' + yearNext + '</span></li>');
+    el.lines.innerHTML = rows.join('');
+
+    // Laws that count by year or by birthday
+    var alcoholYear = b.y + 19;
+    var militaryYear = b.y + 18;
+    var schoolYear = b.y + 7;
+    var adultDate = birthdayIn(b.y + 19, b);
+    var adult = refUTC >= adultDate;
+
+    var laws = [];
+    laws.push('<div class="law"><span class="ico" aria-hidden="true">🍶</span><span><b>Alcohol and cigarettes</b>' +
+      '<span class="ans">From 1 January ' + alcoholYear + ', anyone born in ' + b.y + ' or earlier can buy them — year age, so the birthday does not matter.</span>' +
+      '<span class="tag">청소년 보호법 제2조</span></span></div>');
+    laws.push('<div class="law"><span class="ico" aria-hidden="true">🎖️</span><span><b>Military register (men)</b>' +
+      '<span class="ans">On the register from 1 January ' + militaryYear + '; physical in ' + (b.y + 19) + '.</span>' +
+      '<span class="tag">병역법 제2·8조</span></span></div>');
+    laws.push('<div class="law"><span class="ico" aria-hidden="true">🏫</span><span><b>Primary school entry</b>' +
+      '<span class="ans">Started in March ' + schoolYear + ' — birth year decides the class.</span>' +
+      '<span class="tag">초·중등교육법 제13조</span></span></div>');
+    laws.push('<div class="law"><span class="ico" aria-hidden="true">🪪</span><span><b>Adult (19) for contracts</b>' +
+      '<span class="ans">' + (adult ? 'Already 19 in full age since ' + bdayLabel0(adultDate) + '.' : 'Turns 19 on ' + bdayLabel0(adultDate) + ' — birthday-based.') + '</span>' +
+      '<span class="tag">민법 제4조</span></span></div>');
+    el.laws.innerHTML = laws.join('');
+
+    function bdayLabel0(utc) {
+      var d = new Date(utc);
+      return d.getUTCDate() + ' ' + months3[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    }
+  }
+
+  function setRefToday() {
+    el.ref.value = iso(todayUTC());
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.quick-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.hasAttribute('data-date')) el.birth.value = btn.getAttribute('data-date');
+      if (btn.hasAttribute('data-ref')) {
+        var v = btn.getAttribute('data-ref');
+        if (v === 'today') setRefToday(); else el.ref.value = v;
+      }
+      render();
+    });
+  });
+
+  el.birth.addEventListener('input', render);
+  el.birth.addEventListener('change', render);
+  el.ref.addEventListener('input', render);
+  el.ref.addEventListener('change', render);
+
+  setRefToday();
+  render();
+})();
+</script>
+</body>
+</html>
