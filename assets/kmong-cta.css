@@ -1,0 +1,72 @@
+/* LifeTool — 일부 계산기 페이지의 자료 안내(CTA) 블록
+   .card 위에 얹어 쓰는 보조 스타일입니다. 외부 요청 없음. */
+
+.kmong-cta {
+  border: 1px solid #dbe3ff;
+  background: linear-gradient(180deg, #f8faff 0%, #f2f6ff 100%);
+}
+
+.kmong-cta-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.kmong-cta-top h2 {
+  margin: 0;
+  font-size: clamp(1.12rem, 2.6vw, 1.3rem);
+}
+
+.kmong-chip {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #cfd9ff;
+  color: var(--brand-dark);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.kmong-lead {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+
+.kmong-lead strong { color: var(--ink); }
+
+.kmong-list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+.kmong-list li { margin: 4px 0; }
+
+.kmong-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kmong-status {
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+.kmong-foot {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+@media print {
+  .kmong-cta { display: none !important; }
+}
