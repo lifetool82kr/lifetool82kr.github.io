@@ -357,3 +357,14 @@ table.data td { font-variant-numeric: tabular-nums; }
   border-left: 3px solid var(--brand); border-radius: var(--radius-sm);
   background: #f7f9ff; color: var(--ink-soft); font-size: .88rem; line-height: 1.55;
 }
+
+/* 제휴 링크 블록 (Travelpayouts — Klook·Airalo·Saily·Yesim·KKday·GigSky) */
+.aff-note {
+  margin: 14px 0 0; font-size: .8rem; line-height: 1.5; color: var(--muted);
+}
+.aff-note a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+.aff-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  font-size: .7rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase;
+  color: var(--brand-dark); background: var(--brand-soft); border: 1px solid #dfe6ff;
+}
