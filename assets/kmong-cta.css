@@ -70,3 +70,38 @@
 @media print {
   .kmong-cta { display: none !important; }
 }
+
+/* LifeTool — 포스타입 유료 가이드 안내 블록 (.kmong-cta와 나란히 두는 보조 스타일)
+   외부 요청 없음. 레이아웃 클래스는 .kmong-* 를 그대로 함께 씁니다. */
+.guide-cta {
+  border: 1px solid #ffe2c6;
+  background: linear-gradient(180deg, #fffaf4 0%, #fff5ea 100%);
+}
+
+.guide-cta-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.guide-cta-top h2 {
+  margin: 0;
+  font-size: clamp(1.12rem, 2.6vw, 1.3rem);
+}
+
+.guide-chip {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #ffd0a3;
+  color: #a95200;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+@media print {
+  .guide-cta { display: none !important; }
+}
