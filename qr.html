@@ -35,6 +35,54 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정말 무료인가요? 워터마크가 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료이고 로고나 워터마크를 넣지 않습니다. 저장한 PNG를 상업적으로 쓰는 데 제한을 두지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 QR 코드가 나중에 만료되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 생성기는 내용을 그대로 이미지에 담기 때문에 만료 기간이 없습니다. 다만 연결한 주소가 바뀌거나 사라지면 스캔했을 때 열리지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한글도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. 한글·영문·숫자·이모지를 모두 담을 수 있고, UTF-8로 저장됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 내용이 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. QR 코드는 브라우저 안에서 만들어지고, 입력한 내용은 어디로도 전송·저장되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "긴 글을 넣으면 왜 오류가 나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QR 코드 한 장에 담을 수 있는 정보량에는 한계가 있습니다. 길이가 길면 저장할 수 없어 오류가 나므로, 그럴 때는 링크로 바꿔 넣는 것이 좋습니다."
+      }
+    }
+  ]
+}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (gtag.js) -->
@@ -69,8 +117,8 @@
 <main>
   <div class="wrap">
     <div class="verified">
-      <span><strong>확인일 2026-12-10</strong></span>
-      <span class="src">공식 출처: <a href="https://www.iso.org/standard/62021.html" target="_blank" rel="noopener">ISO/IEC 18004 (QR 규격)</a></span>
+      <span><strong>확인일 2026-12-18</strong></span>
+      <span class="src">공식 출처: <a href="https://www.iso.org/standard/62021.html" target="_blank" rel="noopener">ISO/IEC 18004 (QR 규격)</a> · <a href="https://webstore.iec.ch/en/publication/99495" target="_blank" rel="noopener">ISO/IEC 18004:2024</a></span>
       <span class="src">표시된 숫자는 위 날짜에 공식 자료로 확인한 값입니다.</span>
     </div>
 
@@ -164,6 +212,22 @@
         열린 주소가 <strong>공식 사이트인지·로그인 정보를 요구하는지</strong>를 꼭 확인하세요. 이 생성기는 내용을 저장하지 않고
         이미지를 만들어 주기만 하므로, 만든 코드로 어떤 정보가 오가는지는 사용하는 쪽에서 관리해야 합니다.</p>
       <p class="note">QR 코드는 입력한 내용을 그대로 담습니다. 내용을 고치면 코드도 새로 만들어야 하므로, 인쇄 전에 미리보기로 한 번 스캔해 확인하는 습관이 좋습니다.</p>
+
+      <h3>실제 사용 예시 두 가지</h3>
+      <ul>
+        <li><strong>카페·매장 메뉴판</strong> — 짧은 주소(예: <code>https://example.com/menu</code>, 24자)를 넣고 크기 512×512, 오류 복원 <strong>M</strong>으로 만든 뒤 4cm 정도로 인쇄하면 휴대폰으로 바로 읽힙니다. 주소에 <code>?utm_source=...</code> 같은 긴 추적 파라미터가 붙으면 모듈이 촘촘해지므로 빼고 만드세요.</li>
+        <li><strong>명함·전단지</strong> — 인쇄 크기가 2cm 정도로 작다면 오류 복원을 <strong>Q(25%)</strong> 이상으로 올리고, 흰 여백(4모듈)을 자르지 마세요. 위 내용을 생성기에 넣고 1024×1024 PNG로 저장한 뒤 실제 종이에 찍어 휴대폰 카메라로 한 번 스캔해 확인하는 것이 가장 확실합니다.</li>
+      </ul>
+
+      <h3>용량 한계와 주의사항</h3>
+      <ul>
+        <li><strong>담을 수 있는 최대 용량</strong> — QR 규격(ISO/IEC 18004)의 가장 큰 버전 40(177×177 모듈)에서 오류 복원 L 기준 숫자 7,089자, 영숫자 4,296자, 바이트(UTF-8 한글 등) 2,953자, 한자 1,817자입니다. 오류 복원을 높이면 용량은 줄어듭니다(바이트 기준 M 2,331자, Q 1,663자, H 1,273자).</li>
+        <li><strong>오류 복원 수준</strong> — L은 약 7%, M은 15%, Q는 25%, H는 30%까지 손상된 부분을 복원합니다. 수준이 높을수록 같은 내용도 모듈이 많아져 촘촘해지므로 보통 M, 작게 인쇄하거나 오염 우려가 있으면 Q를 권합니다.</li>
+        <li><strong>정적 QR입니다.</strong> 이 생성기는 주소를 그대로 이미지에 담는 정적 QR이라 만료가 없지만, 주소가 바뀌면 새로 만들어야 합니다. 단축 링크를 바꾸는 동적 QR 서비스와는 다릅니다.</li>
+        <li><strong>인식이 안 될 때</strong> — 흰 여백을 잘라내거나, 어두운 바탕에 어두운 코드를 넣거나, 사진을 흐리게 압축했을 때 잘 안 읽힙니다. 이미지 크기(256/512/1024px)는 인쇄 크기에 맞추고, 저장은 PNG로 합니다.</li>
+        <li><strong>보안</strong> — QR 코드는 만든 뒤 내용을 바꿀 수 없으므로, 스캔한 사람이 공식 사이트인지·개인정보를 요구하지 않는지 확인해야 합니다. 이 도구는 입력 내용을 서버에 저장하지 않습니다.</li>
+      </ul>
+      <p class="note">정리하면 — 짧은 주소는 512×512·오류 복원 M, 명함처럼 작게 인쇄하거나 오염될 수 있는 곳은 1024×1024·Q 이상이 기본이고, 인쇄 후 실제 종이에서 한 번 스캔해 확인하세요. 모니터·휴대폰 화면에 띄울 때는 화면 밝기를 최대로 올리고 QR 둘레 흰 여백(4모듈)을 유지해야 잘 읽힙니다.</p>
     </section>
 
     <section class="card faq">

@@ -81,6 +81,62 @@
 </script>
 <!-- Travelpayouts site verification (tpembars) -->
 <script async src="https://tpembars.com/NjE4MDY3.js?t=618067"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a limit on how many images or how large?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The practical limit is your device’s memory, not a quota. Forty phone photos in one PDF is fine on a laptop; very old phones start to struggle above roughly ten 12-megapixel photos at once. Each image is resized to at most 1800 px on the long edge, which keeps an A4 page at about 200 dpi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my photos get uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion happens entirely in this tab with JavaScript and canvas. There is no server, no analytics call carrying your files, and no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the page order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — use the ↑ and ↓ buttons on each image before you create the PDF. The list order is the page order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the file bigger than I expected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Images are stored at the quality you choose. “Balanced” is a good compromise; “Small file” noticeably shrinks a photo-heavy PDF but softens fine detail. Reducing the number of pages is the biggest saving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add a password to the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not here. Encryption needs a PDF library and a cipher that browsers do not ship in a simple form. Create the PDF first, then set a password with your PDF app (Preview, Acrobat, or your phone’s file tools)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, once the page has loaded. Everything it needs is in the page and the site’s stylesheet."
+      }
+    }
+  ]
+}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (gtag.js) -->
@@ -114,7 +170,7 @@
 <main>
   <div class="wrap">
     <div class="verified">
-      <span><strong>Prices and rules checked 2026-12-10</strong></span>
+      <span><strong>Prices and rules checked 2026-12-18</strong></span>
       <span class="src">Official sources: <a href="https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf" target="_blank" rel="noopener">PDF 2.0 specification (ISO 32000)</a></span>
       <span class="src">Every figure on this page was checked against the sources above on that date.</span>
     </div>
@@ -235,7 +291,21 @@
 
       <p class="note">A PDF built this way is an image-only document. Signatures, form fields and selectable text are
         not included, and scanned photos will look like scanned photos.</p>
-    </section>
+    
+      <h3>Worked examples</h3>
+      <ul>
+        <li><strong>Six phone photos → one document:</strong> A4 is the default; each photo is scaled to fit inside the page with a 24 pt margin and centred, and a landscape photo turns its own page landscape so it does not sit as a postage stamp on a portrait sheet. “Balanced” quality (85%) keeps a 12 MP receipt or form readable; “Small file” (70%) is for email.</li>
+        <li><strong>A scanned letter:</strong> choose “Fit to image” so each page is exactly the shape of the scan, and use “High” (92%) when it contains small print. A transparent PNG is flattened onto white, not black.</li>
+      </ul>
+
+      <h3>Limits to keep in mind</h3>
+      <ul>
+        <li><strong>Image-only PDF.</strong> There is no OCR, no selectable text, and no signatures or form fields.</li>
+        <li><strong>Memory, not a quota.</strong> Forty phone photos in one PDF is fine on a laptop and heavy on a phone.</li>
+        <li><strong>Wrong tool for.</strong> Compressing or splitting an existing PDF; HEIC files straight from an iPhone need converting first.</li>
+      </ul>
+
+</section>
 
     <section class="card faq">
       <h2>Questions</h2>

@@ -97,6 +97,54 @@
 </script>
 <!-- Travelpayouts site verification (tpembars) -->
 <script async src="https://tpembars.com/NjE4MDY3.js?t=618067"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is there no max-resolution thumbnail for my video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YouTube only generates maxresdefault for videos whose uploaded thumbnail was at least 1280 × 720 and that were processed normally. Older and some auto-generated thumbnails top out at 640 × 480. Use the HD or SD version, or export a frame from the video itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download a thumbnail from a Short?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A Short’s thumbnail is the vertical frame you see in the feed — paste the /shorts/ link and the page picks out the ID. Note that the file is still 16:9, so a vertical Short’s image is the horizontal frame with the subject in the middle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The link you paste stays in your browser. The images load directly from YouTube’s image servers, which is the same request your browser makes when you watch the video. There is no account and nothing is stored."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the download button save the full-size file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It saves exactly the file YouTube serves for that size — 1280 × 720 for maxresdefault. Some browsers open the image in a new tab instead of saving it; then use right-click → “Save image as”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best title length?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Short enough to be read at a glance, long enough to say what the video is. In practice 40–60 characters works for most genres: the first 35 characters have to carry the hook, because that is all a phone shows in search."
+      }
+    }
+  ]
+}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (gtag.js) -->
@@ -130,7 +178,7 @@
 <main>
   <div class="wrap">
     <div class="verified">
-      <span><strong>Prices and rules checked 2026-12-10</strong></span>
+      <span><strong>Prices and rules checked 2026-12-18</strong></span>
       <span class="src">Official sources: <a href="https://support.google.com/youtube/answer/72431" target="_blank" rel="noopener">YouTube Help — video thumbnails</a></span>
       <span class="src">Every figure on this page was checked against the sources above on that date.</span>
     </div>
@@ -244,7 +292,21 @@
 
       <p class="note">This page is not affiliated with YouTube. Thumbnails are served by YouTube’s own image hosts and
         belong to their creators.</p>
-    </section>
+    
+      <h3>Worked examples</h3>
+      <ul>
+        <li><strong>Which file to pick:</strong> if a video has maxresdefault.jpg, you get 1280 × 720; if it is missing, the page falls back to sddefault (640 × 480, 4:3 with the sides cropped) or hqdefault (480 × 360, always present). Always trust the pixel width shown next to the file.</li>
+        <li><strong>Title length:</strong> “How to get a Korea tax refund at the airport (2026)” is 51 characters — it fits on one line on a desktop watch page and in most phone search results, with the reason to click inside the first 35 characters.</li>
+      </ul>
+
+      <h3>Limits to keep in mind</h3>
+      <ul>
+        <li><strong>Copyright.</strong> A thumbnail belongs to the video’s creator. Downloading for reference, critique, news or checking your own upload is normal use; republishing someone else’s as your own is not.</li>
+        <li><strong>No error, just a placeholder.</strong> When a size does not exist, YouTube returns a small grey image instead of an error — the checker tests the real pixel width for that reason.</li>
+        <li><strong>Nothing is hosted here, and YouTube may change image URLs.</strong> The page is not affiliated with YouTube.</li>
+      </ul>
+
+</section>
 
     <section class="card faq">
       <h2>Questions</h2>

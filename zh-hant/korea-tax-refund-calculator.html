@@ -130,7 +130,11 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any (browser)",
       "inLanguage": "zh-Hant",
-      "offers": { "@type": "Offer", "price": "0", "price貨幣": "KRW" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "price貨幣": "KRW"
+      },
       "description": "依收據金額計算韓國退稅：單張 15,000 韓元下限、單筆 100 萬韓元與整趟 500 萬韓元的即時退稅上限，以及扣掉業者手續費後實際拿到的金額。",
       "isAccessibleForFree": true
     },
@@ -140,22 +144,74 @@
         {
           "@type": "Question",
           "name": "韓國退稅的最低消費是多少？",
-          "acceptedAnswer": { "@type": "Answer", "text": "每張收據含稅 15,000 韓元。自 2024 年 1 月 1 日起取代原本的 30,000 韓元。同一間店同一天的收據不能合併計算。" }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每張收據含稅 15,000 韓元。自 2024 年 1 月 1 日起取代原本的 30,000 韓元，還寫 30,000 韓元的指南已經過時。同一間店同一天的收據不能合併。"
+          }
         },
         {
           "@type": "Question",
           "name": "10% 的加值稅實際能退多少？",
-          "acceptedAnswer": { "@type": "Answer", "text": "約為實付金額的 5% 到 8.18%，不是 10%。價格內含的稅是總額的十一分之一（9.09%），退稅業者再從中抽 15–34% 手續費。金額越大，比例越好。" }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "約為實付金額的 5% 到 8.18%，不是 10%。價格內含的稅是十一分之一（9.09%），業者再從中抽 15–34% 手續費。金額越大，比例越好。"
+          }
         },
         {
           "@type": "Question",
           "name": "即時退稅的上限是多少？",
-          "acceptedAnswer": { "@type": "Answer", "text": "單筆未滿 100 萬韓元，且入境韓國後即時退稅合計不超過 500 萬韓元。兩項都在 2024 年 1 月加倍，2026 年未變。剛好 100 萬韓元不符合（規定是未滿）。" }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "單筆未滿 100 萬韓元，且入境韓國後即時退稅合計不超過 500 萬韓元。兩項都在 2024 年 1 月加倍，2026 年未變。剛好 100 萬韓元不符合（規定是未滿）。"
+          }
         },
         {
           "@type": "Question",
           "name": "在櫃檯退完稅還需要去海關嗎？",
-          "acceptedAnswer": { "@type": "Answer", "text": "商品仍須在三個月內未拆封帶出境。有電子紀錄通常不必去自助機，但海關可以要求看商品與護照，所以放在手提行李裡。" }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "商品仍須在三個月內未拆封帶出境。有電子紀錄通常不必去自助機，但海關可以要求看商品與護照，所以放在手提行李裡。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "誰不符合資格？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "停留六個月以上者、在韓國工作或經營事業者、外交官與駐韓美軍及聯合國軍人員，以及以公司名義或代理人完成的購買。海外韓僑若在海外居住兩年以上、停留未滿三個月則符合資格。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "餐飲、住宿、剪髮可以退嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不行。只有帶出國的「商品」可以。餐飲、住宿、SPA 等服務都不在內。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "單筆超過 100 萬韓元怎麼辦？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "改要一般免稅單而非即時退稅，然後到市區櫃檯（單筆最高 600 萬韓元、需信用卡擔保）或海關確認後的機場申請。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "退稅多久會到？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "櫃檯領現金是立即的。退到信用卡依發卡行而定，通常幾天到幾週，適用的是發卡組織的匯率，不是單據上印的匯率。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這個計算機能算多張收據嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。逐張加入會累計總額，依加入順序套用 500 萬韓元上限，並標出哪些收據必須去機場而不是櫃檯。"
+          }
         }
       ]
     }
@@ -194,7 +250,7 @@
 <main>
   <div class="wrap">
     <div class="verified">
-      <span><strong>確認日期 2026-12-10</strong></span>
+      <span><strong>確認日期 2026-12-18</strong></span>
       <span class="src">官方出處: <a href="https://www.customs.go.kr/chinese/" target="_blank" rel="noopener">韓國關稅廳</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">韓國國稅廳</a></span>
       <span class="src">本頁數字皆於上述日期依官方資料確認。</span>
     </div>

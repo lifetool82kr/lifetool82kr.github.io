@@ -118,6 +118,54 @@
 </script>
 <!-- Travelpayouts site verification (tpembars) -->
 <script async src="https://tpembars.com/NjE4MDY3.js?t=618067"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I save the invoice as a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press Print / Save as PDF. In Chrome or Edge set Destination to “Save as PDF”; on macOS or iOS choose “Save as PDF” at the bottom of the print sheet. The page is laid out for A4 with the form hidden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my client data uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The invoice is built in the page and a draft is kept in your browser's local storage on your device. Delete the draft with Clear."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my own logo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in this version — the header uses your name in bold. Many freelancers add a logo afterwards in a PDF editor, or keep it text-only, which is perfectly acceptable on an invoice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle different currencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, ten of them, with the right number of decimals (two for dollars and euros, none for won and yen). Amounts are formatted for reading, not for currency conversion — the rate is whatever you bill in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about a receipt or a quote?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The layout works for an estimate too: change the heading in your head to “Quote”, leave the invoice number, and write “This is a quotation, not an invoice” in the notes."
+      }
+    }
+  ]
+}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (gtag.js) -->
@@ -151,7 +199,7 @@
 <main>
   <div class="wrap">
     <div class="verified">
-      <span><strong>Prices and rules checked 2026-12-10</strong></span>
+      <span><strong>Prices and rules checked 2026-12-18</strong></span>
       <span class="src">Official sources: <a href="https://www.nts.go.kr/eng/" target="_blank" rel="noopener">Korea National Tax Service</a></span>
       <span class="src">Every figure on this page was checked against the sources above on that date.</span>
     </div>
@@ -384,7 +432,21 @@
         Keep the PDF filename descriptive: <em>INV-2026-001_Northwind.pdf</em>.</p>
       <p class="note">Your entries stay in this browser's local storage so you can come back and finish later. Clearing
         the form removes them; nothing is sent to a server.</p>
-    </section>
+    
+      <h3>Worked examples</h3>
+      <ul>
+        <li><strong>A freelance design invoice:</strong> invoice number INV-2026-001, issue date 18 December 2026, payment term Net 14, due date 1 January 2027. Two lines — “Brand identity design, $600” and “Extra revision round, $40” — total $640. Put the payment reference (INV-2026-001) in the notes.</li>
+        <li><strong>A monthly retainer invoice:</strong> “Social media management, December 2026 — $1,200”, issue date 1 January 2027, term Net 30, due 31 January 2027. If you are VAT-registered and invoice a business in the EU, show 0% and write “VAT reverse charged” with your VAT number in the header.</li>
+      </ul>
+
+      <h3>Limits to keep in mind</h3>
+      <ul>
+        <li><strong>Not a tax filing.</strong> Sales tax, VAT, e-invoicing rules and required fields differ by country — confirm with the client’s finance contact or an accountant.</li>
+        <li><strong>Unique numbers.</strong> An invoice number must never repeat; gaps are fine. Keep a copy of every PDF you send.</li>
+        <li><strong>Stored only in this browser.</strong> Your draft stays in local storage and is not backed up to a server; clear the form after sending.</li>
+      </ul>
+
+</section>
 
     <section class="card faq no-print">
       <h2>Questions</h2>

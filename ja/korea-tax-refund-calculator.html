@@ -130,7 +130,11 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any (browser)",
       "inLanguage": "ja",
-      "offers": { "@type": "Offer", "price": "0", "price通貨": "KRW" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "price通貨": "KRW"
+      },
       "description": "レシート金額から韓国の免税還付額を計算。1レシート15,000ウォンの下限、1回100万ウォン・旅行全体500万ウォンの即時還付上限、手数料を引いた受取額を表示します。",
       "isAccessibleForFree": true
     },
@@ -139,23 +143,75 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "韓国の免税還付の最低購入額はいくらですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "税込で1レシート15,000ウォンです。2024年1月1日から旧30,000ウォンに代わって適用されています。同じ店の同日の小さいレシートを合算することはできません。" }
+          "name": "韓国の免税還付の最低購入額は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "税込で1レシート15,000ウォンです。2024年1月1日から旧30,000ウォンに代わりました。30,000ウォンと書いたガイドは古いです。同じ店の同日のレシートは合算できません。"
+          }
         },
         {
           "@type": "Question",
-          "name": "10%の消費税のうち実際に戻るのはいくらですか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "支払額の約5〜8.18%で、10%ではありません。価格に含まれる税は11分の1（9.09%）で、還付事業者の手数料がその15〜34%を取ります。金額が大きいほど率は良くなります。" }
+          "name": "10%の税のうち実際に戻るのは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支払額の約5〜8.18%で、10%ではありません。価格に含まれる税は11分の1（9.09%）で、その15〜34%を事業者の手数料が取ります。金額が大きいほど率は良くなります。"
+          }
         },
         {
           "@type": "Question",
           "name": "即時還付の上限は？",
-          "acceptedAnswer": { "@type": "Answer", "text": "1回の購入100万ウォン未満、入国後からの即時還付の合計500万ウォンまでです。どちらも2024年1月に倍になり、2026年も同じです。ちょうど100万ウォンは対象外（「未満」）です。" }
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1回の購入100万ウォン未満、入国後からの即時還付の合計500万ウォンまで。どちらも2024年1月に倍になり、2026年も同じです。ちょうど100万ウォンは対象外（「未満」）です。"
+          }
         },
         {
           "@type": "Question",
-          "name": "レジで還付を受けたら税関に行く必要はありますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "商品は3か月以内に未開封で国外に持ち出す必要があります。電子記録があるので通常キオスクに寄る必要はありませんが、税関が商品とパスポートの提示を求めることがあるので手荷物に入れておきましょう。" }
+          "name": "レジで還付を受けたら税関に行く必要は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "商品は3か月以内に未開封で国外に持ち出す必要があります。電子記録があるので通常キオスクに寄る必要はありませんが、税関が商品とパスポートの提示を求めることがあるので手荷物に入れておきましょう。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "対象外になるのは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6か月以上滞在する人、韓国で働く・事業をする人、外交官と駐留米軍・国連軍の関係者、法人名義や代理での購入。在外韓国人は海外居住2年以上かつ3か月未満の滞在なら対象です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "食事・ホテル・美容院は還付される？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。国外に持ち出す商品だけです。外食、宿泊、スパなどのサービスは対象外。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "100万ウォンを超える買い物なら？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "即時還付ではなく一般免税書類をもらい、市内カウンター（1取引600万ウォンまで、カード担保）か、税関確認後の空港で申請します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "還付はいつ届く？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "窓口の現金は即時。カードは発行会社により数日〜数週間かかり、適用される為替は伝票に印字されたものではなくカード会社のレートです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "レシートが複数あっても計算できる？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。1枚ずつ追加すると累計がたまり、500万ウォンの上限を追加した順に適用し、レジではなく空港で申請が必要なレシートに印を付けます。"
+          }
         }
       ]
     }
@@ -194,7 +250,7 @@
 <main>
   <div class="wrap">
     <div class="verified">
-      <span><strong>確認日 2026-12-10</strong></span>
+      <span><strong>確認日 2026-12-18</strong></span>
       <span class="src">公式出典: <a href="https://www.customs.go.kr/japanese/" target="_blank" rel="noopener">韓国関税庁</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">韓国国税庁</a></span>
       <span class="src">本ページの数字は上記の日付に公式資料で確認したものです。</span>
     </div>

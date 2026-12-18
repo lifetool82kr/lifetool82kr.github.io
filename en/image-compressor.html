@@ -84,6 +84,46 @@
 </script>
 <!-- Travelpayouts site verification (tpembars) -->
 <script async src="https://tpembars.com/NjE4MDY3.js?t=618067"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a file size or number limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No fixed limit — it depends on your device's memory. A dozen 12-megapixel photos at once is comfortable on a laptop; on an older phone, do a few at a time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my photos uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The image is read with the browser's own file API and processed in the page. You can even turn off the network after the page has loaded and it will still work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my PNG get bigger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Re-encoding a PNG sometimes produces a larger file than the original if the original was already optimised. In that case choose WebP, or keep the original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep the photo's metadata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — the re-encoded image drops EXIF data such as GPS location and camera model. That is usually good for privacy, but it also removes the rotation flag, which is why the browser applies rotation before resizing."
+      }
+    }
+  ]
+}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (gtag.js) -->
@@ -117,7 +157,7 @@
 <main>
   <div class="wrap">
     <div class="verified">
-      <span><strong>Prices and rules checked 2026-12-10</strong></span>
+      <span><strong>Prices and rules checked 2026-12-18</strong></span>
       <span class="src">Official sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API" target="_blank" rel="noopener">MDN Canvas API</a></span>
       <span class="src">Every figure on this page was checked against the sources above on that date.</span>
     </div>
@@ -226,7 +266,21 @@
         <li>Extremely large images (over about 40 megapixels) can run out of memory on phones — resize in two steps or use a computer.</li>
         <li>The original file is never modified; you are always downloading a new copy.</li>
       </ul>
-    </section>
+    
+      <h3>Worked examples</h3>
+      <ul>
+        <li><strong>A 12 MP phone photo (4,000 × 3,000) for an email:</strong> set the max width to 1,600 px and output WebP at 80%. The resized image keeps about 1.9 megapixels of detail instead of 12; at the same visual quality the file usually drops from several megabytes to a few hundred kilobytes. Lower the quality in steps of 10 only if it is still over the limit.</li>
+        <li><strong>A website hero image:</strong> 2,600 px wide at 70% is often heavier than 1,600 px at 75%. Resize first (pixels), then adjust quality — the pixel limit usually removes more bytes than the quality slider alone.</li>
+      </ul>
+
+      <h3>Limits to keep in mind</h3>
+      <ul>
+        <li><strong>Compression cannot recover detail.</strong> The original file is never modified, but the downloaded copy is the smaller one — keep your original until you are sure.</li>
+        <li><strong>Format matters.</strong> PNG ignores the quality slider and is best for screenshots and transparency; WebP is usually 25–35% smaller than JPG at the same quality.</li>
+        <li><strong>What breaks.</strong> Animated GIFs become a single frame; HEIC photos from some iPhones may not decode in every browser; images over about 40 megapixels can run out of memory on phones.</li>
+      </ul>
+
+</section>
 
     <section class="card faq">
       <h2>Questions</h2>
