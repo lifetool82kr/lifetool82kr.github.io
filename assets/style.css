@@ -262,9 +262,12 @@ table.data td { font-variant-numeric: tabular-nums; }
 }
 
 /* ---------- Ad slot ---------- */
+/* AdSense 승인 전에는 빈 광고 자리표시자를 화면에 보이지 않게 숨긴다.
+   승인 후 광고 단위를 붙일 때 display: grid; 로 되돌린다. */
 .ad-slot {
+  display: none;
   margin: 22px 0; padding: 12px; min-height: 96px;
-  display: grid; place-items: center; text-align: center;
+  place-items: center; text-align: center;
   border: 1px dashed #d6deef; border-radius: var(--radius-sm);
   background: rgba(255,255,255,.5); color: #a2abc2; font-size: .78rem; letter-spacing: .04em;
 }

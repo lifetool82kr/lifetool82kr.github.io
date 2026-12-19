@@ -42,9 +42,10 @@ robots.txt, sitemap.xml SEO 기본
 
 ## 광고 붙이는 곳
 
-- 각 HTML의 `<head>`에 AdSense 스크립트 주석을 풀고 `ca-pub-XXXXXXXX`를 실제 게시자 ID로 교체.
-- 본문의 `<div class="ad-slot">` 자리에 광고 단위 코드를 넣는다. 자리(여백)는 이미 확보되어 있다.
-- 카카오 애드핏도 같은 자리에 붙일 수 있다.
+- 각 HTML의 `<head>`에 AdSense 스크립트가 이미 들어가 있다(`ca-pub-2172639477740963`).
+- 본문의 빈 `<div class="ad-slot">` 자리는 AdSense 승인 전까지 `assets/style.css`에서 `display: none;`으로 숨겨 두었다.
+  승인 후 광고 단위 코드를 넣고 `.ad-slot`의 `display: grid;`를 되살린다.
+- CSS를 바꾸면 HTML의 `style.css?v=` 버전 쿼리도 함께 올려 캐시를 피한다.
 
 ## 배포
 
