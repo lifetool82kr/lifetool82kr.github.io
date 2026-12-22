@@ -81,16 +81,16 @@
   <url>
     <loc>https://lifetool82kr.github.io/en/korea-travel-budget.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/korea-travel-budget.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://lifetool82kr.github.io/ja/korea-travel-budget.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lifetool82kr.github.io/zh-hant/korea-travel-budget.html"/>
+    <!-- temporary removed for AdSense review 2026-12-22: <xhtml:link rel="alternate" hreflang="ja" href="https://lifetool82kr.github.io/ja/korea-travel-budget.html"/> -->
+    <!-- temporary removed for AdSense review 2026-12-22: <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lifetool82kr.github.io/zh-hant/korea-travel-budget.html"/> -->
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/korea-travel-budget.html"/>
     <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://lifetool82kr.github.io/en/korea-tax-refund-calculator.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/korea-tax-refund-calculator.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html"/>
+    <!-- temporary removed for AdSense review 2026-12-22: <xhtml:link rel="alternate" hreflang="ja" href="https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html"/> -->
+    <!-- temporary removed for AdSense review 2026-12-22: <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html"/> -->
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/korea-tax-refund-calculator.html"/>
     <lastmod>2026-12-18</lastmod>
   </url>
@@ -110,6 +110,8 @@
     <loc>https://lifetool82kr.github.io/en/half-day-jeonju-hanok.html</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
+  <!-- temporary removed for AdSense review 2026-12-22 -->
+  <!--
   <url>
     <loc>https://lifetool82kr.github.io/ja/korea-travel-budget.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/korea-travel-budget.html"/>
@@ -118,6 +120,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/korea-travel-budget.html"/>
     <lastmod>2026-12-18</lastmod>
   </url>
+  -->
+  <!-- temporary removed for AdSense review 2026-12-22 -->
+  <!--
   <url>
     <loc>https://lifetool82kr.github.io/ja/korea-tax-refund-calculator.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/korea-tax-refund-calculator.html"/>
@@ -126,6 +131,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/korea-tax-refund-calculator.html"/>
     <lastmod>2026-12-18</lastmod>
   </url>
+  -->
+  <!-- temporary removed for AdSense review 2026-12-22 -->
+  <!--
   <url>
     <loc>https://lifetool82kr.github.io/zh-hant/korea-travel-budget.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/korea-travel-budget.html"/>
@@ -134,6 +142,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/korea-travel-budget.html"/>
     <lastmod>2026-12-18</lastmod>
   </url>
+  -->
+  <!-- temporary removed for AdSense review 2026-12-22 -->
+  <!--
   <url>
     <loc>https://lifetool82kr.github.io/zh-hant/korea-tax-refund-calculator.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lifetool82kr.github.io/en/korea-tax-refund-calculator.html"/>
@@ -142,6 +153,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lifetool82kr.github.io/en/korea-tax-refund-calculator.html"/>
     <lastmod>2026-12-18</lastmod>
   </url>
+  -->
   <url>
     <loc>https://lifetool82kr.github.io/en/image-to-pdf.html</loc>
     <lastmod>2026-12-18</lastmod>
